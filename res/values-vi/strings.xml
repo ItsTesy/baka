@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="unlock_baka">Mở khóa Baka</string>
+  <string name="enable_lock">Bật khóa ứng dụng</string>
+  <string name="disable_lock">Tắt khóa ứng dụng</string>
+  <string name="pause_lock">Tạm dừng khóa và tất cả bản mod</string>
+  <string name="resume_lock">Bật lại khóa và các bản mod</string>
+  <string name="lock_unavailable">Không thể xác thực. Hãy kiểm tra khóa màn hình trong phần cài đặt Android.</string>
+  <string name="close">Đóng</string>
+  <string name="widget_name">Thời khóa biểu</string>
+  <string name="ch_timetable">Thay đổi thời khóa biểu</string>
+  <string name="ch_marks">Điểm</string>
+  <string name="ch_komens">Komens</string>
+  <string name="ch_homework">Bài tập</string>
+  <string name="ch_events">Sự kiện</string>
+  <string name="ch_system">Đồng bộ</string>
+</resources>

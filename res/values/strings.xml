@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Baka</string>
+  <string name="unlock_baka">Odemknout Baka</string>
+  <string name="enable_lock">Zapnout zámek aplikace</string>
+  <string name="disable_lock">Vypnout zámek aplikace</string>
+  <string name="pause_lock">Pozastavit zámek i všechny úpravy</string>
+  <string name="resume_lock">Obnovit zámek a úpravy</string>
+  <string name="lock_unavailable">Ověření není k dispozici. Zkontrolujte zámek obrazovky v nastavení Androidu.</string>
+  <string name="close">Zavřít</string>
+  <string name="widget_name">Rozvrh hodin</string>
+  <string name="ch_timetable">Změny rozvrhu</string>
+  <string name="ch_marks">Známky</string>
+  <string name="ch_komens">Komens</string>
+  <string name="ch_homework">Úkoly</string>
+  <string name="ch_events">Akce</string>
+  <string name="ch_system">Synchronizace</string>
+</resources>

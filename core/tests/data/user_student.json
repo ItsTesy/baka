@@ -1,0 +1,62 @@
+{
+  "UserUID": "9999/TESTUSER01",
+  "Class": {
+    "Id": "ZZ",
+    "Abbrev": "9.Z",
+    "Name": "9.Z"
+  },
+  "TeacherClasses": null,
+  "FullName": "Testovací Žák, 9.Z",
+  "SchoolOrganizationName": "název školy",
+  "SchoolType": null,
+  "UserType": "student",
+  "UserTypeText": "žák",
+  "StudyYear": 10,
+  "EnabledModules": [
+    {
+      "Module": "Komens",
+      "Rights": [
+        "ShowReceivedMessages",
+        "ShowNoticeBoardMessages"
+      ]
+    },
+    {
+      "Module": "Marks",
+      "Rights": [
+        "ShowMarks"
+      ]
+    },
+    {
+      "Module": "Timetable",
+      "Rights": [
+        "ShowTimetable"
+      ]
+    },
+    {
+      "Module": "Homeworks",
+      "Rights": [
+        "ShowHomeworks"
+      ]
+    },
+    {
+      "Module": "Events",
+      "Rights": [
+        "ShowEvents"
+      ]
+    }
+  ],
+  "SettingModules": {},
+  "FullUserName": "Testovací Žák",
+  "Students": [
+    {
+      "FullName": "Testovací Žák, 9.Z",
+      "Class": {
+        "Id": "ZZ",
+        "Abbrev": "9.Z",
+        "Name": "9.Z"
+      },
+      "SchoolType": null,
+      "StudyYear": 10
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<resources>
+  <string name="w_description">Today’s lessons, times and rooms. Tap a lesson for details.</string>
+  <string name="w_config">Timetable widget</string>
+  <string name="w_refresh">Refresh</string>
+  <string name="w_loading">Loading timetable…</string>
+  <string name="w_label">Widget label (optional)</string>
+  <string name="w_profile">Profile</string>
+  <string name="w_follow">Follow the active profile</string>
+  <string name="w_no_profiles">Sign in to Baka to see your timetable.</string>
+  <string name="w_missing">Profile removed. Choose another profile.</string>
+  <string name="w_error">Cannot load the timetable. Try again.</string>
+  <string name="w_retry">Try again</string>
+  <string name="w_offline">Offline</string>
+  <string name="w_stale">Out of date</string>
+  <string name="w_save">Save widget</string>
+  <string name="w_cancel">Cancel</string>
+  <string name="w_now">Now</string>
+</resources>

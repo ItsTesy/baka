@@ -1,0 +1,18 @@
+<resources>
+  <string name="w_description">Dnešní hodiny, časy a učebny. Klepnutím na hodinu zobrazíte podrobnosti.</string>
+  <string name="w_config">Widget rozvrhu</string>
+  <string name="w_refresh">Obnovit</string>
+  <string name="w_loading">Načítání rozvrhu…</string>
+  <string name="w_label">Název widgetu (nepovinný)</string>
+  <string name="w_profile">Profil</string>
+  <string name="w_follow">Použít právě aktivní profil</string>
+  <string name="w_no_profiles">Pro zobrazení rozvrhu se přihlaste v aplikaci Baka.</string>
+  <string name="w_missing">Profil byl odebrán. Vyberte jiný profil.</string>
+  <string name="w_error">Rozvrh nelze načíst. Zkuste to znovu.</string>
+  <string name="w_retry">Zkusit znovu</string>
+  <string name="w_offline">Offline</string>
+  <string name="w_stale">Zastaralá data</string>
+  <string name="w_save">Uložit widget</string>
+  <string name="w_cancel">Zrušit</string>
+  <string name="w_now">Právě probíhá</string>
+</resources>

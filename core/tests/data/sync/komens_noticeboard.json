@@ -1,0 +1,31 @@
+{
+ "Messages": [
+  {
+   "CanEdit": false,
+   "Id": "NB200",
+   "Title": "Provoz knihovny",
+   "Text": "<div><span style=\"font-size: 11pt\">Text zprávy NB200</span><br></div>",
+   "SentDate": "2026-09-10T08:00:00+02:00",
+   "Sender": {
+    "$type": "PersonInfo",
+    "Id": "UT2",
+    "Type": "teacher",
+    "Name": "Modelová Lea"
+   },
+   "Attachments": [],
+   "Read": true,
+   "LifeTime": "ToRead",
+   "DateFrom": null,
+   "DateTo": null,
+   "Confirmed": true,
+   "CanConfirm": false,
+   "Type": "OBECNA",
+   "CanAnswer": true,
+   "Hidden": false,
+   "CanHide": true,
+   "CanDelete": false,
+   "RelevantName": "Modelová Lea",
+   "RelevantPersonType": "teacher"
+  }
+ ]
+}

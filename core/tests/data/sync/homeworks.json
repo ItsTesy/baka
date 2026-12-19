@@ -1,0 +1,37 @@
+{
+ "Homeworks": [
+  {
+   "ID": "HWAAA1",
+   "DateStart": "2026-09-29T00:00:00+02:00",
+   "DateEnd": "2026-10-06T00:00:00+02:00",
+   "Content": "Cvičení 3 a 4",
+   "Notice": "",
+   "Done": false,
+   "Closed": false,
+   "Electronic": false,
+   "Hour": 3,
+   "Class": {
+    "Id": "K9",
+    "Abbrev": "2.B",
+    "Name": "2.B"
+   },
+   "Group": {
+    "Id": "G1",
+    "Abbrev": "2.B",
+    "Name": "2.B"
+   },
+   "Subject": {
+    "Id": "M1",
+    "Abbrev": "M",
+    "Name": "Matematika"
+   },
+   "Teacher": {
+    "Id": "UT0",
+    "Abbrev": "Vzo",
+    "Name": "Vzorová Iva"
+   },
+   "Attachments": [],
+   "Finished": false
+  }
+ ]
+}

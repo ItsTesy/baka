@@ -1,0 +1,35 @@
+name: Sdílet motiv
+description: Přidej kód motivu a náhled z dema.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Klidně piš i anglicky. English welcome!
+        Export obsahuje název motivu i uložené vlastní CSS. Použij neutrální název a exportuj jen barvy bez vlastního CSS, skriptů a externích odkazů.
+        Do kódu ani náhledu nepatří osobní údaje, přihlašovací údaje, tokeny, fotky ani název či adresa školy.
+  - type: input
+    id: name
+    attributes:
+      label: Název motivu
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Kód motivu
+      description: 'Ve Vzhledu zvol Sdílet kód a pak Kopírovat. Vlož celý řetězec začínající na BAKATHEME1: (nikdy kód pro přenos účtu).'
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: preview
+    attributes:
+      label: Náhled (nepovinný)
+      description: Přetáhni sem snímek obrazovky z dema s fiktivními údaji.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Ještě rychlá kontrola
+      options:
+        - label: Posílám jen barvy, bez osobních údajů, údajů o škole, vlastního CSS a spustitelného kódu.
+          required: true

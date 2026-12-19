@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="unlock_baka">Розблокувати Baka</string>
+  <string name="enable_lock">Увімкнути блокування</string>
+  <string name="disable_lock">Вимкнути блокування</string>
+  <string name="pause_lock">Призупинити блокування та всі моди</string>
+  <string name="resume_lock">Відновити блокування та моди</string>
+  <string name="lock_unavailable">Автентифікація недоступна. Перевірте блокування екрана в налаштуваннях Android.</string>
+  <string name="close">Закрити</string>
+  <string name="widget_name">Розклад уроків</string>
+  <string name="ch_timetable">Зміни розкладу</string>
+  <string name="ch_marks">Оцінки</string>
+  <string name="ch_komens">Komens</string>
+  <string name="ch_homework">Завдання</string>
+  <string name="ch_events">Події</string>
+  <string name="ch_system">Синхронізація</string>
+</resources>

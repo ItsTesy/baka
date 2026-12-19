@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="unlock_baka">Unlock Baka</string>
+  <string name="enable_lock">Enable AppLock</string>
+  <string name="disable_lock">Disable AppLock</string>
+  <string name="pause_lock">Pause AppLock and all mods</string>
+  <string name="resume_lock">Resume AppLock and mods</string>
+  <string name="lock_unavailable">Authentication unavailable. Check your screen lock in Android settings.</string>
+  <string name="close">Close</string>
+  <string name="widget_name">Timetable</string>
+  <string name="ch_timetable">Timetable changes</string>
+  <string name="ch_marks">Marks</string>
+  <string name="ch_komens">Komens</string>
+  <string name="ch_homework">Homework</string>
+  <string name="ch_events">Events</string>
+  <string name="ch_system">Sync</string>
+</resources>

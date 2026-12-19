@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="brand">#00A2E2</color>
+  <color name="ic_launcher_night_bg">#071828</color>
+  <color name="ic_launcher_paper_bg">#FFFFFF</color>
+  <color name="ic_launcher_rose_bg">#C4355D</color>
+  <color name="ic_launcher_mint_bg">#A3F2D6</color>
+  <color name="w_bg">#141418</color>
+  <color name="w_surface">#25252A</color>
+  <color name="w_fg">#F5F4F2</color>
+  <color name="w_dim">#B9B6BD</color>
+  <color name="w_peach">#FFBA94</color>
+  <color name="w_ink">#301A0E</color>
+</resources>

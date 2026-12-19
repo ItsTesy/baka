@@ -1,0 +1,800 @@
+{
+ "Hours": [
+  {
+   "Id": 1,
+   "Caption": "-1",
+   "BeginTime": "6:00",
+   "EndTime": "6:45",
+   "Start": 360,
+   "Duration": 45
+  },
+  {
+   "Id": 2,
+   "Caption": "0",
+   "BeginTime": "7:00",
+   "EndTime": "7:45",
+   "Start": 420,
+   "Duration": 45
+  },
+  {
+   "Id": 3,
+   "Caption": "1",
+   "BeginTime": "8:00",
+   "EndTime": "8:45",
+   "Start": 480,
+   "Duration": 45
+  },
+  {
+   "Id": 4,
+   "Caption": "2",
+   "BeginTime": "8:50",
+   "EndTime": "9:35",
+   "Start": 530,
+   "Duration": 45
+  },
+  {
+   "Id": 5,
+   "Caption": "3",
+   "BeginTime": "9:50",
+   "EndTime": "10:35",
+   "Start": 590,
+   "Duration": 45
+  },
+  {
+   "Id": 6,
+   "Caption": "4",
+   "BeginTime": "10:45",
+   "EndTime": "11:30",
+   "Start": 645,
+   "Duration": 45
+  },
+  {
+   "Id": 7,
+   "Caption": "5",
+   "BeginTime": "11:40",
+   "EndTime": "12:25",
+   "Start": 700,
+   "Duration": 45
+  },
+  {
+   "Id": 8,
+   "Caption": "6",
+   "BeginTime": "12:35",
+   "EndTime": "13:20",
+   "Start": 755,
+   "Duration": 45
+  },
+  {
+   "Id": 9,
+   "Caption": "7",
+   "BeginTime": "13:30",
+   "EndTime": "14:15",
+   "Start": 810,
+   "Duration": 45
+  },
+  {
+   "Id": 10,
+   "Caption": "8",
+   "BeginTime": "14:25",
+   "EndTime": "15:10",
+   "Start": 865,
+   "Duration": 45
+  },
+  {
+   "Id": 11,
+   "Caption": "9",
+   "BeginTime": "15:20",
+   "EndTime": "16:05",
+   "Start": 920,
+   "Duration": 45
+  },
+  {
+   "Id": 12,
+   "Caption": "10",
+   "BeginTime": "16:10",
+   "EndTime": "16:55",
+   "Start": 970,
+   "Duration": 45
+  },
+  {
+   "Id": 13,
+   "Caption": "11",
+   "BeginTime": "17:00",
+   "EndTime": "17:45",
+   "Start": 1020,
+   "Duration": 45
+  },
+  {
+   "Id": 14,
+   "Caption": "12",
+   "BeginTime": "17:50",
+   "EndTime": "18:35",
+   "Start": 1070,
+   "Duration": 45
+  }
+ ],
+ "Days": [
+  {
+   "Atoms": [
+    {
+     "HourId": 3,
+     "Start": 480,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "M1",
+     "TeacherId": "UT0",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 4,
+     "Start": 530,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "C3",
+     "TeacherId": "UT2",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 5,
+     "Start": 590,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "F2",
+     "TeacherId": "UT1",
+     "RoomId": "R0",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 7,
+     "Start": 700,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "A4",
+     "TeacherId": "UT3",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 8,
+     "Start": 755,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "D5",
+     "TeacherId": "UT4",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    }
+   ],
+   "AssistanceAtoms": [],
+   "DayOfWeek": 1,
+   "Date": "2026-10-05T00:00:00+02:00",
+   "DayDescription": "",
+   "DayType": "WorkDay"
+  },
+  {
+   "Atoms": [
+    {
+     "HourId": 3,
+     "Start": 480,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "F2",
+     "TeacherId": "UT1",
+     "RoomId": "R0",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 4,
+     "Start": 530,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "M1",
+     "TeacherId": "UT0",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 5,
+     "Start": 590,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": " 7",
+     "TeacherId": "UT3",
+     "RoomId": "R2",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 6,
+     "Start": 645,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": " 7",
+     "TeacherId": "UT3",
+     "RoomId": "R2",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 7,
+     "Start": 700,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "C3",
+     "TeacherId": "UT2",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    }
+   ],
+   "AssistanceAtoms": [],
+   "DayOfWeek": 2,
+   "Date": "2026-10-06T00:00:00+02:00",
+   "DayDescription": "",
+   "DayType": "WorkDay"
+  },
+  {
+   "Atoms": [
+    {
+     "HourId": 4,
+     "Start": 530,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "A4",
+     "TeacherId": "UT3",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 5,
+     "Start": 590,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "M1",
+     "TeacherId": "UT0",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 6,
+     "Start": 645,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "T6",
+     "TeacherId": "UT4",
+     "RoomId": "R3",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 7,
+     "Start": 700,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "T6",
+     "TeacherId": "UT4",
+     "RoomId": "R3",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    }
+   ],
+   "AssistanceAtoms": [],
+   "DayOfWeek": 3,
+   "Date": "2026-10-07T00:00:00+02:00",
+   "DayDescription": "",
+   "DayType": "WorkDay"
+  },
+  {
+   "Atoms": [
+    {
+     "HourId": 3,
+     "Start": 480,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "C3",
+     "TeacherId": "UT2",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 4,
+     "Start": 530,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "D5",
+     "TeacherId": "UT4",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 5,
+     "Start": 590,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "M1",
+     "TeacherId": "UT0",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 6,
+     "Start": 645,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "F2",
+     "TeacherId": "UT1",
+     "RoomId": "R0",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 8,
+     "Start": 755,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "A4",
+     "TeacherId": "UT3",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    }
+   ],
+   "AssistanceAtoms": [],
+   "DayOfWeek": 4,
+   "Date": "2026-10-08T00:00:00+02:00",
+   "DayDescription": "",
+   "DayType": "WorkDay"
+  },
+  {
+   "Atoms": [
+    {
+     "HourId": 3,
+     "Start": 480,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": " 7",
+     "TeacherId": "UT3",
+     "RoomId": "R2",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 4,
+     "Start": 530,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "M1",
+     "TeacherId": "UT0",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    },
+    {
+     "HourId": 5,
+     "Start": 590,
+     "Duration": 45,
+     "GroupIds": [
+      "G1"
+     ],
+     "SubjectId": "C3",
+     "TeacherId": "UT2",
+     "RoomId": "R1",
+     "IsLastRoomLesson": false,
+     "CycleIds": [
+      "1"
+     ],
+     "Change": null,
+     "HomeworkIds": [],
+     "Homeworks": [],
+     "Theme": "",
+     "WeekTheme": null,
+     "Assistants": [],
+     "Notice": "",
+     "LessonRelease": "NoChange",
+     "PlannedClasification": null
+    }
+   ],
+   "AssistanceAtoms": [],
+   "DayOfWeek": 5,
+   "Date": "2026-10-09T00:00:00+02:00",
+   "DayDescription": "",
+   "DayType": "WorkDay"
+  }
+ ],
+ "Classes": [
+  {
+   "Id": "K9",
+   "Abbrev": "2.B",
+   "Name": "2.B"
+  }
+ ],
+ "Groups": [
+  {
+   "ClassId": "K9",
+   "Id": "G1",
+   "Abbrev": "2.B",
+   "Name": "2.B"
+  }
+ ],
+ "Subjects": [
+  {
+   "Id": "M1",
+   "Abbrev": "M",
+   "Name": "Matematika"
+  },
+  {
+   "Id": "F2",
+   "Abbrev": "F",
+   "Name": "Fyzika"
+  },
+  {
+   "Id": "C3",
+   "Abbrev": "ČJ",
+   "Name": "Český jazyk"
+  },
+  {
+   "Id": "A4",
+   "Abbrev": "AJ",
+   "Name": "Anglický jazyk"
+  },
+  {
+   "Id": "D5",
+   "Abbrev": "D",
+   "Name": "Dějepis"
+  },
+  {
+   "Id": "T6",
+   "Abbrev": "TV",
+   "Name": "Tělesná výchova"
+  },
+  {
+   "Id": " 7",
+   "Abbrev": "IT",
+   "Name": "Informatika"
+  }
+ ],
+ "Teachers": [
+  {
+   "Id": "UT0",
+   "Abbrev": "Vzo",
+   "Name": "Vzorová Iva"
+  },
+  {
+   "Id": "UT1",
+   "Abbrev": "Uká",
+   "Name": "Ukázka Adam"
+  },
+  {
+   "Id": "UT2",
+   "Abbrev": "Fik",
+   "Name": "Fiktivní Eva"
+  },
+  {
+   "Id": "UT3",
+   "Abbrev": "Pok",
+   "Name": "Pokusný Jan"
+  },
+  {
+   "Id": "UT4",
+   "Abbrev": "Mod",
+   "Name": "Modelová Lea"
+  }
+ ],
+ "Rooms": [
+  {
+   "Id": "R0",
+   "Abbrev": "204",
+   "Name": "učebna fyziky"
+  },
+  {
+   "Id": "R1",
+   "Abbrev": "105",
+   "Name": "kmenová učebna"
+  },
+  {
+   "Id": "R2",
+   "Abbrev": "S12",
+   "Name": "počítačová učebna"
+  },
+  {
+   "Id": "R3",
+   "Abbrev": "TEL",
+   "Name": "tělocvična"
+  }
+ ],
+ "Cycles": [
+  {
+   "Id": "1",
+   "Abbrev": "S",
+   "Name": "sudý týden"
+  }
+ ],
+ "Students": []
+}

@@ -1,0 +1,113 @@
+{
+ "Subjects": [
+  {
+   "Marks": [
+    {
+     "MarkDate": "2026-09-21T00:00:00+02:00",
+     "EditDate": "2026-09-21T09:15:00+02:00",
+     "Caption": "Zlomky",
+     "Theme": "",
+     "MarkText": "2",
+     "IsInvalidDate": false,
+     "VerbalEvaluation": "",
+     "TeacherId": "UT0",
+     "Type": null,
+     "TypeNote": null,
+     "Weight": 2,
+     "SubjectId": "M1",
+     "IsNew": false,
+     "IsPoints": false,
+     "CalculatedMarkText": "",
+     "ClassRankText": null,
+     "Id": "MK001",
+     "PointsText": "",
+     "MaxPoints": 0,
+     "ConfirmedWhen": null,
+     "ConfirmedBy": "",
+     "MarkConfirmationState": "Unconfirmed"
+    },
+    {
+     "MarkDate": "2026-09-28T00:00:00+02:00",
+     "EditDate": "2026-09-28T09:15:00+02:00",
+     "Caption": "Rovnice",
+     "Theme": "",
+     "MarkText": "1-",
+     "IsInvalidDate": false,
+     "VerbalEvaluation": "",
+     "TeacherId": "UT0",
+     "Type": null,
+     "TypeNote": null,
+     "Weight": 1,
+     "SubjectId": "M1",
+     "IsNew": false,
+     "IsPoints": false,
+     "CalculatedMarkText": "",
+     "ClassRankText": null,
+     "Id": "MK002",
+     "PointsText": "",
+     "MaxPoints": 0,
+     "ConfirmedWhen": null,
+     "ConfirmedBy": "",
+     "MarkConfirmationState": "Unconfirmed"
+    }
+   ],
+   "Subject": {
+    "Id": "M1",
+    "Abbrev": "M",
+    "Name": "Matematika"
+   },
+   "AverageText": "1,67",
+   "TemporaryMark": "",
+   "SubjectNote": "",
+   "TemporaryMarkNote": "",
+   "PointsOnly": false,
+   "MarkPredictionEnabled": true
+  },
+  {
+   "Marks": [
+    {
+     "MarkDate": "2026-09-24T00:00:00+02:00",
+     "EditDate": "2026-09-24T09:15:00+02:00",
+     "Caption": "Pohyb",
+     "Theme": "",
+     "MarkText": "3",
+     "IsInvalidDate": false,
+     "VerbalEvaluation": "",
+     "TeacherId": "UT0",
+     "Type": null,
+     "TypeNote": null,
+     "Weight": 3,
+     "SubjectId": "F2",
+     "IsNew": false,
+     "IsPoints": false,
+     "CalculatedMarkText": "",
+     "ClassRankText": null,
+     "Id": "MK003",
+     "PointsText": "",
+     "MaxPoints": 0,
+     "ConfirmedWhen": null,
+     "ConfirmedBy": "",
+     "MarkConfirmationState": "Unconfirmed"
+    }
+   ],
+   "Subject": {
+    "Id": "F2",
+    "Abbrev": "F",
+    "Name": "Fyzika"
+   },
+   "AverageText": "3,00",
+   "TemporaryMark": "",
+   "SubjectNote": "",
+   "TemporaryMarkNote": "",
+   "PointsOnly": false,
+   "MarkPredictionEnabled": true
+  }
+ ],
+ "MarkOptions": [
+  {
+   "Id": "1",
+   "Abbrev": "1",
+   "Name": "výborný"
+  }
+ ]
+}

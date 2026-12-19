@@ -1,0 +1,90 @@
+.st .list:has(.vz-accents) { container: preferences / inline-size; }
+.vz-accents {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 430px;
+  margin-inline: auto;
+  padding: 10px clamp(4px, 2vw, 16px) 2px;
+}
+.vz-accents button { display: grid; place-items: center; min-height: 48px; border-radius: var(--radius-s); }
+.vz-accents button:focus-visible { outline-offset: -2px; }
+.vz-accents button span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--surface-3);
+}
+.vz-accents button:first-child span { color: var(--text); }
+.vz-accents button:not(:first-child) .ic { stroke-width: 3; }
+.vz-accents button:not(:first-child)[aria-pressed=false] .ic { visibility: hidden; }
+.vz-accents button[aria-pressed=true] span { outline: 2px solid var(--text); outline-offset: 3px; }
+.vz-hex { font-size: calc(14px * var(--fs)); font-variant-numeric: tabular-nums; color: var(--accent); }
+@container preferences (width < 17.5rem) {
+  .vz-accents { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+html[data-accent] .btn.primary:not(:disabled) { color: var(--accent-text); }
+html[data-accent][data-history] { --appbar-text: var(--accent); }
+
+html[data-family][data-spacing="compact"] { --gutter: clamp(10px, 3vw, 16px); --row-pad: 6px; --row-min: 48px; }
+html[data-family][data-spacing="roomy"] { --gutter: clamp(16px, 5vw, 26px); --row-pad: 17px; --row-min: 66px; }
+html[data-spacing] #view :is(.list > .row, .sw-row, .db-row, .db-update),
+html[data-spacing] #layer :is(.pick-list > .row, .sheet-body > .row, .sw-row) {
+  min-height: var(--row-min);
+  padding-block: var(--row-pad);
+}
+html[data-spacing] #view :is(.zn-dc, .zn-mrow, .zn-shead, .k-card, .hw-card, .abs-srow, .abs-drow, .tt-body:not(.tt-compact) .tt-drow) {
+  padding-block: calc(var(--row-pad) + 3px);
+  min-height: var(--row-min);
+}
+
+html[data-corners] #view :is(.card.list, .db-next, .db-next .db-lesson, .tt-daylist .tt-drow, .k-boxes a, .k-fab) { border-radius: var(--radius-m); }
+html[data-corners] :is(#app, #layer) :is(.field, .select, .chip, .seg, .seg-btn, .btn, .k-search-wrap, .pay-search) { border-radius: var(--control-radius); }
+html[data-outlines] #view .card:not(.k-card, .zn-records > .card, .card .card) {
+  border: 1px solid color-mix(in srgb, var(--text) 32%, var(--surface));
+  box-shadow: none;
+}
+html[data-family="daybook"]:is([data-outlines], [data-corners]) #view .card.list { background: var(--surface); }
+html[data-family="daybook"]:is([data-outlines], [data-corners]) #view .list > :is(.row, .sw-row) { padding-inline: 14px; }
+
+html[data-titles="small"] { --page-title: calc(17px * var(--fs)); }
+html[data-titles="large"] { --page-title: calc(clamp(21px, 6.8vw, 27px) * var(--fs)); }
+html[data-titles] #appbar :is(.bar-title, .baka-home-title), html[data-titles] #view :is(.db-date h1, .db-fallback) {
+  font-size: var(--page-title);
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+html[data-titles="small"] #appbar .bar-row { min-height: 52px; padding-block: 4px; }
+
+html[data-navigation="icons"] #app #dock a span,
+html[data-navigation="text"] #app #dock a .ic,
+html[data-navigation="text"][data-family="material"] #dock a::before { display: none; }
+html:is([data-navigation="text"], [data-navigation="icons"]) #app #dock a {
+  min-height: 48px;
+  padding: 5px 2px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+html[data-navigation="text"] #app #dock a span {
+  display: block;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  font-size: clamp(12px, min(3.75vw, 14px * var(--fs)), 17px);
+  line-height: 1.28;
+}
+@media (max-width: 599px) {
+  html[data-navigation="text"] #app #dock a { flex-basis: auto; min-width: 44px; }
+}
+html[data-navigation="text"] #app #dock a[aria-current] { color: var(--accent); background: var(--accent-soft); }
+html[data-navigation="text"] #dock a[aria-current]::before { display: none; }
+@media (min-width: 900px) {
+  html[data-navigation="icons"][data-ui="modern"]:not([data-family="material"]) .docked { --day-rail: 96px; }
+}
+
+html[data-motion="quick"] { --nav-motion: .14s var(--ease); }
+html[data-motion="fade"] { --nav-step: 0px; }
+html[data-motion="fade"] .tab.on.travel::after { animation-name: fade-in; }

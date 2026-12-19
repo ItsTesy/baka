@@ -1,0 +1,34 @@
+name: Nahlásit chybu
+description: Popiš, co nefunguje a jak chybu zopakovat.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Klidně piš i anglicky. English welcome!
+        Neuváděj přihlašovací údaje, tokeny, jména ani název či adresu školy. Neposílej výpisy komunikace ani fotky. Snímek obrazovky použij jen z dema s fiktivními údaji.
+  - type: input
+    id: version
+    attributes:
+      label: Verze Baka a Androidu
+      description: Pokud zkoušíš webové demo, napiš místo toho „demo“ a název prohlížeče.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Jak chybu zopakovat?
+      description: Kde začít a na co klepnout? Jestli to dělá jen s konkrétní úpravou nebo motivem, připiš název.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Co se stalo?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Co se mělo stát?
+    validations:
+      required: true

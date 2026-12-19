@@ -1,0 +1,58 @@
+{
+ "Messages": [
+  {
+   "$type": "GeneralMessageReceived",
+   "Id": "KM100",
+   "Title": "Třídní schůzky",
+   "Text": "<div><span style=\"font-size: 11pt\">Text zprávy KM100</span><br></div>",
+   "SentDate": "2026-09-15T10:00:00+02:00",
+   "Sender": {
+    "$type": "PersonInfo",
+    "Id": "UT2",
+    "Type": "teacher",
+    "Name": "Fiktivní Eva"
+   },
+   "Attachments": [],
+   "Read": true,
+   "LifeTime": "ToRead",
+   "DateFrom": null,
+   "DateTo": null,
+   "Confirmed": true,
+   "CanConfirm": false,
+   "Type": "OBECNA",
+   "CanAnswer": true,
+   "Hidden": false,
+   "CanHide": true,
+   "CanDelete": false,
+   "RelevantName": "Fiktivní Eva",
+   "RelevantPersonType": "teacher"
+  },
+  {
+   "$type": "GeneralMessageReceived",
+   "Id": "KM101",
+   "Title": "Exkurze",
+   "Text": "<div><span style=\"font-size: 11pt\">Text zprávy KM101</span><br></div>",
+   "SentDate": "2026-09-22T12:30:00+02:00",
+   "Sender": {
+    "$type": "PersonInfo",
+    "Id": "UT2",
+    "Type": "teacher",
+    "Name": "Vzorová Iva"
+   },
+   "Attachments": [],
+   "Read": true,
+   "LifeTime": "ToRead",
+   "DateFrom": null,
+   "DateTo": null,
+   "Confirmed": true,
+   "CanConfirm": false,
+   "Type": "OBECNA",
+   "CanAnswer": true,
+   "Hidden": false,
+   "CanHide": true,
+   "CanDelete": false,
+   "RelevantName": "Vzorová Iva",
+   "RelevantPersonType": "teacher"
+  }
+ ]
+}

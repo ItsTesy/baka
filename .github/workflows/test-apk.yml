@@ -1,0 +1,68 @@
+name: Tests and arm64 test APK
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: JavaScript tests
+        run: |
+          node --test dev/*.test.js
+          node checks/transfers.js
+
+      - name: Rust tests
+        run: cargo test --locked --manifest-path core/Cargo.toml --features dev
+
+      - name: Check launcher icon IDs and masks
+        run: |
+          "$JAVA_HOME_17_X64/bin/javac" -d "$RUNNER_TEMP/icons" src/sh/tesy/baka/AppIcons.java checks/AppIconsCheck.java
+          "$JAVA_HOME_17_X64/bin/java" -cp "$RUNNER_TEMP/icons" sh.tesy.baka.AppIconsCheck
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --only-binary=:all: Pillow==13.0.0
+          "$RUNNER_TEMP/venv/bin/python" checks/app-icon-assets.py
+
+      - name: Prepare Android toolchain
+        run: |
+          JAVA_HOME="$JAVA_HOME_17_X64" "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            'platforms;android-36' 'build-tools;36.0.0' 'ndk;29.0.14206865'
+          rustup target add aarch64-linux-android
+          cargo install cargo-ndk --version 4.1.2 --locked
+
+      - name: Build arm64 APK with a one-run test key
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/29.0.14206865"
+          export ANDROID_NDK_ROOT="$ANDROID_NDK_HOME"
+
+          # stage only build inputs so a checkout key can never be used
+          umask 077
+          stage=$(mktemp -d "$RUNNER_TEMP/baka.XXXXXX")
+          git archive HEAD -- AndroidManifest.xml VERSION assets build.sh core res src | tar -x -C "$stage"
+          cd "$stage"
+          trap 'rm -f release.keystore keystore.pass' EXIT
+          openssl rand -hex 24 > keystore.pass
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore release.keystore -storetype PKCS12 \
+            -alias baka -keyalg RSA -keysize 2048 -validity 30 -dname 'CN=Baka CI test only' \
+            -storepass:file keystore.pass -keypass:file keystore.pass
+          bash build.sh
+          unzip -tq build/baka.apk classes.dex lib/arm64-v8a/libbaka_core.so
+          mv build/baka.apk "$RUNNER_TEMP/baka-test-arm64.apk"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ runner.temp }}/baka-test-arm64.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 7

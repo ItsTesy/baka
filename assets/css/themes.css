@@ -1,0 +1,275 @@
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-cyrillic-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-vietnamese-wght-normal.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-cyrillic-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-cyrillic-wght-italic.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-vietnamese-wght-italic.woff2") format("woff2");
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: block;
+  src: url("../fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root, [data-theme="bakalari"], [data-theme="bakalari-dark"] {
+  --tile-komens:         linear-gradient(135deg, #5CE9FC, #8818A4);
+  --tile-absence:        linear-gradient(135deg, #FE89F3, rgba(171, 15, 52, .91));
+  --tile-events:         linear-gradient(135deg, #FFC75A, rgba(196, 31, 130, .91));
+  --tile-marks:          linear-gradient(135deg, #65F7D3, #0042C1);
+  --tile-semester:       linear-gradient(135deg, #65F7A8, #0676B5);
+  --tile-timetable:      linear-gradient(135deg, #FAE62E, #E66000);
+  --tile-substitutions:  linear-gradient(135deg, #F4D689, #D85117);
+  --tile-subjects:       linear-gradient(135deg, #69F347, #149C73);
+  --tile-teaching:       linear-gradient(135deg, #E339FF, #680C93);
+  --tile-homework:       linear-gradient(135deg, #14F0FE, #1E3BCF);
+  --tile-gdpr:           linear-gradient(135deg, #F0BDA7, #27438A);
+  --tile-campaign:       linear-gradient(135deg, #47F3B5, #1593A4);
+  --tile-payments:       linear-gradient(135deg, #C4E542, #309F2E);
+  --tile-emergency:      linear-gradient(135deg, #FFB72C, rgba(227, 0, 68, .91));
+  --tile-classbook:      linear-gradient(135deg, #F879D4, #780C93);
+  --tile-dokumenty:      linear-gradient(135deg, #82A2F4, #6515A4);
+  --tile-ankety:         linear-gradient(135deg, #A5F765, #147BA7);
+  --tile-potvrzeni:      linear-gradient(135deg, #E07387, #5036DD);
+  --tile-vyukove-zdroje: linear-gradient(135deg, #6BD7EE, #302DC3);
+  --tile-akademie:       linear-gradient(135deg, #E148B1, #7326B2);
+  --tile-web:            linear-gradient(135deg, #CDF6FF, #00A2E2 50%, #00608D);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000000; --surface: #161B1D; --surface-2: #20292C; --surface-3: #2D393E; --border: #3D4C51;
+  --text: #F1F3F4; --text-2: #AEBBC1; --text-3: #9AABB1;
+  --accent: #00A2E2; --accent-text: #001F42; --accent-soft: #002A57;
+  --ok: #7DC115; --warn: #FA9A33; --danger: #E75555;
+  --change: #E75555; --change-soft: #340707; --cancel: #8FDD18; --cancel-soft: #152702;
+  --added: #8FDD18; --added-soft: #355214;
+  --mark-1: #00A2E2; --mark-2: #00A2E2; --mark-3: #00A2E2; --mark-4: #00A2E2; --mark-5: #00A2E2;
+  --nav-bg: #000000; --nav-active: #00A2E2; --nav-inactive: #AEBBC1;
+  --appbar-bg: #000000; --appbar-text: #F1F3F4;
+  --radius-s: 4px; --radius-m: 8px; --radius-l: 15px; --shadow: none;
+  --font: "Source Sans 3", system-ui, sans-serif; --font-mono: "Source Sans 3", system-ui, sans-serif;
+  --fs: 1;
+}
+
+[data-theme="bakalari-dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #161B1D;
+  --surface-2: #20292C;
+  --surface-3: #2D393E;
+  --border: #3D4C51;
+  --text: #F1F3F4;
+  --text-2: #AEBBC1;
+  --text-3: #9AABB1;
+  --accent: #00A2E2;
+  --accent-text: #001F42;
+  --accent-soft: #002A57;
+  --ok: #7DC115;
+  --warn: #FA9A33;
+  --danger: #E75555;
+  --change: #E75555;
+  --change-soft: #340707;
+  --cancel: #8FDD18;
+  --cancel-soft: #152702;
+  --added: #8FDD18;
+  --added-soft: #355214;
+  --mark-1: #00A2E2; --mark-2: #00A2E2; --mark-3: #00A2E2; --mark-4: #00A2E2; --mark-5: #00A2E2;
+  --nav-bg: #000000;
+  --nav-active: #00A2E2;
+  --nav-inactive: #AEBBC1;
+  --appbar-bg: #000000;
+  --appbar-text: #F1F3F4;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 15px;
+  --shadow: none;
+  --font: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "Source Sans 3", system-ui, sans-serif;
+  --fs: 1;
+  --border-soft: #2D393E;
+  --border-strong: #54666E;
+  --divider: #7DDAFC;
+  --card-border: transparent;
+  --scrim: rgba(0, 0, 0, .6);
+  --focus: rgba(0, 162, 226, .2);
+  --badge-bg: #FF4794;
+  --badge-text: #FFFFFF;
+  --ongoing: #F9820B;
+  --ongoing-soft: #21201C;
+  --released: #9AABB1;
+  --released-soft: #22292C;
+  --allday: #9164F6;
+  --tt-normal-bg: #1B2F36;
+  --tt-normal-border: #54666E;
+  --grid-line: #3D4C51;
+  --grid-head-bg: #161B1D;
+  --grid-row-alt: #20292C;
+  --flag-homework: #FA9A33;
+  --flag-green: #25D466;
+  --flag-violet: #9164F6;
+  --sender-teacher: #FA9A33;
+  --sender-student: #00A2E2;
+  --sender-parent: #8FDD18;
+  --sender-school: #EA00A8;
+  --sender-system: #9B9B9B;
+  --abs-unsolved: #00A2E2;
+  --abs-late: #FA9A33;
+  --abs-missed: #CB2424;
+  --abs-ok: #20BB59;
+  --abs-school: #8FDD18;
+  --abs-soon: #F9820B;
+  --abs-distance: #0EA473;
+  --btn-grad: linear-gradient(135deg, #30C2F8, #00A2E2);
+  --tile-outline: linear-gradient(135deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .45));
+  --radius-tab: 6px;
+  --radius-dialog: 10px;
+  --radius-sheet: 24px;
+  --radius-tile: 20px;
+  --tab-transform: uppercase;
+}
+
+[data-theme="bakalari"] {
+  color-scheme: light;
+  --bg: #F9FAFB;
+  --surface: #FFFFFF;
+  --surface-2: #F1F3F4;
+  --surface-3: #E5E9EB;
+  --border: #D7DDE0;
+  --text: #20292C;
+  --text-2: #54666E;
+  --text-3: #637A82;
+  --accent: #00A2E2;
+  --accent-text: #FFFFFF;
+  --accent-soft: #E0F7FF;
+  --ok: #66A50D;
+  --warn: #DA6F0B;
+  --danger: #CB2424;
+  --change: #CB2424;
+  --change-soft: #FFE6E1;
+  --cancel: #66A50D;
+  --cancel-soft: #F5FEE2;
+  --added: #66A50D;
+  --added-soft: #DAF99F;
+  --mark-1: #00A2E2; --mark-2: #00A2E2; --mark-3: #00A2E2; --mark-4: #00A2E2; --mark-5: #00A2E2;
+  --nav-bg: #F9FAFB;
+  --nav-active: #00A2E2;
+  --nav-inactive: #54666E;
+  --appbar-bg: #F9FAFB;
+  --appbar-text: #20292C;
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 15px;
+  --shadow: 0 1px 3px rgba(32, 41, 44, .10), 0 1px 2px rgba(32, 41, 44, .06);
+  --font: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "Source Sans 3", system-ui, sans-serif;
+  --fs: 1;
+  --border-soft: #E5E9EB;
+  --border-strong: #C5CED3;
+  --divider: #7DDAFC;
+  --card-border: transparent;
+  --scrim: rgba(0, 0, 0, .6);
+  --focus: rgba(0, 162, 226, .2);
+  --badge-bg: #E60060;
+  --badge-text: #FFFFFF;
+  --ongoing: #F9820B;
+  --ongoing-soft: #FFF9F4;
+  --released: #637A82;
+  --released-soft: #E8EBEC;
+  --allday: #9164F6;
+  --tt-normal-bg: #F0F7FA;
+  --tt-normal-border: #C5CED3;
+  --grid-line: #D7DDE0;
+  --grid-head-bg: #FFFFFF;
+  --grid-row-alt: #F9FAFB;
+  --flag-homework: #FA9A33;
+  --flag-green: #25D466;
+  --flag-violet: #9164F6;
+  --sender-teacher: #FA9A33;
+  --sender-student: #00A2E2;
+  --sender-parent: #8FDD18;
+  --sender-school: #EA00A8;
+  --sender-system: #9B9B9B;
+  --abs-unsolved: #00A2E2;
+  --abs-late: #DA6F0B;
+  --abs-missed: #CB2424;
+  --abs-ok: #20BB59;
+  --abs-school: #8FDD18;
+  --abs-soon: #F9820B;
+  --abs-distance: #0EA473;
+  --btn-grad: linear-gradient(135deg, #30C2F8, #00A2E2);
+  --tile-outline: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(0, 0, 0, .15));
+  --radius-tab: 6px;
+  --radius-dialog: 10px;
+  --radius-sheet: 24px;
+  --radius-tile: 20px;
+  --tab-transform: uppercase;
+}
+

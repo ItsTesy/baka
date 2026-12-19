@@ -1,0 +1,22 @@
+name: Navrhnout funkci
+description: Navrhni novou funkci nebo úpravu té stávající.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Klidně piš i anglicky. English welcome!
+        Použij vymyšlený příklad. Vynech přihlašovací údaje, tokeny, jména, fotky i název a adresu školy. Snímky obrazovky posílej jen z dema s fiktivními údaji.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Co ti teď v Baka chybí?
+      description: Popiš konkrétní situaci, třeba když o přestávce hledáš další učebnu.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Jak by to mělo fungovat?
+      description: Kde by se funkce hodila? Má být součástí aplikace, nebo volitelnou úpravou v nabídce Úpravy Baka?
+    validations:
+      required: true

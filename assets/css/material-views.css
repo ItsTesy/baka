@@ -1,0 +1,344 @@
+/* The onboarding sample uses the same calendar and agenda, independent of the active family. */
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) {
+  --clock: max(48px, 3em);
+  --lane: 12px;
+}
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-date { margin-block: 0 8px; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-date h1,
+html[data-ui="modern"][data-family="material"] :is(.db-fallback, .lg-heading, .tt-detail-title) {
+  font-size: calc(28px * var(--fs)); line-height: 1.29; letter-spacing: normal; font-weight: 400;
+}
+html[data-ui="modern"][data-family="material"] .db-date a { min-height: 48px; gap: 4px; font-size: calc(14px * var(--fs)); }
+html[data-ui="modern"][data-family="material"] .db-class { font-size: calc(16px * var(--fs)); font-weight: 500; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-days {
+  margin-inline: clamp(-16px, 50% - 168px, -8px);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+html[data-ui="modern"][data-family="material"] :is(.db-days > button, .tt-strip .tt-sday) {
+  gap: 4px; padding-block: 4px 8px; color: var(--text-2); font-size: calc(12px * var(--fs)); line-height: 1.33; font-weight: 500;
+}
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-days b,
+html[data-ui="modern"][data-family="material"] :is(.tt-sdd, .tt-dd) {
+  min-width: 0; width: min(100%, 2.5em); color: var(--text); font-size: min(16px * var(--fs), 24px); line-height: 1.5; font-weight: 400;
+}
+html[data-ui="modern"][data-family="material"] :is(.db-days [aria-current="date"], .tt-sday.today, .tt-dh.today) :is(.tt-sdn, .tt-dn, span:first-child),
+html[data-ui="modern"][data-family="material"] :is(.tt-hh.now, .tt-hh.now .tt-hc, .tt-nowbubble, .ev-day.today .ev-date, .sub-today, .cb-cal-day.today) { color: var(--accent); }
+html[data-ui="modern"][data-family="material"] :is(.db-days [aria-current="date"][aria-pressed="false"] b, .tt-sday.today:not(.on) .tt-sdd, .cb-cal-day.today:not(.sel)) {
+  color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+}
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-days [aria-pressed="true"] b,
+html[data-ui="modern"][data-family="material"] :is(.tt-dh.today .tt-dd, .tt-sday.on .tt-sdd, .tt-sday.on .tt-sdn:only-child, .ev-day.today .ev-dnum, .cb-cal-day.sel, .cb-hour.now .cb-hour-cap) {
+  background: var(--accent); color: var(--accent-text); font-weight: 500;
+}
+html[data-ui="modern"][data-family="material"] .db-day-name {
+  margin: 0; padding-block: 12px; text-align: start; border: 0; font-size: calc(16px * var(--fs)); line-height: 1.5; font-weight: 500;
+}
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-next {
+  background: var(--accent-soft); color: var(--on-accent-soft); border-radius: 20px; padding: 16px; margin-block: 0 8px;
+}
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-next :is(.db-when, .db-subject, .db-time, .db-end, .db-change) { color: inherit; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-when {
+  margin: 0 0 12px; gap: 4px 12px; font-weight: 500; line-height: 1.43;
+}
+html[data-ui="modern"][data-family="material"] .db-next[data-live=true] .db-when span:first-child { width: auto; }
+@media (max-width: 379px) {
+  html[data-ui="modern"][data-family="material"] .db-schedule .db-next { --clock: clamp(44px, 3em, 62px); --lane: 8px; padding: 12px; }
+}
+html[data-ui="modern"][data-family="material"] .db-progress { height: 4px; min-width: 32px; }
+html[data-ui="modern"][data-family="material"] .db-next:active { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) :is(.db-next, .db-row) .db-lesson { padding: 0; background: none; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-lesson::before { content: none; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) :is(.db-next, .db-row) time {
+  padding-top: 2px; text-align: start; font-size: calc(14px * var(--fs)); line-height: 1.43; font-weight: 500; letter-spacing: normal;
+}
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-subject { line-height: 1.27; letter-spacing: normal; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-subject > * { font-weight: 500; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) :is(.db-subject > :last-child:not(:only-child), .db-row b, .db-room) {
+  font-size: calc(16px * var(--fs)); line-height: 1.5; font-weight: 500;
+}
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) :is(.db-time, .db-row small, .db-change) { font-size: calc(14px * var(--fs)); line-height: 1.43; }
+:is(html[data-ui="modern"][data-family="material"] .db-schedule, [data-family="material"]:not(html) .ob-day) .db-row { min-height: 56px; padding-block: 12px; align-items: center; }
+html[data-ui="modern"][data-family="material"] .db-row[data-kind=notice] b { color: var(--allday); }
+html[data-ui="modern"][data-family="material"] .db-heading { margin: 24px 0 4px; }
+html[data-ui="modern"][data-family="material"] .db-update { min-height: 56px; column-gap: 12px; grid-template-columns: auto minmax(0, 1fr) fit-content(44%) auto; }
+html[data-ui="modern"][data-family="material"] .db-update .ic:first-child { color: var(--text-2); }
+html[data-ui="modern"][data-family="material"] .db-update span:last-of-type { font-size: calc(14px * var(--fs)); }
+html[data-ui="modern"][data-family="material"] .db-empty { padding-block: 12px 20px; }
+
+/* Week and day views share the same date states. Leave the measured tracks and sticky axes to the timetable. */
+html[data-ui="modern"][data-family="material"] :is(.tt-bar .icon-btn, .tt-week.cal .icon-btn, .tt-sw, .sj-c, .k-color, .k-local-card .k-local-more, .k-local-card .k-cdel) { width: 48px; height: 48px; }
+html[data-ui="modern"][data-family="material"] :is(.tt-calbtn, .tt-bar .tt-clsbtn, .tt-week .tt-chips .chip, .tt-dactions .btn, .tt-dblock .btn, .sub-period-picker) { min-height: 48px; }
+html[data-ui="modern"][data-family="material"] .tt-week.cal { padding-inline-end: 4px; margin-bottom: 4px; }
+html[data-ui="modern"][data-family="material"] .tt-bar .tt-clsbtn { font-size: calc(14px * var(--fs)); line-height: 1.43; }
+html[data-ui="modern"][data-family="material"] .tt-scroll { scroll-padding-bottom: 8px; }
+html[data-ui="modern"][data-family="material"] .tt-grid { --grid-head-bg: var(--surface); }
+html[data-ui="modern"][data-family="material"] .tt-hc { font-size: calc(14px * var(--fs)); font-weight: 500; }
+html[data-ui="modern"][data-family="material"] .tt-nowline { height: 2px; background: var(--accent); }
+html[data-ui="modern"][data-family="material"] :is(.tt-dn, .tt-sdn, .tt-cycle) { font-size: calc(12px * var(--fs)); line-height: 1.33; }
+html[data-ui="modern"][data-family="material"] .tt-grid .tt-cell { padding-block: 2px; }
+html[data-ui="modern"][data-family="material"] :is(.tt-grid, .tt-leg) .tt-card { border-radius: 8px; color: var(--text); }
+html[data-ui="modern"][data-family="material"] .tt-grid .tt-card { min-height: max(48px, var(--rowh) - 4px); padding: 4px; }
+html[data-ui="modern"][data-family="material"] .tt-grid .tt-card.dense { min-height: 48px; }
+html[data-ui="modern"][data-family="material"] .tt-grid .tt-card :is(.tt-subj, .tt-top .tt-room) { font-weight: 500; }
+html[data-ui="modern"][data-family="material"] .tt-grid .tt-card .tt-subj:not(.fit4, .fit5, .fit6, .quiet *, .tt-mid *) { font-size: max(13px, 16px * var(--fs) * var(--tz)); }
+html[data-ui="modern"][data-family="material"] .tt-card.v-normal:where(:not(.colored)) { background: var(--surface-2); }
+html[data-ui="modern"][data-family="material"] .tt-daytrack.today .tt-card.v-normal:where(:not(.colored, .ongoing, .past)) { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+html[data-ui="modern"][data-family="material"] .tt-card:is(.v-assist, .v-allDay) { background: var(--tertiary-soft); color: var(--on-tertiary-soft); }
+html[data-ui="modern"][data-family="material"] .tt-card:is(.v-substitution, .v-roomChanged) { background: var(--change-soft); }
+html[data-ui="modern"][data-family="material"] .tt-card.v-added { background: var(--added-soft); }
+html[data-ui="modern"][data-family="material"] .tt-card:is(.v-canceled, .v-removed, .v-absence) { background: var(--cancel-soft); }
+html[data-ui="modern"][data-family="material"] .tt-card:is(.past, .v-released) { background: var(--surface); color: var(--text-2); }
+html[data-ui="modern"][data-family="material"] .tt-card.ongoing { background: var(--accent); color: var(--accent-text); }
+html[data-ui="modern"][data-family="material"] .tt-card.ongoing:focus-visible { outline-color: var(--accent-text); }
+html[data-ui="modern"][data-family="material"] .tt-strip { grid-auto-columns: minmax(max(48px, 3em), 1fr); padding: 0 4px; border-bottom-width: 1px; }
+html[data-ui="modern"][data-family="material"] .tt-dayhead { padding-block: 16px 8px; }
+html[data-ui="modern"][data-family="material"] .tt-daylist > .tt-drow { padding-block: 12px; row-gap: 0; }
+html[data-ui="modern"][data-family="material"] .tt-daylist .tt-drow .tt-dtime { text-align: start; font-size: calc(14px * var(--fs)); line-height: 1.43; }
+html[data-ui="modern"][data-family="material"] .tt-daylist .tt-drow.d-ongoing { background: var(--accent-soft); color: var(--on-accent-soft); }
+html[data-ui="modern"][data-family="material"] .tt-daylist .tt-drow.d-ongoing :is(.tt-dtime, .tt-dtime > :first-child, .tt-droom, .tt-dsubj, .tt-dmeta, .tt-status) { color: inherit; }
+html[data-ui="modern"][data-family="material"] .tt-detail .sheet-head h2 { font-size: calc(16px * var(--fs)); color: var(--text-2); font-weight: 500; }
+html[data-ui="modern"][data-family="material"] .tt-detail .tt-dsub { margin: 0 0 16px; }
+html[data-ui="modern"][data-family="material"] .tt-banner { border: 0; padding: 12px 16px; border-radius: 12px; background: var(--bg2); align-items: flex-start; }
+html[data-ui="modern"][data-family="material"] .tt-banner:is(.b-canceled, .b-removed, .b-absence) { --bg2: var(--cancel-soft); }
+html[data-ui="modern"][data-family="material"] .tt-banner:is(.b-assist, .b-allDay) { --bg2: var(--tertiary-soft); color: var(--on-tertiary-soft); }
+html[data-ui="modern"][data-family="material"] .tt-kv .kv { padding-block: 10px; align-items: baseline; }
+html[data-ui="modern"][data-family="material"] .tt-dblock h4 { color: var(--accent); font-weight: 500; }
+
+/* Grades use a stable leading column for comparison. Long point totals still use its full width. */
+html[data-ui="modern"][data-family="material"] :is(.zn-day, .zn-columns) {
+  padding-block: 12px 8px; background: var(--surface); color: var(--accent); font-size: calc(14px * var(--fs)); line-height: 1.43; font-weight: 500;
+}
+html[data-ui="modern"][data-family="material"] .zn-day:first-child { padding-top: 8px; }
+html[data-ui="modern"][data-family="material"] .zn-body :is(.zn-dc, .zn-shead, .zn-mrow) { min-height: 72px; padding-block: 12px; }
+html[data-ui="modern"][data-family="material"] .zn-shead[aria-expanded=true] { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+html[data-ui="modern"][data-family="material"] .zn-shead[aria-expanded=true] :is(.zn-sname, .zn-stat .k, .zn-stat b, .zn-chev) { color: inherit; }
+html[data-ui="modern"][data-family="material"] .zn-school b { font-size: calc(22px * var(--fs)); font-weight: 400; letter-spacing: normal; line-height: 1.27; }
+html[data-ui="modern"][data-family="material"] .zn-dc .zn-val:not(.long) {
+  display: inline-grid; place-items: center; min-width: 40px; min-height: 40px; padding: 4px;
+  background: var(--surface-2); border-radius: 12px; font-size: calc(22px * var(--fs)); line-height: 1.27; font-weight: 500;
+}
+html[data-ui="modern"][data-family="material"] .zn-body :is(.zn-fresh, .zn-new) { font-size: calc(12px * var(--fs)); font-weight: 500; white-space: normal; }
+html[data-ui="modern"][data-family="material"] .zn-mlist { background: var(--surface); }
+html[data-ui="modern"][data-family="material"] .zn-records .zn-mtext { gap: 0; }
+html[data-ui="modern"][data-family="material"] .zn-body :is(.zn-date, .zn-weight, .zn-signed, .zn-warn) { font-size: calc(12px * var(--fs)); line-height: 1.33; }
+html[data-ui="modern"][data-family="material"] .zn-records .zn-mrow { min-height: 56px; padding-block: 8px; }
+html[data-ui="modern"][data-family="material"] .zn-body :is(.zn-shead, .zn-dc, .zn-mrow):active { background: var(--surface-3); color: var(--text); }
+html[data-ui="modern"][data-family="material"] .zn-avgbar { padding: 16px; background: var(--accent-soft); color: var(--on-accent-soft); border-radius: 16px; }
+html[data-ui="modern"][data-family="material"] .zn-avgbar .zn-avg :is(.k, .v.big) { color: inherit; }
+html[data-ui="modern"][data-family="material"] .zn-avg .v { font-weight: 400; }
+html[data-ui="modern"][data-family="material"] .zn-chip { min-height: 48px; border-radius: 8px; font-size: calc(16px * var(--fs)); font-weight: 500; }
+html[data-ui="modern"][data-family="material"] .zn-chip.on { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+html[data-ui="modern"][data-family="material"] :is(.zn-weights .seg-btn, .zn-signcard .sw-row, .zn-study-links .btn, .zn-trend summary, .zn-lab summary) { min-height: 48px; }
+html[data-ui="modern"][data-family="material"] :is(.zn-ft thead th, .mk-table thead th) { background: var(--surface-2); }
+html[data-ui="modern"][data-family="material"] .zn-ft thead th.cur { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+html[data-ui="modern"][data-family="material"] .zn-ft thead th.cur span { color: inherit; }
+
+/* Attendance totals, threshold and absence codes. */
+html[data-ui="modern"][data-family="material"] :is(.abs-body, .abs-col) { gap: 16px; }
+html[data-ui="modern"][data-family="material"] :is(.abs-overview, .abs-totals) { background: var(--surface-2); border-radius: 16px; margin-block-start: 0; }
+html[data-ui="modern"][data-family="material"] .abs-overview { padding: 16px; }
+html[data-ui="modern"][data-family="material"] .abs-totals > summary { padding: 16px; border-radius: inherit; }
+html[data-ui="modern"][data-family="material"] .abs-totals > summary:active { background: var(--surface-3); }
+html[data-ui="modern"][data-family="material"] .abs-tot-grid { margin: 0 16px; padding-block: 16px; gap: 12px 16px; border-top-width: 1px; }
+html[data-ui="modern"][data-family="material"] :is(.abs-big, .pay-big) { font-size: calc(32px * var(--fs)); font-weight: 400; letter-spacing: normal; line-height: 1.25; }
+html[data-ui="modern"][data-family="material"] :is(.abs-overview-count, .abs-spct) { font-size: calc(16px * var(--fs)); font-weight: 500; line-height: 1.5; }
+html[data-ui="modern"][data-family="material"] .abs-slist.card { margin-inline: 0; background: none; border-radius: 0; }
+html[data-ui="modern"][data-family="material"] .abs-srow { min-height: 72px; padding-block: 12px; }
+html[data-ui="modern"][data-family="material"] .abs-srow.over .abs-bar-fill { background: var(--danger); }
+html[data-ui="modern"][data-family="material"] .abs-bar { background: var(--surface-3); height: 4px; }
+html[data-ui="modern"][data-family="material"] .abs-bar-thr { height: 12px; }
+html[data-ui="modern"][data-family="material"] :is(.abs-gc, .abs-legend-dot) { border-radius: 8px; }
+html[data-ui="modern"][data-family="material"] .abs-xbar { background: var(--surface-2); }
+html[data-ui="modern"][data-family="material"] :is(.abs-range .sw-row, .abs-calc summary) { min-height: 48px; }
+
+/* Komens mailboxes. Emphasis follows unread state, not the sender type. */
+html[data-ui="modern"][data-family="material"] .k-boxes { gap: 4px; padding-block: 0 12px; }
+html[data-ui="modern"][data-family="material"] .k-boxes a {
+  min-height: 48px; flex-basis: 48px; border-radius: 8px; background: var(--surface-2); padding-inline: 12px;
+}
+html[data-ui="modern"][data-family="material"] .k-boxes a[aria-current] {
+  flex: 2 0 auto; padding-inline: 16px; gap: 8px; background: var(--secondary-soft); color: var(--on-secondary-soft);
+  border-radius: 24px; font-size: calc(14px * var(--fs)); line-height: 1.43; font-weight: 500; overflow-wrap: normal;
+}
+@media (max-width: 379px) {
+  html[data-ui="modern"][data-family="material"] .k-boxes a[aria-current] { flex: 1 0 48px; padding-inline: 8px; }
+  html[data-ui="modern"][data-family="material"] .k-boxes a[aria-current] span { display: none; }
+}
+html[data-ui="modern"][data-family="material"] .k-cards { padding-bottom: 72px; }
+html[data-ui="modern"][data-family="material"] .k-cards .card.k-card {
+  padding: 12px var(--gutter); gap: 4px 16px; scroll-margin-bottom: 72px;
+}
+html[data-ui="modern"][data-family="material"] .k-card::after { content: none; }
+html[data-ui="modern"][data-family="material"] .k-card .k-name { font-size: calc(16px * var(--fs)); line-height: 1.5; font-weight: 400; }
+html[data-ui="modern"][data-family="material"] .k-card .k-date { font-size: calc(12px * var(--fs)); line-height: 1.33; }
+html[data-ui="modern"][data-family="material"] .k-card.unread :is(.k-name, .k-subj, .k-date) { font-weight: 700; }
+html[data-ui="modern"][data-family="material"] .k-sender .k-dot { left: 0; top: 0; box-shadow: 0 0 0 2px var(--paper); }
+html[data-ui="modern"][data-family="material"] :is(.k-portrait, .k-portrait .avatar:not(.avatar-photo), .gdpr .gdpr-avatar) {
+  background: var(--secondary-soft); color: var(--on-secondary-soft); letter-spacing: normal;
+}
+html[data-ui="modern"][data-family="material"] .unread :is(.k-portrait, .k-portrait .avatar:not(.avatar-photo)) { color: var(--on-accent-soft); background: var(--accent-soft); }
+html[data-ui="modern"][data-family="material"] .k-local-more .ic { transform: none; }
+html[data-ui="modern"][data-family="material"] .k-local-card :is(.k-headline, .k-ctop) { padding-inline-end: 40px; }
+html[data-ui="modern"][data-family="material"] .k-detail .k-dhead { padding-bottom: 0; border: 0; gap: 0 16px; }
+html[data-ui="modern"][data-family="material"] .komens-html { line-height: 1.5; }
+
+/* A solid bottom bar reserves a full row for search, filters and compose above the dock or IME. */
+html[data-ui="modern"][data-family="material"] .k-searchbar {
+  inset-inline: calc(var(--inset-left) + var(--day-rail)) var(--inset-right);
+  bottom: max(var(--dock-height), var(--inset-bottom)); max-width: 800px;
+  background: var(--surface); padding: 8px var(--gutter); gap: 8px;
+}
+html[data-ui="modern"][data-family="material"] .k-searchbar :is(.k-search-wrap, .icon-btn) {
+  backdrop-filter: none; background: var(--surface-3); box-shadow: none; color: var(--text-2);
+}
+html[data-ui="modern"][data-family="material"] .k-searchbar > .icon-btn { width: 48px; height: 48px; background: none; }
+html[data-ui="modern"][data-family="material"] .k-searchbar > .icon-btn[aria-pressed=true] { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+html[data-ui="modern"][data-family="material"] .k-searchbar .k-search-wrap { min-height: 56px; gap: 8px; }
+html[data-ui="modern"][data-family="material"] .k-searchbar .k-search { font-size: calc(16px * var(--fs)); }
+html[data-ui="modern"][data-family="material"] .k-searchbar .k-search-x { width: 48px; min-height: 48px; }
+html[data-ui="modern"][data-family="material"] .k-searchbar .k-search-x .ic { background: none; color: var(--text-2); padding: 0; }
+html[data-ui="modern"][data-family="material"] .k-searchbar .k-search:placeholder-shown + .k-search-x { display: none; }
+html[data-ui="modern"][data-family="material"] .k-fab {
+  width: 56px; height: 56px; border-radius: 16px; color: var(--on-accent-soft); background: var(--accent-soft); backdrop-filter: none;
+  box-shadow: 0 2px 3px rgb(0 0 0 / 18%), 0 4px 8px rgb(0 0 0 / 12%);
+}
+html[data-ui="modern"][data-family="material"] .k-fab::before { content: none; }
+html[data-ui="modern"][data-family="material"] .k-fab .ic { transform: none; width: 24px; height: 24px; }
+html[data-ui="modern"][data-family="material"] .k-fab:active { opacity: 1; background: var(--accent); color: var(--accent-text); transform: none; box-shadow: none; }
+@media (max-height: 480px) {
+  html[data-ui="modern"][data-family="material"] .k-searchbar { padding-block: 4px; }
+  html[data-ui="modern"][data-family="material"] .k-searchbar .k-search-wrap { min-height: 48px; }
+  html[data-ui="modern"][data-family="material"] .k-searchbar .k-fab { width: 48px; height: 48px; border-radius: 12px; }
+}
+
+/* Inline addressing leaves the writing area and formatting toolbar available on short screens. */
+html[data-ui="modern"][data-family="material"] .k-send .ic { transform: rotate(180deg); stroke-width: 2; }
+html[data-ui="modern"][data-family="material"] :is(.k-envelope, .k-note-fields, .k-provider-fields) .select { min-height: 56px; }
+html[data-ui="modern"][data-family="material"] .k-address { min-height: 56px; padding-block: 4px; }
+html[data-ui="modern"][data-family="material"] .k-address .chip { font-size: calc(14px * var(--fs)); min-height: 48px; font-weight: 500; }
+html[data-ui="modern"][data-family="material"] .k-address .chip.removable { padding-inline-start: 12px; background: var(--secondary-soft); color: var(--on-secondary-soft); border-radius: 8px; }
+html[data-ui="modern"][data-family="material"] .k-address .chip-x { width: 48px; height: 48px; }
+html[data-ui="modern"][data-family="material"] .k-address button.chip > .ic { border: 0; width: 20px; height: 20px; }
+html[data-ui="modern"][data-family="material"] .k-envelope .stack > .field-wrap .field { min-height: 56px; grid-template-columns: fit-content(40%) minmax(0, 1fr); }
+html[data-ui="modern"][data-family="material"] .k-envelope .stack > .field-wrap .field-input { min-height: 48px; }
+html[data-ui="modern"][data-family="material"] .k-envelope .stack > .field-wrap :is(.field-label, .field-input) { font-size: calc(16px * var(--fs)); line-height: 1.5; }
+html[data-ui="modern"][data-family="material"] .k-textcard .k-toolbar { background: var(--surface-2); border: 0; border-radius: 16px; padding: 4px; gap: 0; }
+html[data-ui="modern"][data-family="material"] .k-tb { flex-basis: 48px; min-height: 48px; border-radius: 24px; }
+html[data-ui="modern"][data-family="material"] .k-prevmsg { padding: 12px 16px; border: 0; background: var(--surface); border-radius: 12px; }
+
+/* School destinations use the app's original glyphs without the Apple icon tiles. */
+html[data-ui="modern"][data-family="material"] :is(.db-more .row-icon, .st .st-options .row-icon, .modules .wm-tile, .k-hub .k-hub-ic, .k-hub .row-icon) {
+  width: 24px; height: 24px; padding: 0; background: none; color: var(--text-2);
+}
+html[data-ui="modern"][data-family="material"] :is(.db-more .row-icon, .st .st-options .row-icon, .modules .wm-tile) .ic { width: 24px; height: 24px; }
+html[data-ui="modern"][data-family="material"] :is(.db-more .card.list, .st .card.st-options, .modules .card.wm-list, .card.k-hub) { margin-inline: 0; background: none; border-radius: 0; }
+html[data-ui="modern"][data-family="material"] :is(.db-more .list, .st .st-options, .modules .wm-list, .k-hub) > .row + .row::before { content: none; }
+html[data-ui="modern"][data-family="material"] :is(.db-more .list, .st .st-options, .modules .wm-list, .k-hub) > .row { min-height: 56px; padding-inline: var(--gutter); gap: 16px; }
+html[data-ui="modern"][data-family="material"] .db-more .list > .school-profile { margin: 0 var(--gutter) 8px; width: auto; background: var(--surface-2); border-radius: 16px; }
+html[data-ui="modern"][data-family="material"] :is(.db-more .school-profile, .st .st-profile):active { background: var(--surface-3); }
+html[data-ui="modern"][data-family="material"] .st .st-profile { background: var(--surface-2); }
+html[data-ui="modern"][data-family="material"] :is(.db-more, .st:not(.mods), .mods .mod-group) .section { padding-inline: var(--gutter); }
+html[data-ui="modern"][data-family="material"] :is(.db-more, .st) .section h3 {
+  color: var(--accent); font-size: calc(14px * var(--fs)); line-height: 1.43; font-weight: 500;
+}
+html[data-ui="modern"][data-family="material"] .st .st-radio-row.on { background: var(--secondary-soft); color: var(--on-secondary-soft); }
+html[data-ui="modern"][data-family="material"] .st .st-radio-row.on .st-tick { color: inherit; }
+html[data-ui="modern"][data-family="material"] :is(.st .st-destructive, .mods .vault-library .vault-clear) .row-title { text-align: start; }
+html[data-ui="modern"][data-family="material"] :is(.st .st-banner-text .btn, .st .ed-reset) { min-height: 48px; }
+html[data-ui="modern"][data-family="material"] .st .sj-lead { border-radius: 8px; }
+html[data-ui="modern"][data-family="material"] .st .acc-choice { padding-block: 12px; gap: 16px; }
+html[data-ui="modern"][data-family="material"] .mods .mod-edit { min-height: 56px; gap: 12px; }
+html[data-ui="modern"][data-family="material"] .mods .mod-item .sw-row { min-height: 48px; }
+html[data-ui="modern"][data-family="material"] .mods .mod-item .mod-description { margin-top: 0; }
+html[data-ui="modern"][data-family="material"] .mods .mod-content :is(.mod-filters:not(:empty), .mod-actions, .list:has(> .select)) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: 12px; background: none; overflow: visible;
+}
+html[data-ui="modern"][data-family="material"] .mods .mod-content :is(.mod-filters, .mod-actions, .list) > .select { min-height: 56px; background: var(--surface-2); border-radius: 4px 4px 0 0; border-bottom: 1px solid var(--border-strong); }
+html[data-ui="modern"][data-family="material"] .mods .mod-content .mod-actions > .btn {
+  justify-content: center; text-align: center; border-radius: 24px; background: var(--secondary-soft); color: var(--on-secondary-soft);
+  font-size: calc(14px * var(--fs)); line-height: 1.43; font-weight: 500;
+}
+html[data-ui="modern"][data-family="material"] .mods .mod-content :is(.mod-filters, .mod-actions, .list) > :is(.select, .btn)::before { content: none; }
+html[data-ui="modern"][data-family="material"] .mods .mod-content :is(.select, .mod-actions > .btn):active { background: var(--surface-3); color: var(--text); }
+
+/* Sign-in keeps credentials as separate fields and the selected school as one editable choice. */
+html[data-ui="modern"][data-family="material"] .lg-lang { min-height: 48px; box-shadow: none; background: var(--secondary-soft); color: var(--on-secondary-soft); font-size: calc(14px * var(--fs)); font-weight: 500; }
+html[data-ui="modern"][data-family="material"] .lg-lang:active { background: var(--surface-3); color: var(--text); }
+html[data-ui="modern"][data-family="material"] .lg-fields { background: none; gap: 16px; }
+html[data-ui="modern"][data-family="material"] .lg-fields .field-wrap + .field-wrap::before { content: none; }
+html[data-ui="modern"][data-family="material"] .lg-fields .field-help { padding-bottom: 0; }
+html[data-ui="modern"][data-family="material"] .lg-picked { background: var(--surface-2); padding: 16px; flex-wrap: wrap; }
+html[data-ui="modern"][data-family="material"] .lg-picked-text { flex-basis: 8em; }
+html[data-ui="modern"][data-family="material"] .lg-picked .btn { margin-inline-start: auto; }
+html[data-ui="modern"][data-family="material"] .lg-picked-ic { border-radius: 50%; background: var(--accent-soft); color: var(--on-accent-soft); }
+html[data-ui="modern"][data-family="material"] .lg-options { padding: 0; background: none; }
+html[data-ui="modern"][data-family="material"] .lg-options summary { min-height: 56px; }
+html[data-ui="modern"][data-family="material"] .lg-forgot { align-self: flex-end; }
+
+/* Related calendars, task lists and data-entry screens. */
+html[data-ui="modern"][data-family="material"] .cb-cal-grid { grid-template-columns: repeat(7, minmax(48px, 1fr)); }
+html[data-ui="modern"][data-family="material"] .cb-cal-day { min-height: max(48px, 2.5em); border-radius: 24px; }
+html[data-ui="modern"][data-family="material"] :is(.hw-cb .cb-box, .mk-namebtn .cb-box, .cb-tagitem-box, .cb-check) { border-radius: 2px; }
+html[data-ui="modern"][data-family="material"] .hw-card .hw-cb { width: 48px; min-width: 48px; min-height: 48px; margin: 0 4px 0 -12px; }
+html[data-ui="modern"][data-family="material"] :is(.hw-open, .hw-att, .gdpr .gdpr-foot, .pay-tool.icon, .pay-search-input, .em-pick-box) { min-height: 48px; }
+html[data-ui="modern"][data-family="material"] :is(.pay-tool.icon, .em-pick-box) { width: 48px; }
+html[data-ui="modern"][data-family="material"] .pay-search { min-height: 56px; border-radius: 28px; background: var(--surface-3); }
+html[data-ui="modern"][data-family="material"] .pay-chips .chip:not(.removable) { border-radius: 8px; padding-inline: 12px; background: var(--surface-2); }
+html[data-ui="modern"][data-family="material"] .pay-chips .chip.on:not(.removable) { box-shadow: none; background: var(--secondary-soft); color: var(--on-secondary-soft); }
+html[data-ui="modern"][data-family="material"] .ev-day .ev-date { padding-block: 8px; background: var(--surface); }
+html[data-ui="modern"][data-family="material"] .ev-day.today .ev-date { background: var(--accent-soft); color: var(--on-accent-soft); }
+html[data-ui="modern"][data-family="material"] .sub-week { padding-block: 12px; margin-top: 12px; background: var(--surface); border: 0; }
+html[data-ui="modern"][data-family="material"] .sub-time { text-align: start; }
+html[data-ui="modern"][data-family="material"] .em-alarm { background: var(--cancel-soft); }
+
+/* Shared Material title, body and supporting text roles for view-specific elements. */
+html[data-ui="modern"][data-family="material"] :is(
+  .db-heading h3, .school-profile .row-title, .st .st-profile .row-title, .lg-brand,
+  .tt-calbtn, .tt-dayhead, .zn-dcap, .zn-sum-t, .k-detail .k-dtitle,
+  .sub-day-head, .subj-name, .cb-date-label > span, .cb-dh-subject, .hw-d-head .hw-subj,
+  .marking .mk-atom-big, .gdpr .gdpr-rtitle, .pay-card-h, .pay-h2, .pay-month h3
+) {
+  font-size: calc(22px * var(--fs)); line-height: 1.27; letter-spacing: normal; font-weight: 400;
+}
+html[data-ui="modern"][data-family="material"] :is(
+  .tt-dsubj, .tt-droom, .tt-dblock h4, .tt-bantext strong,
+  .zn-body .zn-shead .zn-sname, .zn-cap, .zn-flabel, .zn-trend figcaption, .zn-ms-type, .zn-ft-sem, .zn-fm,
+  .abs-sname-t, .abs-dn strong, .abs-mname, .abs-ddate, .abs-legend-head, .abs-calc > strong, .abs-msg-name, .abs-form-when,
+  .k-dhead .k-dname, .k-card.k-concept .k-subj, .k-quick .k-qhead,
+  .st .st-check-title, .st .st-card-title, .st .acc-name, .st .ed-name, .lg-picked-name, .lg-av-title,
+  .ev-title, .ev-dwd, .hw-card .hw-subj, .hw-d-sec h3, .hw-note-k, .sub-title, .subj-tname,
+  .mk-colinfo-title, .gdpr .gdpr-title, .pay-v, .pay-who, .pay-amt, .campaign .cp-caption
+) {
+  font-size: calc(16px * var(--fs)); line-height: 1.5; font-weight: 500;
+}
+html[data-ui="modern"][data-family="material"] :is(
+  .tt-bantext, .tt-lock > span, .tt-kv .kv .v, .tt-dtext, .tt-hw, .tt-leglabel,
+  .abs-totals > summary, .abs-tools > details > summary, .abs-msg-text,
+  .zn-ms-text, .zn-verbal .bk-html, .zn-ms-text .bk-html,
+  .k-hub .row-title, .k-form .k-flabel, .k-note-fields .k-flabel,
+  :is(.k-envelope, .k-note-fields, .k-provider-fields) .select .select-label,
+  .lg-options summary, .lg-note, .mods .mod-edit, .mods .mod-content .select-label, .mods .mod-content .select-val,
+  .st .mod-disclosure > summary, .st .mod-statistics details > summary, .modules .wm-row .row-title,
+  .sub-period-picker, .sub-desc, .sub-context, .sub-diff, .sub-legend-row, .subj-v, .teach-theme,
+  .hw-text, .hw-d-text, .hw-file-name, .ev-card.open .ev-desc .bk-html, .cb-cal-day, .cb-tags-label, .cb-tagitem, .cb-dname,
+  .gdpr .gdpr-body, .gdpr .gdpr-intro, .pay-entry .row-title, .pay-search-input, .pay-lead, .pay-instr, .pay-sub-title
+) {
+  font-size: calc(16px * var(--fs)); line-height: 1.5;
+}
+html[data-ui="modern"][data-family="material"] :is(
+  .tt-countdown, .tt-dmeta, .tt-dinfo, .tt-status, .tt-dsub, .tt-live, .tt-recflag, .tt-bantype, .tt-kv .kv .k, .tt-swlabel,
+  .zn-latest, .zn-recent, .zn-stats .zn-stat .k, .zn-stats .zn-stat b, .zn-theme, .zn-goal-progress,
+  .zn-impact, .zn-change, .zn-study, .zn-goal-form, .zn-trend, .zn-dsub, .zn-avg .k, .zn-sum-sub,
+  .abs-legend-item, .abs-tot-cap, .abs-tot-item, .abs-pill, .abs-calc details, .abs-projection,
+  .abs-scount, .abs-dwd, .abs-myear, .abs-dn, .abs-msg-range,
+  .k-summary, .k-card:not(.k-concept) .k-subj, .k-card .k-prev, .k-detail .k-dhead,
+  .st .st-profile .row-meta, .st .st-foot, .st .st-note, .st .st-banner-text, .st .acc-choice,
+  .mods .mod-description, .mods .mod-content .row-meta, .mods .mod-content .st-note, .mods .mod-content .st-foot,
+  .mods .mod-disclosure > summary small, .mods-tools .cb-label,
+  .lg-av-sub, .lg-hint, .lg-foot p, .lg-dir-state, .lg-err-detail, .lg-field-err,
+  .sub-week, .sub-time, .sub-meta, .sub-info, .ev-meta, .ev-flags .tag, .ev-desc .bk-html, .hw-foot, .hw-att, .hw-d-state,
+  .cb-hour-time, .cb-group, .cb-theme, .cb-change, .cb-date-label time, .marking .mk-atom-small, .mk-colinfo-meta, .mk-markinfo,
+  .subj-abbr, .subj-real, .teach-meta, .teach-note, .pay-k, .pay-entry .row-meta
+) {
+  font-size: calc(14px * var(--fs)); line-height: 1.43;
+}

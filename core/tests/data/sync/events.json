@@ -1,0 +1,36 @@
+{
+ "Events": [
+  {
+   "Id": "EVT01",
+   "Title": "Sportovní den",
+   "Description": "",
+   "Times": [
+    {
+     "WholeDay": true,
+     "StartTime": "2026-10-14T00:00:00+02:00",
+     "EndTime": "2026-10-14T23:59:00+02:00"
+    }
+   ],
+   "EventType": {
+    "Id": "SA",
+    "Abbrev": "škol",
+    "Name": "školní akce"
+   },
+   "Classes": [
+    {
+     "Id": "K9",
+     "Abbrev": "2.B",
+     "Name": "2.B"
+    }
+   ],
+   "ClassSets": [],
+   "Teachers": [],
+   "TeacherSets": [],
+   "Rooms": [],
+   "RoomSets": [],
+   "Students": [],
+   "Note": null,
+   "DateChanged": "2026-09-20T10:00:00+02:00"
+  }
+ ]
+}

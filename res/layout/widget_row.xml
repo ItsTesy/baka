@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/r_box" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="44dp" android:gravity="center_vertical" android:orientation="horizontal"
+    android:paddingHorizontal="8dp" android:paddingVertical="4dp">
+  <TextView android:id="@+id/r_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:fontFamily="@font/w_daybook" android:fontFeatureSettings="tnum" android:textSize="14sp"/>
+  <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+      android:layout_marginStart="10dp" android:orientation="vertical">
+    <TextView android:id="@+id/r_text" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:fontFamily="@font/w_daybook" android:textSize="16sp" android:maxLines="2" android:ellipsize="end"/>
+    <TextView android:id="@+id/r_note" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:fontFamily="@font/w_daybook" android:textSize="13sp" android:maxLines="2" android:ellipsize="end"/>
+  </LinearLayout>
+  <TextView android:id="@+id/r_room" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:layout_marginStart="6dp" android:maxWidth="74dp" android:maxLines="2" android:ellipsize="end"
+      android:fontFamily="@font/w_daybook" android:textStyle="bold" android:textSize="16sp"/>
+</LinearLayout>

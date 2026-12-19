@@ -1,0 +1,103 @@
+.modules { overflow-wrap: anywhere; }
+.wm-tile, .wm-big { background: var(--tile-fill, var(--surface)); }
+.modules .wm-row { min-height: 64px; padding-top: 12px; padding-bottom: 12px; }
+
+.modules .wm-row .row-title {
+  font-size: calc(16px * var(--fs));
+  line-height: calc(20px * var(--fs));
+  font-weight: 600;
+}
+
+.modules .wm-list .row + .row::before { left: 72px; }
+
+.wm-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.wm-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--tile-outline, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.wm-tile .ic { stroke-width: 1.4; filter: drop-shadow(0 0 1px rgba(255, 255, 255, .25)); }
+
+.wm-trail { position: relative; display: inline-flex; color: var(--accent); }
+
+.wm-spin {
+  display: none;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+.wm-busy .wm-trail .ic { visibility: hidden; }
+
+.wm-busy .wm-spin { display: block; }
+
+.wm-row.wm-busy { background: var(--surface-2); }
+
+.wm-pref { padding: 0; }
+
+.wm-pref .sw-row { padding: 12px 16px; min-height: 56px; }
+
+.wm-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px var(--gutter) 4px;
+  text-align: center;
+}
+
+.wm-big .tile-glyph { stroke-width: 1; }
+
+.wm-head-name {
+  font-size: calc(17px * var(--fs));
+  line-height: calc(24px * var(--fs));
+  font-weight: 600;
+  color: var(--text);
+}
+
+.modules .state { padding-top: 24px; padding-bottom: 24px; }
+
+html[data-ui="modern"] .modules .wm-list .wm-row { min-height: 54px; padding: 11px 16px; gap: 12px; }
+html[data-ui="modern"] .modules .wm-row .row-title { font-size: calc(17px * var(--fs)); line-height: 1.3; font-weight: 400; }
+html[data-ui="modern"] .modules .wm-list .row + .row::before { left: 60px; }
+html[data-ui="modern"] .modules .wm-tile {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--paper);
+  background: var(--accent);
+}
+html[data-ui="modern"] .modules .wm-ankety { background: var(--ok); }
+html[data-ui="modern"] .modules .wm-potvrzeni { background: var(--allday); }
+html[data-ui="modern"] .modules .wm-akademie { background: var(--warn); }
+html[data-ui="modern"] .modules .wm-vyukove-zdroje { background: var(--cool); }
+html[data-ui="modern"] .modules .wm-tile::before { content: none; }
+html[data-ui="modern"] .modules .wm-tile .ic { width: 21px; height: 21px; stroke-width: 1.8; filter: none; }
+html[data-ui="modern"] .modules .wm-trail { color: var(--text-3); }
+html[data-ui="modern"] .wm-trail .ic { width: 17px; height: 17px; }
+html[data-ui="modern"] .modules .card.wm-pref { padding: 0; margin-top: 8px; }

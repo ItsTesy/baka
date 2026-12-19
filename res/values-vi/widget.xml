@@ -1,0 +1,18 @@
+<resources>
+  <string name="w_description">Các tiết học, thời gian và phòng học hôm nay. Nhấn vào một tiết để xem chi tiết.</string>
+  <string name="w_config">Tiện ích thời khóa biểu</string>
+  <string name="w_refresh">Làm mới</string>
+  <string name="w_loading">Đang tải thời khóa biểu…</string>
+  <string name="w_label">Tên tiện ích (không bắt buộc)</string>
+  <string name="w_profile">Hồ sơ</string>
+  <string name="w_follow">Dùng hồ sơ đang hoạt động</string>
+  <string name="w_no_profiles">Đăng nhập vào Baka để xem thời khóa biểu.</string>
+  <string name="w_missing">Hồ sơ đã bị xóa. Hãy chọn hồ sơ khác.</string>
+  <string name="w_error">Không thể tải thời khóa biểu. Hãy thử lại.</string>
+  <string name="w_retry">Thử lại</string>
+  <string name="w_offline">Ngoại tuyến</string>
+  <string name="w_stale">Dữ liệu đã cũ</string>
+  <string name="w_save">Lưu tiện ích</string>
+  <string name="w_cancel">Hủy</string>
+  <string name="w_now">Đang diễn ra</string>
+</resources>

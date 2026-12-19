@@ -1,0 +1,280 @@
+.gdpr, .gdpr-reason { overflow-wrap: anywhere; }
+.gdpr .btn { min-height: 48px; max-width: 100%; white-space: normal; }
+.gdpr .tag { height: auto; max-width: 100%; white-space: normal; }
+.gdpr .gdpr-panel, .gdpr .gdpr-groups { display: flex; flex-direction: column; gap: 16px; }
+
+.gdpr .gdpr-panel[hidden] { display: none; }
+
+html:not([data-ui="modern"]) .gdpr .gdpr-tools .seg { margin: 0 var(--gutter); flex-wrap: wrap; }
+html:not([data-ui="modern"]) .gdpr .gdpr-tools .seg-btn { flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 6px 8px; white-space: normal; }
+.gdpr .gdpr-recv { margin-top: -4px; display: flex; flex-wrap: wrap; gap: 8px; }
+.gdpr .gdpr-recv .chip { min-height: 44px; height: auto; max-width: 100%; white-space: normal; }
+.gdpr-consents { display: flex; flex-direction: column; gap: 12px; }
+
+.gdpr .gdpr-count {
+  font-size: calc(13px * var(--fs));
+  line-height: calc(16px * var(--fs));
+  font-weight: 700;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.gdpr .gdpr-consent { display: flex; flex-direction: column; gap: 10px; }
+
+.gdpr .gdpr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
+
+.gdpr .gdpr-title {
+  font-size: calc(16px * var(--fs));
+  line-height: calc(22px * var(--fs));
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.gdpr .gdpr-head .tag { margin-top: 2px; flex: none; }
+
+.gdpr .gdpr-lines { display: flex; flex-direction: column; gap: 4px; }
+
+.gdpr .gdpr-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: calc(14px * var(--fs));
+  line-height: calc(20px * var(--fs));
+}
+
+.gdpr .gdpr-k { flex: 0 1 7em; color: var(--text-3); }
+.gdpr .gdpr-v { flex: 1 1 11em; min-width: 0; color: var(--text-2); overflow-wrap: anywhere; }
+
+.gdpr .gdpr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--divider, var(--border));
+}
+
+.gdpr .gdpr-date {
+  flex: 1 1 10em;
+  font-size: calc(13px * var(--fs));
+  line-height: calc(16px * var(--fs));
+  color: var(--text-3);
+}
+
+.gdpr .gdpr-cta {
+  font-size: calc(14px * var(--fs));
+  line-height: calc(16px * var(--fs));
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.gdpr .gdpr-foot .chev { margin-left: auto; margin-right: -4px; }
+
+.gdpr .gdpr-comm { padding: 0; overflow: hidden; }
+
+.gdpr .gdpr-person { display: flex; align-items: center; gap: 14px; padding: 16px; }
+
+.gdpr .gdpr-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: calc(14px * var(--fs));
+  font-weight: 700;
+}
+
+.gdpr .gdpr-ptext, .gdpr .gdpr-ctext, .gdpr .gdpr-rtext { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+
+.gdpr .gdpr-pname {
+  font-size: calc(17px * var(--fs));
+  line-height: calc(22px * var(--fs));
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.gdpr .gdpr-contacts { background: var(--surface-2); }
+
+.gdpr .gdpr-contact {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  transition: background-color .12s;
+}
+
+.gdpr .gdpr-contact + .gdpr-contact::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--divider, var(--border));
+}
+
+.gdpr .gdpr-contact.tappable { cursor: pointer; }
+
+.gdpr .gdpr-contact.tappable:active { background: var(--surface-3); }
+
+.gdpr .gdpr-cicon { display: inline-flex; color: var(--text-2); flex: none; }
+
+.gdpr .gdpr-clabel {
+  font-size: calc(13px * var(--fs));
+  line-height: calc(16px * var(--fs));
+  color: var(--text-3);
+}
+
+.gdpr .gdpr-cval {
+  font-size: calc(15px * var(--fs));
+  line-height: calc(20px * var(--fs));
+  overflow-wrap: anywhere;
+}
+
+.gdpr a.gdpr-contact .gdpr-cval { color: var(--accent); }
+
+.gdpr .gdpr-act { color: var(--text-3); flex: none; }
+
+.gdpr .gdpr-reports { display: flex; flex-direction: column; gap: 12px; margin: 0 var(--gutter); }
+
+.gdpr .gdpr-rtile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--card-border, transparent);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .12s;
+}
+
+.gdpr .gdpr-rtile:active { background: var(--surface-2); }
+
+.gdpr .gdpr-ricon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gdpr .gdpr-rlabel {
+  font-size: calc(16px * var(--fs));
+  line-height: calc(20px * var(--fs));
+  font-weight: 600;
+}
+
+.gdpr .gdpr-rsub {
+  font-size: calc(13px * var(--fs));
+  line-height: calc(16px * var(--fs));
+  color: var(--text-3);
+}
+
+.gdpr .gdpr-detail { padding-top: 6px; padding-bottom: 6px; }
+
+.gdpr .gdpr-detail .kv { flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.gdpr .gdpr-detail .kv .k { width: auto; flex: 0 1 8em; }
+.gdpr .gdpr-detail .kv .v { flex: 1 1 11em; }
+
+.gdpr .gdpr-body {
+  font-size: calc(15px * var(--fs));
+  line-height: calc(22px * var(--fs));
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.gdpr .gdpr-body a { color: var(--accent); text-decoration: underline; }
+
+.gdpr .gdpr-actions { display: flex; flex-direction: column; gap: 8px; margin: 0 var(--gutter); }
+
+.gdpr .gdpr-pair { display: flex; flex-direction: column; gap: 10px; }
+
+.gdpr .gdpr-pair .btn { width: 100%; }
+
+@media (min-width: 560px) {
+  .gdpr .gdpr-pair { flex-direction: row; }
+  .gdpr .gdpr-pair .btn { flex: 1; }
+}
+
+.gdpr .gdpr-introcard { display: flex; flex-direction: column; gap: 8px; }
+
+.gdpr .gdpr-rtitle {
+  font-size: calc(17px * var(--fs));
+  line-height: calc(24px * var(--fs));
+  font-weight: 700;
+}
+
+.gdpr .gdpr-intro {
+  font-size: calc(15px * var(--fs));
+  line-height: calc(20px * var(--fs));
+  color: var(--text-2);
+}
+
+.gdpr .gdpr-form { display: flex; flex-direction: column; gap: 8px; margin: 0 var(--gutter); }
+
+.gdpr .gdpr-form .field-input { min-height: 160px; }
+
+.gdpr .gdpr-form .btn { margin-top: 4px; }
+
+.gdpr-reason .field-input { min-height: 120px; }
+
+html[data-ui="modern"] .gdpr .gdpr-count { font-size: calc(17px * var(--fs)); line-height: 1.3; font-weight: 400; }
+html[data-ui="modern"] .gdpr .gdpr-consents { gap: 18px; }
+html[data-ui="modern"] .gdpr .gdpr-consent { gap: 12px; padding: 16px 16px 0; }
+html[data-ui="modern"] .gdpr .gdpr-title { flex: 1 1 10em; font-size: calc(17px * var(--fs)); line-height: 1.3; font-weight: 600; }
+html[data-ui="modern"] .gdpr .gdpr-head .tag { margin: 0; padding: 0; background: none; font-size: calc(15px * var(--fs)); line-height: 1.3; font-weight: 500; }
+html[data-ui="modern"] .gdpr .gdpr-lines { gap: 10px; }
+html[data-ui="modern"] .gdpr .gdpr-line { align-items: baseline; gap: 2px 12px; }
+html[data-ui="modern"] .gdpr :is(.gdpr-line, .gdpr-cta, .gdpr-cval, .gdpr-rlabel) { color: var(--text); font-size: calc(17px * var(--fs)); line-height: 1.3; font-weight: 400; }
+html[data-ui="modern"] .gdpr .gdpr-v { color: var(--text); flex-basis: 13em; }
+html[data-ui="modern"] .gdpr :is(.gdpr-date, .gdpr-clabel, .gdpr-rsub, .gdpr-k) { color: var(--text-2); font-size: calc(13px * var(--fs)); line-height: 1.35; }
+html[data-ui="modern"] .gdpr .gdpr-foot { min-height: 46px; padding: 10px 0; border-color: var(--separator); }
+html[data-ui="modern"] .gdpr .gdpr-foot .gdpr-date { flex: 1 1 auto; }
+html[data-ui="modern"] .gdpr .gdpr-cta { color: var(--accent); }
+html[data-ui="modern"] .gdpr .gdpr-reports {
+  background: var(--surface);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  gap: 0;
+}
+html[data-ui="modern"] .gdpr .gdpr-rtile { position: relative; border: 0; border-radius: 0; box-shadow: none; }
+html[data-ui="modern"] .gdpr .gdpr-rtile + .gdpr-rtile::before,
+html[data-ui="modern"] .gdpr .gdpr-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 54px;
+  height: 1px;
+  background: var(--separator);
+  transform: scaleY(.5);
+}
+html[data-ui="modern"] .gdpr :is(.gdpr-ricon, .gdpr-cicon) { color: var(--accent); background: none; width: 24px; }
+html[data-ui="modern"] .gdpr .gdpr-contacts { background: transparent; }
+html[data-ui="modern"] .gdpr .gdpr-person { gap: 12px; }
+html[data-ui="modern"] .gdpr .gdpr-avatar { color: var(--paper); background: var(--text-2); font-size: calc(15px * var(--fs)); font-weight: 500; }
+html[data-ui="modern"] .gdpr .gdpr-pname { font-weight: 600; }
+html[data-ui="modern"] .gdpr .gdpr-detail .kv { display: flex; padding-block: 12px; }
+html[data-ui="modern"] .gdpr .gdpr-detail .kv .v { flex-basis: 13em; text-align: start; }
+html[data-ui="modern"] .gdpr .gdpr-rtitle { font-size: calc(22px * var(--fs)); font-weight: 600; line-height: 1.25; }
+html[data-ui="modern"] .gdpr :is(.gdpr-body, .gdpr-intro) { font-size: calc(17px * var(--fs)); line-height: 1.45; color: var(--text); }
+html[data-ui="modern"] .gdpr .gdpr-form { gap: 16px; }
