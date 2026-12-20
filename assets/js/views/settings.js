@@ -3247,7 +3247,7 @@
         h('div', { class: 'kv' }, h('span', { class: 'k' }, t('Zařízení')), devV))),
       ...(BK.ios ? [ui.list([ui.row({ icon: 'external-link', title: t('Instalace a aktualizace pro iPhone'), onClick: function () {
         var readme = BK.lang === 'cs' ? 'README.md' : 'README.en.md';
-        BK.native.openWeb('https://github.com/ItsTesy/baka/blob/ios/' + readme + '#iphone', 'Baka').then(function (ok) {
+        BK.native.openWeb('https://github.com/ItsTesy/baka/blob/main/' + readme + '#iphone', 'Baka').then(function (ok) {
           if (!ok) ui.toast(ui.errorText());
         }, function () { ui.toast(ui.errorText()); });
       } })])] : []),

@@ -64,7 +64,7 @@ listing = {
         'privacy': {k: v for k, v in info.items() if k.endswith('UsageDescription')},
     },
 }
-feed = {'name': 'Baka', 'website': repo + '/tree/ios', 'apps': [listing], 'news': []}
+feed = {'name': 'Baka', 'website': repo, 'apps': [listing], 'news': []}
 (folder / 'altstore.json').write_text(json.dumps(feed, indent=2, ensure_ascii=False) + '\n')
 digest = hashlib.sha256()
 with ipa.open('rb') as binary:
