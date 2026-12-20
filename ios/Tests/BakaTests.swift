@@ -20,8 +20,12 @@ final class BakaTests: XCTestCase {
         XCTAssertFalse(controller.trusted(Core.directory.appending(path: "accounts.json")))
 
         func check(_ code: String) async throws {
-            let result = try await web.callAsyncJavaScript(code, arguments: [:], in: nil, in: .page)
-            XCTAssertEqual(result as? Bool, true, code)
+            let result: Any = try await withCheckedThrowingContinuation { reply in
+                web.callAsyncJavaScript(code, arguments: [:], in: nil, in: .page) {
+                    reply.resume(with: $0)
+                }
+            }
+            XCTAssertEqual(result as? Bool, true, "\(result): \(code)")
         }
         func visible(_ condition: String, _ screen: String) async throws {
             let deadline = ContinuousClock.now.advanced(by: .seconds(12))
@@ -41,7 +45,8 @@ final class BakaTests: XCTestCase {
         try await visible("document.querySelector('.ready .ob-foot button')", "choose-layout")
         try await check("""
             const device = await BK.native.appInfo(), bounds = await BK.native.insets();
-            if (!BK.ios || window.Android || !device.sdk || bounds.bottom <= 0 || !window.crypto?.subtle) return false;
+            if (!BK.ios || window.Android || !device.sdk || bounds.bottom <= 0 || !window.crypto?.subtle)
+              return {ios: BK.ios, sdk: device.sdk, bounds, webCrypto: !!window.crypto?.subtle};
             if ((await BK.native.setSetting('mod.appLock', 'false')).ok ||
                 (await BK.native.setSetting('mod.safeMode', 'true')).ok ||
                 (await BK.native.call('upload', '/api/3/komens/attachment', '/etc/hosts')).ok ||
@@ -53,7 +58,7 @@ final class BakaTests: XCTestCase {
         try await visible("!document.querySelector('.ob') && document.querySelector('.lg-card input[type=password]')", "login")
         try await check("""
             const login = await BK.native.login('https://school.invalid', 'test', 'simulator-password', 'Demo', false);
-            if (!login.ok || login.profile.name !== 'Alex') return false;
+            if (!login.ok || login.profile.name !== 'Alex') return login.error || 'unexpected profile';
             await BK.afterLogin(login.profile);
             const session = await BK.native.activeProfile();
             const marks = await BK.api.get('/api/3/marks');
@@ -66,10 +71,12 @@ final class BakaTests: XCTestCase {
         XCTAssertFalse(accounts.contains("simulator-password"))
         XCTAssertFalse(accounts.contains("fixture-refresh-"))
         try await visible("BK.user.data && document.querySelector('#dock:not([hidden])')", "today")
-        try await check("BK.go('#/rozvrh'); return true")
+        try await check("document.querySelector('#dock a[href=\"#/rozvrh\"]').click(); return true")
         try await visible("BK.router.current()?.path === 'rozvrh' && document.querySelector('#view .tt-grid')", "week")
-        try await check("BK.go('#/znamky'); return true")
+        try await check("document.querySelector('#dock a[href=\"#/znamky\"]').click(); return true")
         try await visible("BK.router.current()?.path === 'znamky' && document.querySelector('#view').textContent.includes('Matematika')", "marks")
+        try await check("document.querySelector('#dock a[href=\"#/komens\"]').click(); return true")
+        try await visible("BK.router.current()?.path === 'komens' && document.querySelector('#view').textContent.includes('Inbox')", "komens")
         try await check("BK.go('#/vzhled'); return true")
         try await visible("document.querySelectorAll('.vz-icons img').length === 9 && !document.querySelector('.vz-custom-icon')", "appearance")
         try await check("""

@@ -3,7 +3,7 @@ import EventKit
 import EventKitUI
 import UIKit
 
-@MainActor final class CalendarExport: NSObject, EKEventEditViewDelegate {
+@MainActor final class CalendarExport: NSObject, @MainActor EKEventEditViewDelegate {
     private static let school = SchoolCalendar()
 
     func handle(_ name: String, _ args: [String], from host: UIViewController) async -> Any {

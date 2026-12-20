@@ -80,7 +80,7 @@ enum Core {
 
     @MainActor static func request(_ command: [String: Any]) async -> Any {
         await withCheckedContinuation { continuation in
-            let work = { continuation.resume(returning: run(command)) }
+            let work: @Sendable () -> Void = { continuation.resume(returning: run(command)) }
             switch command["cmd"] as? String {
             case "call", "login", "sync", "publicGet", "download", "upload", "vault", "excuseWriter":
                 network.addOperation(work)

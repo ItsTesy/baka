@@ -215,7 +215,7 @@ private func stageAttachment(_ location: String, size: Int, name: String, pid: S
 }
 
 @MainActor final class BakaFiles: NSObject, UIDocumentPickerDelegate, PHPickerViewControllerDelegate,
-    UIImagePickerControllerDelegate, UINavigationControllerDelegate, UIAdaptivePresentationControllerDelegate, QLPreviewControllerDelegate {
+    UIImagePickerControllerDelegate, UINavigationControllerDelegate, UIAdaptivePresentationControllerDelegate, @MainActor QLPreviewControllerDelegate {
     private struct Session: Equatable {
         let pid: String
         let guest: Bool
