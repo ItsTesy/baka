@@ -212,13 +212,13 @@
       rail.classList.toggle('folded', crowded);
     });
     var revealFrame = 0;
+    var editable = 'input:not([type=checkbox],[type=radio],[type=range]), textarea, [contenteditable=true]';
     function revealField() {
       if (revealFrame || !document.documentElement.classList.contains('typing')) return;
       revealFrame = requestAnimationFrame(function () {
         revealFrame = 0;
         var field = document.activeElement;
-        if (document.documentElement.classList.contains('typing') &&
-            field && field.matches('input:not([type=checkbox],[type=radio],[type=range]), textarea, [contenteditable=true]')) {
+        if (document.documentElement.classList.contains('typing') && field && field.matches(editable)) {
           field.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }
       });
@@ -226,7 +226,16 @@
     BK.events.on('insets', revealField);
     document.addEventListener('focusin', revealField);
     if (BK.ios) {
-      // The keyboard guide can resize WKWebView after the keyboard inset arrives.
+      var editing = false;
+      function syncEditing() {
+        var focused = !!document.activeElement?.matches(editable);
+        if (editing === focused) return;
+        editing = focused;
+        BK.native.call('editingField', focused);
+      }
+      document.addEventListener('focusin', syncEditing);
+      document.addEventListener('focusout', function () { queueMicrotask(syncEditing); });
+      BK.events.on('route', syncEditing);
       window.addEventListener('resize', revealField);
       // WebKit doesn't focus a tapped button. Remember the opener as its click bubbles.
       document.addEventListener('click', function (e) {
@@ -1381,8 +1390,8 @@
       busy = true;
       ind.classList.replace('armed', 'busy');
       ind.style.transform = 'translateY(64px)';
-      BK.refresh().then(end, end);
-      function end() {
+      BK.refresh().then(finish, finish);
+      function finish() {
         busy = false;
         reset();
       }

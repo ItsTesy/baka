@@ -60,6 +60,13 @@
     touch('touchmove', 105, 150, surface);
     touch('touchend', 110, 120, surface);
     assert(directions.length === 1 && directions[0] === 1 && !refreshes, 'A horizontal swipe must move exactly one tab');
+    for (var n = 1; n <= 2; n++) {
+      touch('touchstart', 100);
+      touch('touchmove', 260);
+      touch('touchend', 260);
+      await frame();
+      assert(refreshes === n && !document.querySelector('.ptr.busy'), 'A completed refresh blocked the next pull');
+    }
   } finally {
     surface.remove();
     BK.events.off('refresh', count);

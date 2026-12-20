@@ -80,7 +80,8 @@ final class BakaTests: XCTestCase {
             document.querySelector('.lg-card > button.primary').click();
             return true;
             """)
-        try await visible("BK.user.data && document.querySelector('#dock:not([hidden])')", "today")
+        try await visible("BK.user.data && !document.documentElement.classList.contains('typing') && document.querySelector('#dock')?.offsetHeight > 0", "today")
+        XCTAssertEqual(web.bounds.height, controller.view.bounds.height, accuracy: 1)
         try await check("""
             const session = await BK.native.activeProfile();
             const marks = await BK.api.get('/api/3/marks');
@@ -110,6 +111,14 @@ final class BakaTests: XCTestCase {
         try await visible("BK.router.current()?.path === 'komens'", "back")
         try await check("BK.go('#/mods'); return true")
         try await visible("document.querySelector('.mods-tools input[type=search]')", "mods")
+        try await check("""
+            const search = document.querySelector('.mods-tools input[type=search]');
+            search.focus();
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            search.blur();
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            return !((await BK.native.insets()).keyboard) && !document.documentElement.classList.contains('typing');
+            """)
         let harness = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "navigation", withExtension: "js"))
         let navigation = try String(contentsOf: harness, encoding: .utf8)
         try await check("const result = await \(navigation); return result.ok;")

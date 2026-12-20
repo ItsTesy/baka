@@ -12,6 +12,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
     private var challenge: LAContext?
     private var loaded = false
     private var needsReload = false
+    private var editingBottom: NSLayoutConstraint?
     private var sentInsets: NSDictionary?
     private var active = false
     private var resumed = false
@@ -100,9 +101,13 @@ final class BakaController: UIViewController, WKNavigationDelegate {
             browser.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(browser)
             view.keyboardLayoutGuide.usesBottomSafeArea = false
+            // the keyboard guide can retain an accessory bar after webkit loses focus
+            editingBottom = browser.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor)
+            let bottom = browser.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+            bottom.priority = .defaultHigh
             NSLayoutConstraint.activate([
                 browser.topAnchor.constraint(equalTo: view.topAnchor),
-                browser.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
+                bottom,
                 browser.leadingAnchor.constraint(equalTo: view.leadingAnchor),
                 browser.trailingAnchor.constraint(equalTo: view.trailingAnchor)
             ])
@@ -145,6 +150,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         files.invalidate()
         web?.configuration.userContentController.removeScriptMessageHandler(forName: "baka", contentWorld: .page)
         web?.removeFromSuperview()
+        editingBottom = nil
         web = nil
         loaded = false
         needsReload = false
@@ -236,6 +242,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         files.invalidate()
+        editingBottom?.isActive = false
         loaded = false
         sentInsets = nil
         needsReload = true
@@ -264,9 +271,14 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         return true
     }
 
+    func setEditingField(_ editing: Bool) {
+        editingBottom?.isActive = editing
+        updateInsets()
+    }
+
     var insets: [String: Any] {
         let safe = view.safeAreaInsets
-        let keyboard = view.keyboardLayoutGuide.layoutFrame.height > safe.bottom
+        let keyboard = editingBottom?.isActive == true && view.keyboardLayoutGuide.layoutFrame.height > safe.bottom
         return ["top": safe.top, "left": safe.left, "right": safe.right, "bottom": keyboard ? 0 : safe.bottom,
                 "keyboard": keyboard, "reduceMotion": UIAccessibility.isReduceMotionEnabled,
                 "reduceTransparency": UIAccessibility.isReduceTransparencyEnabled,

@@ -81,6 +81,9 @@ extension BakaController: WKScriptMessageHandlerWithReply {
             guard let colors = object(a[0]) else { return failure("invalid_input") }
             applyChrome(colors)
             return await Core.request(["cmd": name, "colors": colors])
+        case ("editingField", 1):
+            setEditingField(a[0] == "true")
+            return true
         case ("insets", 0): return insets
         case ("launchRoute", 0):
             defer { app.pendingRoute = "" }
