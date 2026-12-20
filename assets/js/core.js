@@ -1,6 +1,9 @@
 (function () {
   'use strict';
   var BK = window.BK = window.BK || {};
+  var iosBridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.baka;
+  BK.ios = !!iosBridge;
+  if (BK.ios) document.documentElement.classList.add('ios');
 
   var events = {};
   BK.events = {
@@ -35,7 +38,7 @@
     setSetting: 2, setThemeColors: 1, insets: 0, launchRoute: 0, openExternal: 1, openWeb: 2,
     openUri: 2, share: 1, shareUri: 2, appInfo: 0, notificationsAllowed: 0,
     requestNotificationPermission: 0, batteryOptimized: 0, openBatterySettings: 0, haptic: 1, exit: 0,
-    addToCalendar: 6, timetableImage: 3, calendar: 3
+    addToCalendar: BK.ios ? 7 : 6, timetableImage: 3, calendar: 3
   };
 
   var pending = {};
@@ -137,6 +140,7 @@
         while (args.length < n) args.push('');
         if (args.length > n) args.length = n;
       }
+      if (iosBridge) return iosBridge.postMessage([name, args]);
       return window.Android ? callAndroid(name, args) : callDev(name, args);
     }
   };
@@ -157,6 +161,7 @@
     });
     document.documentElement.classList.toggle('typing', !!v.keyboard);
     document.documentElement.classList.toggle('reduce-motion', !!v.reduceMotion);
+    if (BK.ios) document.documentElement.classList.toggle('reduce-transparency', !!v.reduceTransparency);
     BK.events.emit('insets', v);
   };
 
@@ -592,11 +597,11 @@
     start: function () {
       history.scrollRestoration = 'manual';
       window.addEventListener('hashchange', function () {
-        if (!current || current.hash !== location.hash) BK.router.render();
+        if (!current || current.hash !== location.hash) BK.router.render(true);
       });
       BK.router.render();
     },
-    render: function () {
+    render: function (navigated) {
       var hash = location.hash || BK.home;
       if (hash === '#' || hash === '#/') hash = BK.home;
       if (BK.router.guard) {
@@ -613,7 +618,8 @@
       var slot = history.state && history.state.bk;
       var back = Number.isInteger(slot) && slot >= 0 && slot < stack.length - 1;
       if (back) stack.length = slot + 1;
-      else if (!top || (slot !== stack.length - 1 && top.hash !== hash)) {
+      // webkit can carry the previous slot into a new fragment navigation
+      else if (!top || (top.hash !== hash && (navigated || slot !== stack.length - 1))) {
         history.replaceState({ bk: stack.length }, '');
         stack.push({ scrollY: 0, state: {} });
       }

@@ -568,6 +568,18 @@ html[data-ui="modern"] .zn-school { justify-content: center; }
 html[data-ui="modern"] .zn-school .k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 html[data-ui="modern"] .zn-school b { max-width: 100%; text-align: center; font-size: calc(24px * var(--fs)); line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
 html[data-ui="modern"] .zn-school b.long { font-size: calc(17px * var(--fs)); }
+html.ios[data-ui="modern"] .zn-records { container: grades / inline-size; }
+@container grades (width < 14em) {
+  html.ios .zn-records .zn-columns { display: none; }
+  .zn-records > .card { --zn-indent: var(--gutter); }
+  html.ios .zn-records :is(.zn-shead, .zn-dc, .zn-mrow) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+  .zn-records :is(.zn-shead-text, .zn-mtext) { grid-area: 2 / 1 / 3 / -1; }
+  .zn-records :is(.zn-school, .zn-mcol) { justify-self: start; }
+  html.ios .zn-school .k { position: static; width: auto; height: auto; clip-path: none; }
+}
 html[data-ui="modern"] .zn-body .zn-shead .zn-sname,
 html[data-ui="modern"] .zn-cap { color: var(--text); font-size: calc(17px * var(--fs)); line-height: 1.3; font-weight: 600; }
 html[data-ui="modern"] .zn-scard.tinted .zn-sname::before {

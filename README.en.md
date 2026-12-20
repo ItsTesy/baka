@@ -5,19 +5,16 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
-  <a href="CHANGELOG.md"><img src=".github/readme/release.png" width="54" alt="v0.46"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/apk.png" width="66" alt="4.4 MB APK"></a>
-  <a href="LICENSE"><img src=".github/readme/mit.png" width="51" alt="Code: MIT"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/ItsTesy/baka/releases/latest/download/baka.apk"><strong>Download APK</strong></a> ·
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><strong>Android · Download APK</strong></a>
+  &nbsp; / &nbsp;
+  <a href="#iphone"><strong>iPhone · Install with AltStore</strong></a><br>
+  <a href="#android">Android 13+</a> ·
+  <a href="#iphone">iOS 17+</a> ·
   <a href="themes/">Themes</a> ·
   <a href="#mods">48 mods</a>
 </p>
 
-**baka** is an unofficial Android app for Bakaláři. You can sign in with your school account and keep the official app installed.
+**baka** is an unofficial Bakaláři app for Android and iPhone. You can sign in with your school account and keep the official app installed.
 
 You can add private notes to lessons in your timetable or see how your next test could change your average. Each mod has its own switch.
 
@@ -25,8 +22,20 @@ You can add private notes to lessons in your timetable or see how your next test
   <img src=".github/readme/rozvrh.webp" width="30%" alt="Colour-coded week with a note on Monday’s maths lesson">
   <img src=".github/readme/znamky.webp" width="30%" alt="Four maths marks and their weighted average in Minimal Blue">
   <img src=".github/readme/upravy.webp" width="30%" alt="Mod switches in Material Teal"><br>
-  <sub>Timetable, marks and mod settings on a demo account.</sub>
+  <sub>Android: timetable, marks and mod settings on a demo account.</sub>
 </p>
+
+<details>
+<summary>What does Baka look like on iPhone?</summary>
+
+<p align="center">
+  <img src=".github/readme/iphone-today.webp" width="30%" alt="Monday’s lessons starting with maths in room 105">
+  <img src=".github/readme/iphone-week.webp" width="30%" alt="Weekly timetable with room numbers and a change on Wednesday">
+  <img src=".github/readme/iphone-marks.webp" width="30%" alt="Subject averages and a new 2 in maths"><br>
+  <sub>iPhone: today’s lessons, the full week and marks on a demo account.</sub>
+</p>
+
+</details>
 
 <details>
 <summary>Screen recordings: switching tabs, changing themes and trying a mark</summary>
@@ -43,15 +52,54 @@ The [grade calculator](.github/readme/vypocet.webp) on the right starts with a m
 
 ## Install
 
-You need **Android 13 or later (arm64)**.
+### Android
 
-1. Download [baka.apk](https://github.com/ItsTesy/baka/releases/latest/download/baka.apk) on your phone.
+<p>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
+  <a href="CHANGELOG.md"><img src=".github/readme/release.png" width="54" alt="v0.46"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="4.4 MB APK"></a>
+</p>
+
+1. Download [baka.apk](https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk) on a phone running **Android 13 or later (arm64)**.
 2. Open the file and confirm the installation. If you allow your browser to install apps, turn that permission back off afterwards.
 3. Find your school in Baka or enter its Bakaláři address. **Check the address before entering your school password.**
 
 To update, open the new APK. If Android reports a signature mismatch, don’t uninstall the old version. You’d lose your local data.
 
 [What’s new in 0.46](CHANGELOG.md) · [Report a bug](https://github.com/ItsTesy/baka/issues/new?template=bug.yml) · [Suggest a feature](https://github.com/ItsTesy/baka/issues/new?template=feature.yml)
+
+### iPhone
+
+**iOS 17 or later** · [Baka 0.46.1](https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1) · [Download IPA](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa) · [SHA-256](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa.sha256)
+
+Baka isn’t on the App Store. **AltStore Classic** (not PAL) downloads the unsigned IPA and signs it with your Apple account. A free account works. You don’t need to download the IPA yourself.
+
+1. Set up AltStore Classic from a [Mac](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos) or [Windows PC](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) with your Apple account. Follow the prompts to trust your developer profile and enable Developer Mode on the iPhone.
+2. In AltStore, open **Browse → Sources → +** and paste this address:
+
+   `https://raw.githubusercontent.com/ItsTesy/baka/main/altstore.json`
+
+3. Add the source and install Baka. Check the school address before entering your school password. Only enter it in Baka, never in the signing tool.
+
+With a free Apple account, refresh the signature in **My Apps** at least every seven days while AltServer is running on the same network. Update in place with the same account and app ID. Deleting Baka removes local notes and drafts.
+
+Version 0.46.1 passed [iPhone simulator tests](https://github.com/ItsTesy/baka/actions/runs/50659006575) with a demo account. It hasn’t been tested on a physical iPhone or with a real school account yet.
+
+Long-press the icon for shortcuts to modules your account can access. iOS schedules background checks, so alerts can be late. AppLock hides notification details but can’t block screenshots. You can switch between nine icons. Widgets and custom image shortcuts inside Baka are Android-only.
+
+<details>
+<summary>Build from source on a Mac</summary>
+
+Install Xcode with an iOS Simulator, Rust via rustup, XcodeGen, Node.js and Python 3 with Pillow. Run these commands from the repo root:
+
+```sh
+python3 ios/prepare.py
+open ios/Baka.xcodeproj
+```
+
+Choose the Baka scheme and an iPhone simulator. Run with ⌘R or test with ⌘U. For your own iPhone, select your team and a unique bundle ID under **Signing & Capabilities** first. Run the preparation command again after changing the icons, version, demo data or project structure.
+
+</details>
 
 ## Mods
 
@@ -133,7 +181,7 @@ Open **Settings → Baka Mods** and switch on the ones you want. Tap a mod’s n
 - **Custom notifications**: edit the wording and pick the subjects you care about.
 - **Offline attachments**: save individual files or fetch them automatically from selected Komens and homework folders.
 - **Screenshot mode**: hide account details and Komens previews. Open messages and forms are still visible.
-- **AppLock**: require Android authentication on return and block screenshots. Widgets and notifications stay visible.
+- **AppLock**: require device authentication on return. On iPhone, it hides notification details. On Android, it blocks screenshots but leaves notifications and widgets visible.
 
 </details>
 
@@ -163,7 +211,7 @@ You can switch to an older Bakaláři layout in **Settings → Appearance → In
 
 Add, hide or restore themes in **Settings → Appearance → Interface style**. You can also rename, edit or delete your own themes there.
 
-Choose from [nine icons](.github/readme/ikony.webp) in **Settings → Appearance → App icon**. Both Natsuki and chibi come in blue and rose. You can also use your own image for a home screen shortcut. The app drawer keeps the built-in icon you picked.
+Choose from [nine icons](.github/readme/ikony.webp) in **Settings → Appearance → App icon**. Both Natsuki and chibi come in blue and rose. On Android you can also use your own image for a home screen shortcut. The app drawer keeps the built-in icon you picked.
 
 ## FAQ
 
@@ -172,17 +220,17 @@ Choose from [nine icons](.github/readme/ikony.webp) in **Settings → Appearance
 
 | When you… | On your device | What leaves it |
 | --- | --- | --- |
-| Find a school and sign in | [Android Keystore protects the key](src/sh/tesy/baka/Vault.java). Saved passwords and refresh tokens are encrypted. | The Bakaláři directory gets a town lookup. Your selected school server gets your username and password over HTTPS. |
+| Find a school and sign in | Saved passwords and refresh tokens are encrypted. [Android Keystore](src/sh/tesy/baka/Vault.java) or [iOS Keychain](ios/Baka/Core.swift) protects the key. | The Bakaláři directory gets a town lookup. Your selected school server gets your username and password over HTTPS. |
 | Read your timetable, marks and messages | Cached data, lesson notes and local history. | Baka syncs with school, including in the background. Opening a message may mark it as read on the server. |
 | Try a hypothetical mark | **Grade calculator** keeps your estimates local. | The separate school **Predictor** in Marks [sends the subject, trial marks, weights and point limits](assets/js/views/marks.js) to `/marks/what-if`. It doesn’t record a real grade. |
 | Write in Komens | Templates stay on your phone. The countdown delays only the final send. | Attachments can upload and ordinary drafts can autosave to school while you type. Baka asks before saving an absence note to the server. |
 | Share your timetable | Baka creates the image locally. The preview shows exactly what you’ll share. | Only the app you choose in the share sheet gets the image. |
 | Connect a calendar | Baka asks for read and write access when you choose a calendar. | A synced calendar can send events to its provider. People with access to a shared calendar may also see them. |
 | Connect your own AI | Baka fills in the dates, lessons, reason and message on your device. | After you confirm, [the provider gets](core/tests/excuse_writer.rs) only the language and who you’re writing for from the form, plus the model name and API authentication. |
-| Open a page inside Baka | Android handles web cookies. | You connect directly to that site. It still sees normal web requests. |
+| Open a page inside Baka | Android or the iOS Safari view handles web cookies. | You connect directly to that site. It still sees normal web requests. |
 | Export something | **School records JSON is unencrypted.** It includes message bodies without attachments. | You choose where to send it. Profile transfer uses a separate password and includes identifiers and school URLs, not school passwords or drafts. Theme codes can include custom CSS. |
 
-Removing an account deletes its local notes and archive. **Mod safe mode** pauses AppLock too. Android asks for authentication first if the lock is on.
+Removing an account deletes its local notes and archive. **Mod safe mode** pauses AppLock too. If the lock is on, your phone asks you to authenticate first.
 
 </details>
 
@@ -193,9 +241,9 @@ Removing an account deletes its local notes and archive. **Mod safe mode** pause
 
 **Do I need my school password?** Yes, to access your own account. You can try the [demo](#demo) or read the [sign-in code](core/src) first. If your school doesn’t allow third-party clients, use the official app.
 
-**Will it work at my school?** You need Android 13 or later, `arm64-v8a` and a school with an accessible Bakaláři API. Modules depend on the school and account type.
+**Will it work at my school?** Your school needs an accessible Bakaláři API. Modules depend on the school and account type.
 
-**iPhone?** iOS can’t run an APK. Use the school website or [official iPhone app](https://apps.apple.com/cz/app/bakal%C3%A1%C5%99i-online/id1459368580).
+**Can I install the APK on an iPhone?** No, use the [iPhone build](#iphone) instead.
 
 </details>
 
@@ -204,13 +252,13 @@ Removing an account deletes its local notes and archive. **Mod safe mode** pause
 
 | | [Bakaláři OnLine](https://play.google.com/store/apps/details?id=cz.bakalari.mobile&hl=cs) | baka |
 | --- | --- | --- |
-| Install | Google Play or App Store | Standalone Android APK |
+| Install | Google Play or App Store | Android APK or self-signed iPhone IPA |
 | School day | Timetable, substitutions, marks, homework, attendance and Komens | Same basics, subject to school permissions |
 | Offline | Previously loaded timetable and substitutions | Cached data, local search and selected attachments |
-| Alerts | Push notifications from Bakaláři | Periodic checks scheduled by Android. Alerts can arrive later. |
+| Alerts | Push notifications from Bakaláři | Periodic checks scheduled by the phone. Alerts can arrive later. |
 | Personal touches | For example, an account picture | 48 mods, six styles, CSS, gestures and nine icons |
 
-The official column is based on the store listing. Both apps support a timetable widget and account switching.
+The official column is based on the store listing. Both apps let you switch accounts. Baka’s timetable widget is only available on Android.
 
 </details>
 
@@ -224,7 +272,7 @@ Try a student, parent or teacher account with fictional data in your browser. On
 
 Open `http://127.0.0.1:8795/` to see the student account. To switch roles, stop the demo with `Ctrl+C` and run `./dev/demo.sh parent` or `./dev/demo.sh teacher`.
 
-The first build downloads dependencies. After that, the demo reads local files and simulates writes. The teacher gradebook is read-only. Android features aren’t available in the browser. Don’t enter real account details.
+The first build downloads dependencies. After that, the demo reads local files and simulates writes. The teacher gradebook is read-only. You can’t try features that depend on Android or iOS in the browser. Don’t enter real account details.
 
 [Write your own mod](docs/mods.md) · [Demo data](dev/demo.mjs) · [Test APKs](https://github.com/ItsTesy/baka/actions/workflows/test-apk.yml)
 
@@ -259,6 +307,8 @@ It’s the first four letters of **Baka**láři and the Japanese word ばか (�
 
 <details>
 <summary>Credits and licences</summary>
+
+<a href="LICENSE"><img src=".github/readme/mit.png" width="51" alt="Code: MIT"></a>
 
 Baka is a student project with no affiliation to BAKALÁŘI software s.r.o. or Team Salvato. Code: [MIT](LICENSE). Source Sans 3 and Daybook Sans: [SIL OFL 1.1](assets/licenses/OFL.txt). [Tabler Icons](assets/licenses/tabler-icons-MIT.txt): MIT.
 

@@ -10,7 +10,7 @@
     'Nástroje': ['Tools', 'Інструменти', 'Công cụ'],
     'Nouzový režim úprav': ['Mod safe mode', 'Безпечний режим модів', 'Chế độ an toàn cho bản mod'],
     'Pozastaví všechny úpravy. Nastavení zůstane uložené.': ['Pause all mods without losing their settings.', 'Призупинити всі моди, зберігши їхні налаштування.', 'Tạm dừng tất cả bản mod và giữ nguyên cài đặt.'],
-    'Pozastaví se i zámek aplikace. Android vyžádá ověření.': ['This also pauses AppLock. Android will ask you to authenticate.', 'Блокування також буде призупинено. Android попросить підтвердити особу.', 'Khóa ứng dụng cũng sẽ tạm dừng. Android sẽ yêu cầu xác thực.'],
+    'Pozastaví se i zámek aplikace. Telefon vyžádá ověření.': ['This also pauses AppLock. Your phone will ask you to authenticate.', 'Блокування також буде призупинено. Телефон попросить підтвердити особу.', 'Khóa ứng dụng cũng sẽ tạm dừng. Điện thoại sẽ yêu cầu xác thực.'],
     'Úpravy jsou pozastavené.': ['Mods are paused.', 'Моди призупинено.', 'Các bản mod đang tạm dừng.'],
     'Volitelné doplňky': ['Optional integrations', 'Додаткові інтеграції', 'Tiện ích tùy chọn'],
     'Používat úpravu': ['Enable mod', 'Увімкнути мод', 'Bật bản mod'],
@@ -25,7 +25,9 @@
     'Nastavení: {name}': ['Configure {name}', 'Налаштувати {name}', 'Cấu hình {name}'],
     'Změnu se nepodařilo uložit.': ['Could not save this change.', 'Не вдалося зберегти зміни.', 'Không lưu được thay đổi.'],
     'Zamknout nyní': ['Lock now', 'Заблокувати зараз', 'Khóa ngay'],
-    'Zámek lze nastavit jen v aplikaci Android s uloženým účtem.': ['Set up AppLock in the Android app with a saved account.', 'Налаштуйте блокування в застосунку Android зі збереженим обліковим записом.', 'Thiết lập khóa trong ứng dụng Android với tài khoản đã lưu.'],
+    'Zámek lze nastavit jen v mobilní aplikaci s uloženým účtem.': ['Set up AppLock in the mobile app with a saved account.', 'Налаштуйте блокування в мобільному застосунку зі збереженим обліковим записом.', 'Thiết lập khóa trong ứng dụng di động với tài khoản đã lưu.'],
+    'Zámek skryje obsah oznámení a náhled aplikace. Snímkům obrazovky nezabrání.': ['AppLock hides notification details and the app switcher preview. It can’t block screenshots.', 'Блокування приховує вміст сповіщень і попередній перегляд застосунку. Воно не блокує знімки екрана.', 'Khóa ứng dụng ẩn nội dung thông báo và bản xem trước ứng dụng. Tính năng này không chặn ảnh chụp màn hình.'],
+    'Nejdřív v nastavení iPhonu zapněte kód zámku.': ['Set a passcode in iPhone Settings first.', 'Спочатку налаштуйте код допуску в параметрах iPhone.', 'Trước tiên hãy đặt mật mã trong Cài đặt iPhone.'],
     'Widgety a oznámení zůstávají mimo zámek aplikace.': ['AppLock does not hide widgets or notifications.', 'Блокування не приховує віджети й сповіщення.', 'Khóa ứng dụng không ẩn tiện ích và thông báo.'],
     'Hledat úpravy': ['Search mods', 'Шукати моди', 'Tìm bản mod'],
     'Jen zapnuté': ['Enabled only', 'Лише ввімкнені', 'Chỉ mục đang bật'],
@@ -121,9 +123,10 @@
   function save(id, value) { return store('mod.' + id, value); }
 
   function change(id, on, control, done) {
-    if ((id !== 'safeMode' && id !== 'appLock') || !window.Android || BK.profile.oneTime) {
+    var mobile = window.Android || BK.ios;
+    if ((id !== 'safeMode' && id !== 'appLock') || !mobile || BK.profile.oneTime) {
       var pending = save(id, on);
-      if (id === 'tomorrowBriefing' && on && window.Android && !BK.profile.oneTime) {
+      if (id === 'tomorrowBriefing' && on && mobile && !BK.profile.oneTime) {
         pending.then(function (saved) {
           if (saved && BK.mod(id)) return BK.native.notificationsAllowed().then(function (allowed) {
             if (allowed === false) return BK.native.requestNotificationPermission();
@@ -141,7 +144,7 @@
       if (session !== BK.session) return;
       control.input.disabled = false;
       if (!r || !r.ok) {
-        if (!r || !r.cancelled) ui.toast(t('Změnu se nepodařilo uložit.'));
+        if (!r || !r.cancelled) ui.toast(t(r && r.error === 'no_passcode' ? 'Nejdřív v nastavení iPhonu zapněte kód zámku.' : 'Změnu se nepodařilo uložit.'));
         return;
       }
       control.input.checked = on;
@@ -153,11 +156,11 @@
   }
 
   function unavailable(mod) {
-    return mod.id === 'appLock' && (!window.Android || BK.profile.oneTime);
+    return mod.id === 'appLock' && ((!window.Android && !BK.ios) || BK.profile.oneTime);
   }
 
   function description(mod) {
-    return t(unavailable(mod) ? 'Zámek lze nastavit jen v aplikaci Android s uloženým účtem.' : mod.description);
+    return t(unavailable(mod) ? 'Zámek lze nastavit jen v mobilní aplikaci s uloženým účtem.' : mod.description);
   }
 
   function toggle(mod, done, label) {
@@ -236,7 +239,7 @@
     var safe = ui.toggle({ label: 'Nouzový režim úprav', checked: paused,
       onChange: function (on) { change('safeMode', on, safe, function () { BK.router.refresh(); }); } });
     function notice() {
-      return t(paused ? 'Úpravy jsou pozastavené.' : BK.mod('appLock') ? 'Pozastaví se i zámek aplikace. Android vyžádá ověření.' : 'Pozastaví všechny úpravy. Nastavení zůstane uložené.');
+      return t(paused ? 'Úpravy jsou pozastavené.' : BK.mod('appLock') ? 'Pozastaví se i zámek aplikace. Telefon vyžádá ověření.' : 'Pozastaví všechny úpravy. Nastavení zůstane uložené.');
     }
     var tools = h('div', { class: 'mods-tools' }, search.el, h('div', null, enabled.el, count));
     var safety = setting(safe, notice());
@@ -374,13 +377,18 @@
   add('weightedAverage', 'grades', 'Vlastní vážený průměr', 'Spočítá průměr ze známek a jejich vah. Školní průměr nezmění.', visit('marks'), ['gradeImpact', 'subjectGoals']);
   add('privacy', 'privacy', 'Režim pro snímky obrazovky', 'Skryje údaje o účtech a náhledy v Komens. Otevřené zprávy a formuláře zůstanou čitelné.',
     function (el) { el.appendChild(ui.list([ui.row({ title: t('Účty'), href: '#/ucty' })])); });
-  add('appLock', 'privacy', 'AppLock', [
+  add('appLock', 'privacy', 'AppLock', BK.ios ? [
+    'Při otevření a návratu do aplikace vyžaduje Face ID, Touch ID nebo kód zařízení.',
+    'Require Face ID, Touch ID or your passcode when opening or returning to Baka.',
+    'Під час відкриття та повернення потрібні Face ID, Touch ID або код пристрою.',
+    'Yêu cầu Face ID, Touch ID hoặc mật mã khi mở hay quay lại Baka.'
+  ] : [
     'Při otevření a návratu do aplikace vyžaduje biometrii nebo zámek obrazovky. Blokuje snímky obrazovky.',
     'Require biometrics or your device credential when opening or returning to Baka. Blocks screenshots.',
     'Під час відкриття та повернення потрібні біометрія чи код пристрою. Знімки екрана заблоковано.',
     'Yêu cầu sinh trắc học hoặc mã khóa thiết bị khi mở hay quay lại Baka. Chặn ảnh chụp màn hình.'
   ], function (el) {
-    el.append(h('p', { class: 'st-note' }, t('Widgety a oznámení zůstávají mimo zámek aplikace.')),
+    el.append(h('p', { class: 'st-note' }, t(BK.ios ? 'Zámek skryje obsah oznámení a náhled aplikace. Snímkům obrazovky nezabrání.' : 'Widgety a oznámení zůstávají mimo zámek aplikace.')),
       ui.list([ui.row({ title: t('Zamknout nyní'), onClick: function () {
         BK.native.appLock('lock').catch(function () { ui.toast(t('Změnu se nepodařilo uložit.')); });
       } })]));

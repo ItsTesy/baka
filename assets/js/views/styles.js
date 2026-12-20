@@ -198,7 +198,7 @@
   function fileNotice() { return (isGuest() || temporary) ? note('Soubory budou dostupné jen po dobu této relace.') : null; }
 
   function pick(kind) {
-    if (window.Android) return BK.native.pickStyle(kind);
+    if (window.Android || BK.ios) return BK.native.pickStyle(kind);
     var font = kind === 'font';
     return new Promise(function (resolve, reject) {
       var input = h('input', { type: 'file', accept: font ? '.ttf,.otf,.woff,.woff2' : 'image/jpeg,image/png,image/webp' });

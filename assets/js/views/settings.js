@@ -6,6 +6,11 @@
   var ui = BK.ui;
 
   var LOCAL_I18N = {
+    'Nejkratší interval kontroly': ['Minimum refresh interval', 'Мінімальний інтервал перевірки', 'Khoảng thời gian làm mới tối thiểu'],
+    'Čas kontroly na pozadí určuje iOS.': ['iOS decides when Baka can refresh in the background.', 'iOS визначає час фонового оновлення Baka.', 'iOS quyết định khi nào Baka có thể làm mới trong nền.'],
+    'Aktualizace na pozadí jsou vypnuté. Zkontrolujte nastavení iPhonu a režim nízké spotřeby.': ['Background App Refresh is off. Check iPhone Settings and Low Power Mode.', 'Фонове оновлення вимкнено. Перевірте параметри iPhone і режим низького заряду.', 'Làm mới ứng dụng trong nền đang tắt. Kiểm tra Cài đặt iPhone và Chế độ nguồn điện thấp.'],
+    'Instalace a aktualizace pro iPhone': ['iPhone installation and updates', 'Установлення та оновлення для iPhone', 'Cài đặt và cập nhật cho iPhone'],
+    'Nejdříve za {n} min, podle iOS': ['After at least {n} min, scheduled by iOS', 'Щонайменше через {n} хв, за розкладом iOS', 'Sớm nhất sau {n} phút, do iOS lên lịch'],
     'Přizpůsobit rozhraní': ['Customize', 'Вигляд інтерфейсу', 'Tùy chỉnh giao diện'],
     'Spravovat motivy': ['Manage themes', 'Керувати темами', 'Quản lý chủ đề'],
     'Importovat kód': ['Import code', 'Імпортувати код', 'Nhập mã'],
@@ -879,14 +884,26 @@
   function systemState() {
     return Promise.all([
       BK.native.notificationsAllowed().catch(function () { return null; }),
-      BK.native.batteryOptimized().catch(function () { return null; })
-    ]).then(function (r) { return { notify: r[0], battery: r[1] }; });
+      BK.ios ? BK.native.call('backgroundRefresh').catch(function () { return null; }) :
+        BK.native.batteryOptimized().catch(function () { return null; })
+    ]).then(function (r) { return { notify: r[0], battery: BK.ios ? null : r[1], refreshOff: BK.ios && r[1] === false }; });
   }
 
   function onReturn(fn) {
     var handler = function () { if (document.visibilityState === 'visible') fn(); };
+    if (BK.ios) {
+      BK.events.on('resume', fn);
+      return function () { BK.events.off('resume', fn); };
+    }
     document.addEventListener('visibilitychange', handler);
     return function () { document.removeEventListener('visibilitychange', handler); };
+  }
+
+  var refreshWarning = 'Aktualizace na pozadí jsou vypnuté. Zkontrolujte nastavení iPhonu a režim nízké spotřeby.';
+  function refreshSettingsButton() {
+    return ui.button({ label: 'Otevřít nastavení', kind: 'tertiary', size: 's', onClick: function () {
+      BK.native.call('openAppSettings').then(function (ok) { if (!ok) ui.toast(ui.errorText()); }, function () { ui.toast(ui.errorText()); });
+    } });
   }
 
   function renderNotifications(el) {
@@ -897,11 +914,13 @@
       value: +BK.setting('syncMinutes', 30),
       onChange: function (v) { BK.setSetting('syncMinutes', v); }
     });
+    var interval = t(BK.ios ? 'Nejkratší interval kontroly' : 'Kontrolovat změny každých');
     var syncCard = ui.card([
-      h('div', { class: 'st-card-head' }, h('span', { class: 'st-card-title' }, t('Kontrolovat změny každých'))),
-      seg.el
+      h('div', { class: 'st-card-head' }, h('span', { class: 'st-card-title' }, interval)),
+      seg.el,
+      BK.ios ? h('p', { class: 'muted' }, t('Čas kontroly na pozadí určuje iOS.')) : null
     ], { cls: 'st-syncard' });
-    seg.el.setAttribute('aria-label', t('Kontrolovat změny každých'));
+    seg.el.setAttribute('aria-label', interval);
     el.append(warn, notificationControls(BK.profile), syncCard, ui.list([syncRow()]));
 
     function refreshWarn() {
@@ -910,6 +929,8 @@
         if (s.notify === false) {
           warn.appendChild(banner('warn', t('Notifikace v systému nejsou povoleny'),
             ui.button({ label: 'Povolit notifikace', kind: 'tertiary', size: 's', onClick: function () { BK.native.requestNotificationPermission().then(refreshWarn, function () {}); } })));
+        } else if (s.refreshOff) {
+          warn.appendChild(banner('warn', t(refreshWarning), refreshSettingsButton()));
         } else if (s.battery === true) {
           warn.appendChild(banner('warn', t('Aplikace má zapnuté optimalizace baterie. Nastavení změňte pro hladký chod aplikace.'),
             ui.button({ label: 'Otevřít nastavení', kind: 'tertiary', size: 's', onClick: function () { BK.native.openBatterySettings().catch(function () {}); } })));
@@ -986,11 +1007,11 @@
     if (!modern) other.unshift(accounts);
     el.append(ui.section('Ostatní'), ui.list(other, { cls: 'list st-options' }));
     systemState().then(function (s) {
-      var bad = s.notify === false || s.battery === true;
+      var bad = s.notify === false || s.battery === true || s.refreshOff;
       var lead = (notifications || trouble).querySelector('.row-icon');
       if (lead && (s.notify !== null || s.battery !== null)) lead.appendChild(statusDot(bad ? 'warn' : 'ok'));
       if (notifications && bad) notifications.querySelector('.row-text').appendChild(h('span', { class: 'row-meta' },
-        t(s.notify === false ? 'Notifikace v systému nejsou povoleny' : 'Optimalizace baterie')));
+        t(s.notify === false ? 'Notifikace v systému nejsou povoleny' : s.refreshOff ? refreshWarning : 'Optimalizace baterie')));
     });
     return cleanup;
   }
@@ -1111,8 +1132,13 @@
     }
   }
 
+  function systemLabel(a) {
+    return a.sdk ? (BK.ios ? 'iOS ' : 'Android SDK ') + a.sdk : '';
+  }
+
   function renderTrouble(el) {
     var logged = !!BK.profile;
+    var canSync = logged && !(BK.ios && BK.profile.oneTime);
     var notifBox = h('div', { class: 'st-checks' });
     var battBox = h('div', { class: 'st-checks' });
     var info = h('div', { class: 'kv-list' });
@@ -1133,12 +1159,12 @@
       info.textContent = '';
       info.append(
         kv('Verze aplikace', a.versionName ? a.versionName + ' (' + a.versionCode + ')' : null),
-        kv('Systém', a.sdk ? 'Android SDK ' + a.sdk : null),
+        kv('Systém', systemLabel(a)),
         kv('Zařízení', a.device),
-        kv('Notifikace', state.notify === null ? null : t(state.notify ? 'Ano' : 'Ne')),
-        kv('Optimalizace baterie', state.battery === null ? null : t(state.battery ? 'Ano' : 'Ne')),
-        kv('Připojení', connection())
+        kv('Notifikace', state.notify === null ? null : t(state.notify ? 'Ano' : 'Ne'))
       );
+      if (!BK.ios) info.append(kv('Optimalizace baterie', state.battery === null ? null : t(state.battery ? 'Ano' : 'Ne')));
+      info.append(kv('Připojení', connection()));
       if (logged) {
         info.append(
           kv('Škola', BK.mod('privacy') ? null : schoolName()),
@@ -1153,7 +1179,7 @@
       if (!BK.profile || BK.profile.oneTime) return t('Vypnuto');
       var n = notificationPrefs(BK.profile.id);
       var on = BK.mod('tomorrowBriefing') || NOTIFY.concat(reminders()).some(function (x) { return !!n[x.id] && availableNotification(x); });
-      return on ? t('Zapnuto, každých {n} min', { n: +BK.setting('syncMinutes', 30) || 30 }) : t('Vypnuto, žádné notifikace nejsou zapnuté');
+      return on ? t(BK.ios ? 'Nejdříve za {n} min, podle iOS' : 'Zapnuto, každých {n} min', { n: +BK.setting('syncMinutes', 30) || 30 }) : t('Vypnuto, žádné notifikace nejsou zapnuté');
     }
 
     function renderMods() {
@@ -1184,9 +1210,13 @@
           notifBox.append(check('bad', t('Notifikace v systému nejsou povoleny'), null,
             ui.button({ label: 'Povolit notifikace', kind: 'secondary', size: 's', onClick: function () { BK.native.requestNotificationPermission().then(refresh, function () {}); } })));
         } else if (s.notify === true) {
-          notifBox.append(check('ok', t('Notifikace jsou povoleny'), t("Pokud máte stále problém s příjmem notifikací zkontrolujte nastavení 'Optimalizace baterie'.")));
+          notifBox.append(check('ok', t('Notifikace jsou povoleny'), t(BK.ios ? 'Čas kontroly na pozadí určuje iOS.' : "Pokud máte stále problém s příjmem notifikací zkontrolujte nastavení 'Optimalizace baterie'.")));
         } else {
           notifBox.append(check('warn', t('Stav notifikací nelze zjistit'), null));
+        }
+        if (BK.ios) {
+          if (s.refreshOff) notifBox.append(check('warn', t(refreshWarning), null, refreshSettingsButton()));
+          return renderInfo();
         }
         battBox.textContent = '';
         if (s.battery === true) {
@@ -1201,11 +1231,9 @@
       });
     }
 
-    el.append(
-      ui.section('Optimalizace baterie'), ui.card(battBox),
-      ui.section('Notifikace'), ui.card(notifBox)
-    );
-    if (logged) {
+    if (!BK.ios) el.append(ui.section('Optimalizace baterie'), ui.card(battBox));
+    if (!BK.ios || canSync) el.append(ui.section('Notifikace'), ui.card(notifBox));
+    if (canSync) {
       el.append(ui.section('Synchronizace'), ui.card(modBox),
         ui.list([syncRow()]));
       renderMods();
@@ -1216,7 +1244,7 @@
         var a = state.app || {};
         var lines = [
           'Baka ' + (a.versionName || '?') + ' (' + (a.versionCode || '?') + ')',
-          'Android SDK ' + (a.sdk || '?') + ', ' + (a.device || '?'),
+          (systemLabel(a) || '?') + ', ' + (a.device || '?'),
           t('Verze školního API') + ': ' + (state.api || '-'),
           t('Role') + ': ' + (logged ? BK.user.role() : '-'),
           t('ID profilu') + ': ' + (logged && !BK.mod('privacy') ? BK.profile.id : '-'),
@@ -1226,7 +1254,7 @@
           return t(m.label) + ': ' + (m.ts ? new Date(m.ts).toISOString() : '-');
         })).concat([
           t('Notifikace') + ': ' + (state.notify === null ? '-' : t(state.notify ? 'Ano' : 'Ne')),
-          t('Systémové optimalizace baterie') + ': ' + (state.battery === null ? '-' : t(state.battery ? 'Ano' : 'Ne')),
+          ...BK.ios ? [] : [t('Systémové optimalizace baterie') + ': ' + (state.battery === null ? '-' : t(state.battery ? 'Ano' : 'Ne'))],
           t('Připojení') + ': ' + connection(),
           t('Jazyk') + ': ' + BK.lang
         ]);
@@ -1813,8 +1841,8 @@
       h('span', { class: 'vz-pv add' }, ui.icon('plus', 28)), h('span', { class: 'vz-pl' }, t('Nový motiv'))));
     mark();
     el.append(ui.section('Motiv'), styles, strip);
-    el.append(ui.section('Ikona aplikace'), appIconPicker(),
-      h('p', { class: 'vz-icon-hint' }, t('Změní ikonu ve spouštěči Androidu. Některé spouštěče změnu zobrazí se zpožděním.')));
+    el.append(ui.section('Ikona aplikace'), appIconPicker());
+    if (!BK.ios) el.append(h('p', { class: 'vz-icon-hint' }, t('Změní ikonu ve spouštěči Androidu. Některé spouštěče změnu zobrazí se zpožděním.')));
     if (window.Android) el.appendChild(ui.list([ui.row({ icon: 'camera', cls: 'vz-custom-icon',
       title: t('Vlastní ikona na ploše'), meta: t('Vyberte obrázek pro zástupce. V seznamu aplikací zůstane ikona vybraná výše.'),
       onClick: chooseShortcut })]));
@@ -2705,7 +2733,7 @@
   }
 
   function saveTransfer(code) {
-    if (window.Android) return BK.native.transferFile(code);
+    if (window.Android || BK.ios) return BK.native.transferFile(code);
     var a = h('a', { download: 'baka-profiles.txt' });
     a.href = URL.createObjectURL(new Blob([code], { type: 'text/plain' }));
     document.body.appendChild(a);
@@ -2742,7 +2770,7 @@
       Promise.resolve().then(function () { return saveTransfer(code); }).then(function (r) {
         if (r && r.cancelled) return;
         if (!r || !r.ok) throw new Error();
-        if (window.Android) ui.toast(t('Soubor byl uložen.'));
+        if (window.Android || BK.ios) ui.toast(t('Soubor byl uložen.'));
       }).catch(function () {
         ui.toast(t('Soubor se nepodařilo uložit. Zkuste zkopírovat kód.'));
       }).then(function () { transferBusy(save, false); });
@@ -2810,12 +2838,12 @@
   }
 
   function readTransferFile(image) {
-    if (window.Android) {
+    if (window.Android || BK.ios) {
       return BK.native.transferFile(image ? 'qr' : '').then(function (r) {
         if (r && r.cancelled) return null;
         if (r && r.error === 'invalid') throw new Error(t('Neplatný kód pro přenos profilů'));
         if (!r || !r.ok) throw new Error(t(r && r.error === 'large' ? TRANSFER_LARGE : 'Soubor nelze otevřít.'));
-        if (!image) return r.code;
+        if (BK.ios || !image) return r.code;
         var img = new Image();
         img.src = r.image;
         return img.decode().then(function () { return img; });
@@ -2843,7 +2871,8 @@
     var load = ui.button({ label: 'Načíst ze souboru', kind: 'secondary', icon: 'upload', block: true, onClick: function () { pick(false); } });
     var qr = ui.button({ label: 'Načíst QR kód z obrázku', kind: 'tertiary', block: true, onClick: function () { pick(true); } });
     var sources = h('div', { class: 'tr-sources' }, load);
-    if (window.BarcodeDetector && BarcodeDetector.getSupportedFormats && (window.Android || window.createImageBitmap)) {
+    if (BK.ios) sources.appendChild(qr);
+    else if (window.BarcodeDetector && BarcodeDetector.getSupportedFormats && (window.Android || window.createImageBitmap)) {
       BarcodeDetector.getSupportedFormats().then(function (formats) {
         if (formats.indexOf('qr_code') >= 0) sources.appendChild(qr);
       }, function () { /* Use an offline scanner and paste instead. */ });
@@ -2856,7 +2885,7 @@
       var button = image ? qr : load;
       busy(button, true);
       readTransferFile(image).then(function (value) {
-        if (!image || !value) return value;
+        if (BK.ios || !image || !value) return value;
         return new BarcodeDetector({ formats: ['qr_code'] }).detect(value).then(function (codes) {
           if (codes.length !== 1) throw new Error();
           return codes[0].rawValue;
@@ -3216,6 +3245,12 @@
       ui.card(h('div', { class: 'kv-list' }, verRow,
         h('div', { class: 'kv' }, h('span', { class: 'k' }, t('Verze školního API')), apiV),
         h('div', { class: 'kv' }, h('span', { class: 'k' }, t('Zařízení')), devV))),
+      ...(BK.ios ? [ui.list([ui.row({ icon: 'external-link', title: t('Instalace a aktualizace pro iPhone'), onClick: function () {
+        var readme = BK.lang === 'cs' ? 'README.md' : 'README.en.md';
+        BK.native.openWeb('https://github.com/ItsTesy/baka/blob/main/' + readme + '#iphone', 'Baka').then(function (ok) {
+          if (!ok) ui.toast(ui.errorText());
+        }, function () { ui.toast(ui.errorText()); });
+      } })])] : []),
       ui.section('Licence a grafika'),
       ui.list(LICENSES.map(function (l) {
         return ui.row({ icon: 'file-text', title: l.name, meta: t(l.meta), onClick: function () { licenseSheet(l); } });
@@ -3229,7 +3264,7 @@
     BK.native.appInfo().then(function (a) {
       if (!a) return;
       verV.textContent = a.versionName ? a.versionName + ' (' + a.versionCode + ')' : '-';
-      devV.textContent = [a.device, a.sdk ? 'Android SDK ' + a.sdk : ''].filter(Boolean).join('\n') || '-';
+      devV.textContent = [a.device, systemLabel(a)].filter(Boolean).join('\n') || '-';
     }, function () {});
     if (BK.profile) {
       BK.load(BK.Q.apiInfo, function (d) {

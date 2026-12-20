@@ -1639,12 +1639,15 @@
           anchor = (scroll.scrollLeft + offset) / z0;
         }
       }, { passive: true });
-      scroll.addEventListener('touchmove', function (e) {
-        if (e.touches.length !== 2 || !d0) return;
-        zoom = Math.min(2, Math.max(0.8, z0 * dist(e) / d0));
+      function applyZoom(value) {
+        zoom = value;
         grid.style.setProperty('--z', zoom.toFixed(3));
         grid.classList.toggle('roomy', zoom > 1.3 || window.innerWidth >= 600);
         scroll.scrollLeft = anchor * zoom - offset;
+      }
+      scroll.addEventListener('touchmove', function (e) {
+        if (e.touches.length !== 2 || !d0) return;
+        applyZoom(Math.min(2, Math.max(0.8, z0 * dist(e) / d0)));
       }, { passive: true });
       function finish(e) {
         if (d0 && e.touches.length < 2) {
@@ -1653,7 +1656,10 @@
         }
       }
       scroll.addEventListener('touchend', finish);
-      scroll.addEventListener('touchcancel', finish);
+      scroll.addEventListener('touchcancel', function () {
+        if (d0) applyZoom(z0);
+        d0 = 0;
+      });
     }
 
     function fit() {
@@ -1795,7 +1801,7 @@
       } : null });
       grid.style.setProperty('--z', zoom.toFixed(3));
       if (zoom > 1.3 || window.innerWidth >= 600) grid.classList.add('roomy');
-      var scroll = h('div', { class: 'tt-scroll no-swipe' }, grid);
+      var scroll = h('div', { class: 'tt-scroll no-swipe' + (BK.ios ? ' no-ptr' : '') }, grid);
       body.appendChild(h('div', { class: 'tt-frame' + motion }, scroll));
       attachZoom(scroll, grid);
       fit();

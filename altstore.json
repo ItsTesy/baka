@@ -1,0 +1,38 @@
+{
+  "name": "Baka",
+  "website": "https://github.com/ItsTesy/baka",
+  "apps": [
+    {
+      "name": "Baka",
+      "bundleIdentifier": "sh.tesy.baka",
+      "developerName": "tesy",
+      "localizedDescription": "An unofficial Bakaláři app for students and parents. Check your timetable, marks, homework and Komens messages. Requires a school account.",
+      "iconURL": "https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/icon.png",
+      "tintColor": "#0078BF",
+      "screenshots": [
+        "https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/today.png",
+        "https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/week.png",
+        "https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/marks.png"
+      ],
+      "versions": [
+        {
+          "version": "0.46.1",
+          "buildVersion": "47",
+          "date": "2026-12-20",
+          "downloadURL": "https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa",
+          "size": 6506642,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCalendarsFullAccessUsageDescription": "Keep exported lessons and homework up to date in the calendar you choose. Baka only changes events it created.",
+          "NSCameraUsageDescription": "Take a photo to attach to your Komens message.",
+          "NSFaceIDUsageDescription": "Unlock Baka and approve changes to AppLock."
+        }
+      }
+    }
+  ],
+  "news": []
+}

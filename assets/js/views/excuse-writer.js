@@ -5,7 +5,7 @@
   var h = BK.util.h, ui = BK.ui, t = BK.t;
   var labels = {
     'Návrhy omluvenek': ['Absence note writer', 'Чернетки пояснювальних', 'Soạn giấy xin phép nghỉ học'],
-    'Použijte uložený účet v aplikaci pro Android.': ['Use a saved account in the Android app.', 'Використайте збережений обліковий запис у застосунку для Android.', 'Hãy dùng tài khoản đã lưu trong ứng dụng Android.'],
+    'Použijte uložený účet v mobilní aplikaci.': ['Use a saved account in the mobile app.', 'Використайте збережений обліковий запис у мобільному застосунку.', 'Hãy dùng tài khoản đã lưu trong ứng dụng di động.'],
     'Pro nastavení vypněte režim pro snímky obrazovky.': ['Turn off screenshot mode to change these settings.', 'Щоб змінити налаштування, вимкніть режим знімків екрана.', 'Tắt chế độ chụp màn hình để thay đổi cài đặt.'],
     'Ve výchozím nastavení použijete šablonu v telefonu. Na výběr máte 7 jazyků i bez AI.': [
       'Drafts use a template on your phone by default. All 7 languages work without AI.',
@@ -99,7 +99,7 @@
   ];
 
   function unavailable() {
-    if (!window.Android || !BK.profile || BK.profile.oneTime) return 'Použijte uložený účet v aplikaci pro Android.';
+    if ((!window.Android && !BK.ios) || !BK.profile || BK.profile.oneTime) return 'Použijte uložený účet v mobilní aplikaci.';
     if (BK.mod('privacy')) return 'Pro nastavení vypněte režim pro snímky obrazovky.';
     var role = String((BK.user.data && BK.user.data.UserType) || BK.profile.userType || '').toLowerCase();
     if (!BK.mod('excuseWriter') || !(role === 'student' || (['parent', 'parents'].includes(role) && BK.komens.canWrite()))) {

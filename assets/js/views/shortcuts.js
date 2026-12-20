@@ -242,7 +242,7 @@
     function reset() { clearTimeout(timer); start = null; }
     bar.addEventListener('pointerdown', function (e) {
       reset();
-      if (!e.isPrimary || e.button !== 0 || !BK.mod('customGestures') || !BK.profile || !e.target.closest('.bar-row') ||
+      if (!e.isPrimary || e.button !== 0 || (BK.ios && e.clientX <= 32) || !BK.mod('customGestures') || !BK.profile || !e.target.closest('.bar-row') ||
           e.target.closest('button,a,input,select,textarea,[role="button"],.no-swipe')) return;
       start = { x: e.clientX, y: e.clientY, id: e.pointerId, token: BK.router.token() };
       bar.setPointerCapture(e.pointerId);

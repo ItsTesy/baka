@@ -181,7 +181,7 @@
           if (session !== BK.session || (r && r.cancelled)) return;
           if (!r || !r.ok) return ui.toast(BK.fileError(r));
           if (BK.schoolRecords) BK.schoolRecords.audit(mode === 'false' ? 'download' : 'open', name);
-          if (mode === 'false') ui.toast(t('Uloženo do Stažených'));
+          if (mode === 'false') ui.toast(t(BK.ios ? 'Soubor byl uložen.' : 'Uloženo do Stažených'));
           if (mode === 'share') return BK.native.shareUri(r.uri, r.mime).then(function (ok) {
             if (!ok) ui.toast(t('Chybí aplikace k otevření souboru.'));
           });
@@ -189,7 +189,7 @@
       } });
     }
     var sheet = ui.sheet({ title: name, content: h('div', { class: 'pick-list' },
-      action('Otevřít', 'true'), action('Uložit do Stažených', 'false'), action('Sdílet', 'share'),
+      action('Otevřít', 'true'), action(BK.ios ? 'Uložit do souboru' : 'Uložit do Stažených', 'false'), action('Sdílet', 'share'),
       BK.vaultRow ? BK.vaultRow(a) : null,
       ui.row({ title: t('Zrušit'), onClick: function () { sheet.close(); } })) });
   };

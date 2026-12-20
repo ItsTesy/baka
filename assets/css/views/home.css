@@ -355,9 +355,18 @@ html[data-ui="modern"] .home-grid .list { margin: 12px 0 0; background: var(--bg
   .db-row .db-lesson { column-gap: 6px; }
   .db-next .db-lesson { padding-right: 10px; }
 }
-@media (min-width: 720px) {
+html[data-ui="modern"] .view.home { container: home / inline-size; }
+@container home (min-width: 720px) and (min-width: 38em) {
   html[data-ui="modern"] .view.home .page { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; gap: 12px; }
   html[data-ui="modern"] :is(.home-kids, .home-alarm-slot) { grid-column: 1/-1; }
   html[data-ui="modern"] .home-grid { grid-column: 2; margin-left: 0; }
   html[data-ui="modern"] .db-schedule[hidden] + .home-grid { grid-column: 1/-1; margin-left: var(--gutter); }
+}
+html.ios .db-schedule { container: schedule / inline-size; }
+@container schedule (width < 14em) {
+  .db-schedule :is(.db-row, .db-next) > :is(time, .db-lesson) { grid-column: 1 / -1; }
+  .db-schedule :is(.db-row, .db-next) > time { text-align: start; padding-block: 0 4px; white-space: normal; }
+  .db-schedule .db-end { display: inline; }
+  .db-schedule .db-end:not(:empty)::before { content: " – "; }
+  .db-schedule .db-row::before { left: 0; }
 }

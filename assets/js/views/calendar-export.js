@@ -22,6 +22,8 @@
     'Uloženo: {n} · odstraněno: {r}': ['Saved: {n} · removed: {r}', 'Збережено: {n} · видалено: {r}', 'Đã lưu: {n} · đã xóa: {r}'],
     'Přístup ke kalendáři chybí. Povolte ho v nastavení Androidu.': ['Allow calendar access in Android settings.', 'Дозвольте доступ до календаря в налаштуваннях Android.', 'Cho phép truy cập lịch trong cài đặt Android.'],
     'Přidejte v Androidu kalendář, do kterého můžete zapisovat.': ['Add a writable calendar in Android.', 'Додайте в Android календар, який можна редагувати.', 'Thêm lịch có thể chỉnh sửa trong Android.'],
+    'V nastavení iOS povolte aplikaci Baka plný přístup ke kalendářům.': ['In iOS Settings, give Baka full access to calendars.', 'У налаштуваннях iOS надайте Baka повний доступ до календарів.', 'Trong Cài đặt iOS, hãy cho phép Baka truy cập đầy đủ vào lịch.'],
+    'V aplikaci Kalendář přidejte kalendář, do kterého můžete zapisovat.': ['In the Calendar app, add a calendar you can edit.', 'У програмі «Календар» додайте календар, який можна редагувати.', 'Trong ứng dụng Lịch, hãy thêm lịch mà bạn có thể chỉnh sửa.'],
     'Kalendář není dostupný. Vyberte jiný.': ['Calendar unavailable. Choose another one.', 'Календар недоступний. Виберіть інший.', 'Không thể dùng lịch này. Hãy chọn lịch khác.'],
     'Chybí aktuální data. Před exportem je znovu načtěte.': ['Some data is missing or out of date. Reload before exporting.', 'Частина даних відсутня або застаріла. Оновіть їх перед експортом.', 'Một số dữ liệu bị thiếu hoặc đã cũ. Hãy tải lại trước khi xuất.'],
     'Export se nezdařil. Zkuste to znovu.': ['Export failed. Try again.', 'Експорт не вдався. Спробуйте ще раз.', 'Không xuất được. Hãy thử lại.']
@@ -34,7 +36,7 @@
 
   var types = { L: 'Rozvrh', T: 'Písemky z rozvrhu', H: 'Domácí úkoly', P: 'Vlastní položky z plánu hodnocení' };
   var DAY = 86400000, clock, panelRefresh, generation = 0;
-  function android() { return window.Android && typeof window.Android.calendar === 'function' && BK.native.calendar; }
+  function deviceCalendar() { return (BK.ios || (window.Android && typeof window.Android.calendar === 'function')) && BK.native.calendar; }
   function access() {
     var user = BK.user;
     if (!BK.profile || !BK.profile.id || BK.profile.oneTime || !user.data || !(user.data.UserType || BK.profile.userType) ||
@@ -225,7 +227,7 @@
   });
   BK.events.on('refresh', async function () {
     if (panelRefresh) return panelRefresh();
-    if (!android()) return;
+    if (!deviceCalendar()) return;
     var rights = access();
     if (!rights) return;
     var settings = config(rights);
@@ -242,7 +244,7 @@
     var rights = access();
     function locked() { el.replaceChildren(ui.empty('lock', t(BK.mod('privacy') ? 'Skryto v režimu pro snímky obrazovky.' : 'Export vyžaduje uložený žákovský účet.'))); }
     if (!rights) { locked(); return; }
-    var settings = config(rights), current = guard(rights), dead = false, native = !!android();
+    var settings = config(rights), current = guard(rights), dead = false, native = !!deviceCalendar();
     var status = h('p', { class: 'st-note', role: 'status' }), preview = h('div', { class: 'stack' }), target = h('div', { class: 'stack' });
     var button = ui.button({ label: native ? 'Synchronizovat teď' : 'Stáhnout .ics', disabled: true, onClick: function () { run(native ? 'sync' : 'download'); } });
     var choices = rights.split('').map(function (key) {
@@ -308,7 +310,8 @@
       return true;
     }
     function report(r) {
-      if (!r || !r.ok) status.textContent = t(r && r.error === 'denied' ? 'Přístup ke kalendáři chybí. Povolte ho v nastavení Androidu.' :
+      if (!r || !r.ok) status.textContent = t(r && r.error === 'denied' ?
+        (BK.ios ? 'V nastavení iOS povolte aplikaci Baka plný přístup ke kalendářům.' : 'Přístup ke kalendáři chybí. Povolte ho v nastavení Androidu.') :
         r && r.error === 'calendar_unavailable' ? 'Kalendář není dostupný. Vyberte jiný.' : 'Export se nezdařil. Zkuste to znovu.');
       else if (r.changed != null) status.textContent = t('Uloženo: {n} · odstraněno: {r}', { n: r.changed, r: r.removed });
       else status.textContent = '';
@@ -327,7 +330,10 @@
           if (!active() || !report(permission)) return;
           var list = await BK.native.calendar('list', pid, {});
           if (!active() || !report(list)) return;
-          if (!list.calendars.length) { status.textContent = t('Přidejte v Androidu kalendář, do kterého můžete zapisovat.'); return; }
+          if (!list.calendars.length) {
+            status.textContent = t(BK.ios ? 'V aplikaci Kalendář přidejte kalendář, do kterého můžete zapisovat.' : 'Přidejte v Androidu kalendář, do kterého můžete zapisovat.');
+            return;
+          }
           var sheet = ui.sheet({ title: 'Vybrat kalendář', content: ui.list(list.calendars.map(function (c) {
             return ui.row({ title: c.name, onClick: function () { sheet.close(); if (alive()) save({ calendar: c, auto: false }); } });
           })) });

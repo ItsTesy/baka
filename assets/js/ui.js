@@ -130,7 +130,7 @@
 
   BK.icon = icon;
 
-  var app, bar, fresh, view, layer;
+  var app, stage, bar, fresh, view, layer;
   var overlays = [];
   var titleEl, subEl, actionsEl, tabsSlot, leadBtn;
   var tabSizer, tabMenu, restoreSizer;
@@ -211,17 +211,41 @@
       if (tabMenu) tabMenu.el.hidden = !crowded;
       rail.classList.toggle('folded', crowded);
     });
+    var revealFrame = 0;
+    var editable = 'input:not([type=checkbox],[type=radio],[type=range]), textarea, [contenteditable=true]';
     function revealField() {
-      var field = document.activeElement;
-      if (!field || !field.matches('input:not([type=checkbox],[type=radio]), textarea, [contenteditable=true]')) return;
-      requestAnimationFrame(function () {
-        if (field === document.activeElement && document.documentElement.classList.contains('typing')) {
+      if (revealFrame || !document.documentElement.classList.contains('typing')) return;
+      revealFrame = requestAnimationFrame(function () {
+        revealFrame = 0;
+        var field = document.activeElement;
+        if (document.documentElement.classList.contains('typing') && field && field.matches(editable)) {
           field.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         }
       });
     }
-    BK.events.on('insets', function (v) { if (v.keyboard) revealField(); });
+    BK.events.on('insets', revealField);
     document.addEventListener('focusin', revealField);
+    if (BK.ios) {
+      var editing = false;
+      function syncEditing() {
+        var focused = !!document.activeElement?.matches(editable);
+        if (editing === focused) return;
+        editing = focused;
+        BK.native.call('editingField', focused);
+      }
+      document.addEventListener('focusin', syncEditing);
+      document.addEventListener('focusout', function () { queueMicrotask(syncEditing); });
+      BK.events.on('route', syncEditing);
+      window.addEventListener('resize', revealField);
+      // WebKit doesn't focus a tapped button. Remember the opener as its click bubbles.
+      document.addEventListener('click', function (e) {
+        var top = overlays[overlays.length - 1];
+        if (!top) return;
+        var parent = overlays[overlays.length - 2];
+        var opener = e.target.closest('button, a[href], [role=button]');
+        if (opener && (parent ? parent.el : app).contains(opener)) top.previous = opener;
+      });
+    }
     BK.events.on('freshness', setFreshness);
     var lastHash = '';
     BK.events.on('route', function (cur) {
@@ -231,16 +255,20 @@
       renderFresh();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.defaultPrevented) return;
-      if (e.key === 'Escape' && BK.onBack) BK.onBack();
+      if (e.defaultPrevented || e.isComposing) return;
+      if (e.key === 'Escape' && BK.onBack) {
+        if (e.repeat || BK.onBack()) e.preventDefault();
+        return;
+      }
       var top = overlays[overlays.length - 1];
       if (!top || e.key !== 'Tab') return;
-      var focusable = Array.from(top.el.querySelectorAll('a[href],button,input,textarea,select,[tabindex]')).filter(function (node) {
-        return !node.disabled && node.tabIndex >= 0 && node.getClientRects().length;
+      var focusable = Array.from(top.el.querySelectorAll('a[href],button,input,textarea,select,[tabindex],[contenteditable=true]')).filter(function (node) {
+        return !node.disabled && !node.closest('[inert]') && node.getClientRects().length &&
+          (node.tabIndex >= 0 || (node.isContentEditable && !node.hasAttribute('tabindex')));
       });
       var first = focusable[0] || top.el;
       var last = focusable[focusable.length - 1] || top.el;
-      if (document.activeElement === top.el || document.activeElement === (e.shiftKey ? first : last)) {
+      if (!top.el.contains(document.activeElement) || document.activeElement === top.el || document.activeElement === (e.shiftKey ? first : last)) {
         e.preventDefault();
         (e.shiftKey ? last : first).focus();
       }
@@ -283,11 +311,12 @@
     tabMenu = null;
     var direction = routeMotion(cur);
     var motion = direction ? ' enter ' + direction : '';
+    // reset while webkit still has the outgoing list's scroll range
+    if (!cur.scrollY && window.scrollY) window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
     bar.textContent = '';
-    bar.className = 'appbar' + motion;
+    bar.className = 'appbar';
     view.textContent = '';
     view.className = 'view' + (def.cls ? ' ' + def.cls : '');
-    if (!cur.scrollY) window.scrollTo(0, 0);
     var shell = def.shell || 'page';
     document.body.setAttribute('data-shell', shell);
     var modern = BK.uiStyle.current() === 'modern';
@@ -330,14 +359,18 @@
     }
     tabsSlot = h('div', { class: 'bar-tabs' });
     bar.appendChild(tabsSlot);
-    var content = h('div', { class: 'page' + motion });
+    var content = h('div', { class: 'page' });
     view.appendChild(content);
+    // one animation clock for the header and content, never the dock
+    if (stage) stage.remove();
+    stage = h('div', { class: 'route-stage' + motion }, bar, fresh, view);
+    app.prepend(stage);
     if (cur.scrollY) {
       // a loading skeleton may be shorter than the returning list
       restoreSizer = new ResizeObserver(function () {
-        window.scrollTo(0, cur.scrollY);
+        window.scrollTo({ left: 0, top: cur.scrollY, behavior: 'instant' });
         bar.classList.toggle('scrolled', window.scrollY > 2);
-        if (window.scrollY >= cur.scrollY - 1) stopRestoring();
+        if (Math.abs(window.scrollY - cur.scrollY) <= 1) stopRestoring();
       });
       restoreSizer.observe(view);
     }
@@ -467,12 +500,15 @@
     if (i < 0) return;
     overlays.splice(i, 1);
     entry.el.parentElement.inert = true;
-    if (i !== overlays.length) return;
+    if (i !== overlays.length) {
+      overlays[i].previous = entry.previous;
+      return;
+    }
     var top = overlays[i - 1];
     (top ? top.el.parentElement : app).inert = false;
     if (!top) document.body.classList.remove('locked');
     if (entry.previous && entry.previous.isConnected) entry.previous.focus({ preventScroll: true });
-    else if (top) top.el.focus({ preventScroll: true });
+    if (top && !top.el.contains(document.activeElement)) top.el.focus({ preventScroll: true });
   }
 
   function closeTop() {
@@ -508,6 +544,22 @@
   function reducedMotion() {
     var root = document.documentElement;
     return root.classList.contains('reduce-motion') || root.getAttribute('data-motion') === 'off' || !!(motionQuery && motionQuery.matches);
+  }
+
+  var touchControls = 'input, textarea, select, [contenteditable=true]';
+  // Lesson rows fill the swipeable day list; their tap action isn't a separate control.
+  if (BK.ios) touchControls += ', label, button:not(.tt-drow), a[href], [role=button], [role=slider]';
+
+  function canTrack(e) {
+    // Leave the leading edge to UIKit even when WebKit also delivers touchend.
+    return !e.defaultPrevented && e.touches.length === 1 && (!BK.ios || e.touches[0].clientX > 32);
+  }
+
+  function scrolled(target, boundary) {
+    for (var node = target; node && node !== boundary; node = node.parentElement) {
+      if (node.scrollTop > 0) return true;
+    }
+    return false;
   }
 
   function dragDismiss(panel, wrap, o) {
@@ -554,8 +606,8 @@
       state = -1;
     }
     panel.addEventListener('touchstart', function (e) {
-      var busy = panel.getAnimations().some(function (an) { return an.playState === 'running'; });
-      if (busy || e.touches.length !== 1 || wrap.classList.contains('leaving') || (o.canStart && !o.canStart(e))) return cancel();
+      if (!canTrack(e) || wrap.inert || o.locked() || (o.canStart && !o.canStart(e))) return cancel();
+      if (panel.getAnimations().some(function (an) { return an.playState === 'running'; })) return cancel();
       x0 = e.touches[0].clientX;
       y0 = e.touches[0].clientY;
       state = 0;
@@ -563,7 +615,7 @@
     }, { passive: true });
     panel.addEventListener('touchmove', function (e) {
       if (state < 0) return;
-      if (e.touches.length !== 1) return cancel();
+      if (e.touches.length !== 1 || !e.cancelable || e.defaultPrevented || wrap.inert) return cancel();
       var t = e.touches[0];
       var dx = t.clientX - x0;
       var dy = t.clientY - y0;
@@ -580,14 +632,14 @@
         panel.style.transition = 'none';
         if (sc) sc.style.transition = 'none';
       }
-      if (e.cancelable) e.preventDefault();
+      e.preventDefault();
       var v = Math.max(0, (pos(t) - (horiz ? x0 : y0)) * o.sign);
       samples.push({ v: v, t: e.timeStamp || Date.now() });
       if (samples.length > 6) samples.shift();
       paint(v);
     }, { passive: false });
     function release(e) {
-      if (state !== 1 || e.touches.length) return cancel();
+      if (state !== 1 || e.touches.length || e.defaultPrevented || wrap.inert) return cancel();
       state = -1;
       var vel = 0;
       if (samples.length > 1) {
@@ -646,11 +698,7 @@
       axis: 'y',
       sign: 1,
       canStart: function (e) {
-        if (panel.scrollTop > 0) return false;
-        if (e.target.closest('.grab, .sheet-head')) return true;
-        if (e.target.closest('input, textarea, select, .no-swipe, .hscroll')) return false;
-        var sb = e.target.closest('.sheet-body');
-        return !sb || sb.scrollTop <= 0;
+        return !e.target.closest(touchControls + ', .no-swipe, .hscroll') && !scrolled(e.target, wrap);
       },
       locked: function () { return entry.locked; },
       dismiss: function () { entry.close(); }
@@ -664,6 +712,7 @@
     else if (content !== undefined && content !== null && content !== false) el.appendChild(document.createTextNode(String(content)));
   }
 
+  var dialogId = 0;
   function dialog(opts) {
     opts = opts || {};
     return new Promise(function (resolve) {
@@ -678,13 +727,15 @@
           }
         });
       });
-      var box = h('div', { class: 'dialog', role: 'alertdialog', 'aria-modal': 'true' },
+      var description = opts.body && typeof opts.body === 'string' ? 'dialog-body-' + (++dialogId) : null;
+      var box = h('div', { class: 'dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-describedby': description },
         opts.title ? h('h2', null, t(opts.title)) : null,
-        opts.body ? h('div', { class: 'dialog-body' }, typeof opts.body === 'string' ? t(opts.body) : opts.body) : null,
+        opts.body ? h('div', { class: 'dialog-body', id: description }, description ? t(opts.body) : opts.body) : null,
         h('div', { class: 'dialog-actions' }, actions));
-      var wrap = h('div', { class: 'overlay center' }, scrim(function () { if (opts.dismissible !== false) entry.close(); }), box);
+      var wrap = h('div', { class: 'overlay center' }, scrim(function () { if (!entry.locked) entry.close(); }), box);
       var entry = {
         el: box,
+        locked: opts.dismissible === false,
         close: function (silent) {
           if (entry.closed) return;
           entry.closed = true;
@@ -901,7 +952,7 @@
       var from = user && changed && !reducedMotion() && btns[value];
       var panel = from && (o.swipe || o.panel);
       // clear before revealTab measures, so repeated steps in one direction replay
-      if (panel) panel.classList.remove('enter', 'forward', 'back', 'bk-next', 'bk-prev');
+      if (panel) panel.classList.remove('bk-next', 'bk-prev');
       items.forEach(function (it) {
         var on = it.id === id;
         btns[it.id].classList.toggle('on', on);
@@ -926,18 +977,32 @@
   }
 
   function swipe(el, fn) {
-    var start;
+    var start, scrollY;
+    function cancel() { start = null; }
     el.addEventListener('touchstart', function (e) {
-      var block = e.target.closest('.hscroll, input, textarea, [contenteditable=true], .no-swipe');
-      start = e.touches.length === 1 && !(block && el.contains(block)) ? e.touches[0] : null;
+      if (!canTrack(e)) return cancel();
+      var block = e.target.closest(touchControls + ', .hscroll, .no-swipe');
+      if (block && el.contains(block)) return cancel();
+      start = e.touches[0];
+      scrollY = window.scrollY;
     }, { passive: true });
-    el.addEventListener('touchcancel', function () { start = null; });
+    el.addEventListener('touchmove', function (e) {
+      if (!start) return;
+      if (e.defaultPrevented || e.touches.length !== 1) return cancel();
+      var point = e.touches[0];
+      var dy = Math.abs(point.clientY - start.clientY);
+      if (dy > 8 && dy >= Math.abs(point.clientX - start.clientX)) cancel();
+    }, { passive: true });
+    el.addEventListener('touchcancel', cancel);
     el.addEventListener('touchend', function (e) {
       var first = start;
-      start = null;
-      if (!first || e.touches.length) return;
-      var dx = e.changedTouches[0].clientX - first.clientX;
-      var dy = e.changedTouches[0].clientY - first.clientY;
+      cancel();
+      if (!first || e.touches.length || e.defaultPrevented || !el.isConnected || el.closest('[inert]') ||
+          Math.abs(window.scrollY - scrollY) > 2) return;
+      var end = e.changedTouches[0];
+      if (!end || end.identifier !== first.identifier) return;
+      var dx = end.clientX - first.clientX;
+      var dy = end.clientY - first.clientY;
       if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) fn(dx < 0 ? 1 : -1);
     });
   }
@@ -1300,22 +1365,22 @@
     }
     function cancel() { if (start) reset(); }
     BK.events.on('route', cancel);
+    BK.events.on('pause', cancel);
     window.addEventListener('touchcancel', cancel);
     window.addEventListener('touchstart', function (e) {
       cancel();
-      if (busy || e.touches.length !== 1 || window.scrollY > 0 || overlays.length ||
-          document.body.dataset.shell === 'none' || document.body.classList.contains('locked')) return;
-      if (e.target.closest('.no-ptr, .hscroll, input, textarea, [contenteditable=true], #dock')) return;
-      for (var node = e.target; node && node !== document.body; node = node.parentElement) {
-        if (node.scrollTop > 0) return;
-      }
+      if (busy || !canTrack(e) || window.scrollY > 0 || overlays.length ||
+          document.body.dataset.shell === 'none' || document.body.classList.contains('locked') ||
+          (BK.ios && document.documentElement.classList.contains('typing'))) return;
+      if (e.target.closest(touchControls + ', .no-ptr, .hscroll, #dock') || scrolled(e.target, document.body)) return;
       start = e.touches[0];
     }, { passive: true });
     window.addEventListener('touchmove', function (e) {
       if (!start) return;
+      if (e.defaultPrevented || e.touches.length !== 1 || window.scrollY > 0 || overlays.length) return cancel();
       var dy = e.touches[0].clientY - start.clientY;
       var dx = Math.abs(e.touches[0].clientX - start.clientX);
-      if (e.touches.length !== 1 || dy < 0 || (dx > 8 && dx > dy) || window.scrollY > 0 || overlays.length) return cancel();
+      if (dy < 0 || (dx > 8 && dx > dy)) return cancel();
       var d = Math.min(96, dy * .5);
       ind.classList.toggle('pull', d > 3);
       ind.style.transform = 'translateY(' + d + 'px)' + (reducedMotion() ? '' : ' rotate(' + (d * 3) + 'deg)');
@@ -1323,13 +1388,15 @@
     }, { passive: true });
     window.addEventListener('touchend', function (e) {
       if (!start) return;
-      if (e.touches.length || overlays.length || !ind.classList.contains('armed')) return cancel();
+      var end = e.changedTouches[0];
+      if (e.touches.length || e.defaultPrevented || overlays.length || window.scrollY > 0 || !ind.classList.contains('armed') ||
+          !end || end.identifier !== start.identifier || end.clientY - start.clientY < Math.max(128, Math.abs(end.clientX - start.clientX))) return cancel();
       start = null;
       busy = true;
       ind.classList.replace('armed', 'busy');
       ind.style.transform = 'translateY(64px)';
-      BK.refresh().then(end, end);
-      function end() {
+      BK.refresh().then(finish, finish);
+      function finish() {
         busy = false;
         reset();
       }

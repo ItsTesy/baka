@@ -283,13 +283,14 @@
     return [str(ev.Title), when, rooms, str(ev.Description), str(ev.Note)].filter(Boolean).join('\n');
   }
 
-  function addToCalendar(x) {
+  function addToCalendar(x, pid) {
+    var session = BK.session;
     BK.ui.dialog({
       title: 'Přidat do kalendáře',
       body: 'Uložit do kalendáře?',
       actions: [{ label: 'Ne', value: false }, { label: 'Ano', value: true, kind: 'primary' }]
     }).then(function (yes) {
-      if (!yes) return;
+      if (!yes || (BK.ios && (session !== BK.session || !BK.profile || BK.profile.id !== pid || BK.profile.oneTime))) return;
       var ev = x.ev;
       var A = window.Android;
       var allDay = !!x.time.WholeDay;
@@ -297,15 +298,19 @@
       var end = allDay ? U.addDays(U.parseDay(x.time.EndTime || x.time.StartTime), 1) : x.end;
       var rooms = list(ev.Rooms).concat(list(ev.RoomSets)).map(roomName).filter(Boolean).join(', ');
       var desc = [str(ev.Description), str(ev.Note)].filter(Boolean).join('\n\n');
-      if (A && typeof A.addToCalendar === 'function') {
-        BK.native.addToCalendar(str(ev.Title), desc, rooms, String(begin.getTime()), String(end.getTime()), allDay ? 'true' : 'false').then(function (ok) {
-          if (ok === false) BK.native.share(calendarText(x)).catch(function (e) { BK.ui.toast(BK.ui.errorText(e)); });
-        }, function () {
-          BK.native.share(calendarText(x)).catch(function (e) { BK.ui.toast(BK.ui.errorText(e)); });
-        });
-        return;
+      function fallback() {
+        if (BK.ios) {
+          if (session === BK.session) BK.ui.toast(t('Ukládání se nezdařilo'));
+          return;
+        }
+        BK.native.share(calendarText(x)).catch(function (e) { BK.ui.toast(BK.ui.errorText(e)); });
       }
-      BK.native.share(calendarText(x)).catch(function (e) { BK.ui.toast(BK.ui.errorText(e)); });
+      if (!BK.ios && !(A && typeof A.addToCalendar === 'function')) return fallback();
+      var args = [str(ev.Title), desc, rooms, String(begin.getTime()), String(end.getTime()), allDay ? 'true' : 'false'];
+      if (BK.ios) args.push(pid);
+      BK.native.addToCalendar.apply(BK.native, args).then(function (ok) {
+        if (ok === false) fallback();
+      }, fallback);
     });
   }
 
@@ -343,12 +348,13 @@
     if (ongoing(x)) flags.appendChild(BK.ui.tag('Probíhá', '--ongoing'));
     if (left > 0) flags.appendChild(h('span', { class: 'ev-left' }, left === 1 ? t('Zítra') : t('Zbývajících dní') + ': ' + left));
 
-    var calBtn = h('button', {
+    var pid = BK.profile && BK.profile.id;
+    var calBtn = BK.ios && (!pid || BK.profile.oneTime) ? null : h('button', {
       type: 'button',
       class: 'ev-cal',
       'aria-label': t('Přidat do kalendáře') + (modern && ev.Title ? ': ' + ev.Title : ''),
       title: t('Přidat do kalendáře'),
-      onclick: function (e) { e.stopPropagation(); addToCalendar(x); }
+      onclick: function (e) { e.stopPropagation(); addToCalendar(x, pid); }
     }, BK.ui.icon('calendar-event', 24));
 
     var desc = str(ev.Description);

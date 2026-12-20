@@ -29,6 +29,7 @@
     "+{n} dalších": {"en": "+{n} more", "uk": "+{n} ще", "vi": "+{n} nữa"},
     "Offline, seznam z {time}": {"en": "Offline, list from {time}", "uk": "Офлайн, список від {time}", "vi": "Ngoại tuyến, danh sách từ {time}"},
     "Adresu školy zadejte ručně.": {"en": "Enter the school address manually.", "uk": "Введіть адресу школи вручну.", "vi": "Hãy nhập địa chỉ trường thủ công."},
+    "Zadejte obec, kde škola sídlí. Pokud ji nenajdete, vložte adresu přihlašovací stránky Bakalářů z webu školy. Před zadáním hesla zkontrolujte adresu.": {"en": "Search for the town where your school is located. If it’s missing, paste the Bakaláři sign-in link from your school’s website. Check the address before entering your password.", "uk": "Введіть населений пункт школи. Якщо її немає у списку, вставте посилання на вхід у Bakaláři із сайту школи. Перевірте адресу перед введенням пароля.", "vi": "Tìm thị trấn nơi trường của bạn đặt trụ sở. Nếu không thấy, hãy dán liên kết đăng nhập Bakaláři từ trang web của trường. Kiểm tra địa chỉ trước khi nhập mật khẩu."},
     "Účet {name} byl znovu přihlášen.": {"en": "The account {name} was signed in again.", "uk": "Обліковий запис {name} знову ввійшов у систему.", "vi": "Tài khoản {name} đã được đăng nhập lại."}
   };
   BK.I18N_DICT = BK.I18N_DICT || {};
@@ -203,6 +204,7 @@
   function helpDialog() {
     BK.ui.dialog({
       title: 'Nemůžete najít svou školu?',
+      body: t('Zadejte obec, kde škola sídlí. Pokud ji nenajdete, vložte adresu přihlašovací stránky Bakalářů z webu školy. Před zadáním hesla zkontrolujte adresu.'),
       actions: [{ label: 'Ok', value: true }]
     });
   }
@@ -417,11 +419,14 @@
       onEnter: function () { passField.focus(); }
     });
     userField.input.setAttribute('autocapitalize', 'none');
+    userField.input.setAttribute('autocorrect', 'off');
+    userField.input.setAttribute('enterkeyhint', 'next');
     var passField = BK.ui.field({
       label: 'Heslo', type: 'password', value: state.password, autocomplete: once ? 'off' : 'current-password',
       onInput: function (v) { state.password = v; errs.hide(); },
       onEnter: function () { submit(); }
     });
+    passField.input.setAttribute('enterkeyhint', 'go');
     var aliasField = once ? null : BK.ui.field({
       label: 'Vaše pojmenování účtu', value: state.alias, maxlength: 200, counter: false,
       onInput: function (v) {
@@ -538,6 +543,8 @@
           onEnter: function () { userField.focus(); }
         });
         urlField.input.setAttribute('autocapitalize', 'none');
+        urlField.input.setAttribute('autocorrect', 'off');
+        urlField.input.setAttribute('enterkeyhint', 'next');
         schoolBody.append(urlField.el, h('div', { class: 'lg-links' },
           BK.ui.button({ label: 'Vyhledat školu', kind: 'tertiary', size: 's', icon: 'search', onClick: function () {
             state.manual = false;
@@ -563,6 +570,7 @@
         }
       });
       searchField.el.classList.add('lg-search');
+      searchField.input.setAttribute('enterkeyhint', 'search');
       results = h('div', { class: 'lg-results' });
       schoolBody.append(searchField.el, results, h('div', { class: 'lg-links' },
         BK.ui.button({ label: 'Zadat adresu ručně', kind: 'tertiary', size: 's', icon: 'pencil', onClick: function () {
@@ -733,6 +741,7 @@
       var schoolName = state.school ? state.school.name : '';
       busy = true;
       setBusy(go, true, 'Přihlásit se');
+      if (BK.ios) document.activeElement?.blur();
       runLogin(url, userField.value().trim(), passField.value(), schoolName, once).then(function (r) {
         haptic('confirm');
         var p = r.profile;
