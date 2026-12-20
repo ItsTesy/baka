@@ -14,10 +14,15 @@
   var query = document.querySelector('.mods-tools input[type=search]').value;
   var reduced = BK.ui.reducedMotion();
   function moving() {
-    var page = getComputedStyle(document.querySelector('#view .page'));
-    var header = getComputedStyle(document.querySelector('#appbar .bar-row'));
-    assert(page.transform === header.transform && page.opacity === header.opacity, 'Header and content moved separately');
-    return page.animationName !== 'none';
+    var page = document.querySelector('#view .page');
+    var header = document.querySelector('#appbar .bar-row');
+    var stage = page.closest('.route-stage');
+    assert(stage && stage.contains(header) && !stage.contains(document.getElementById('dock')), 'The dock moved with the page or the header was left behind');
+    for (var node of [page, header]) {
+      var style = getComputedStyle(node);
+      assert(style.transform === 'none' && style.opacity === '1', 'Header and content moved separately');
+    }
+    return getComputedStyle(stage).animationName === 'page-in';
   }
   window.scrollTo(0, 0);
   await frame();

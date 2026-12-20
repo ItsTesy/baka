@@ -100,6 +100,8 @@ html:not(.typing) body:not(.docked)::after {
   padding-right: var(--inset-right);
 }
 
+.route-stage { display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; }
+
 .appbar {
   position: sticky;
   top: 0;
@@ -242,11 +244,9 @@ html:not([data-ui="modern"]) .bar-tabs > .select { margin: 4px var(--gutter) 8px
 @media (prefers-reduced-motion: no-preference) {
   .enter, .bk-next { --offset: var(--nav-step); }
   .enter.back, .bk-prev { --offset: calc(-1 * var(--nav-step)); }
-  /* a transformed page would anchor fixed mail controls to the list */
-  .appbar.enter > .bar-row, .appbar.enter > .bar-tabs:has(> .tabs),
-  .page.enter:not(:has(> :is(.k-fab, .k-searchbar))),
-  .page.enter:has(> :is(.k-fab, .k-searchbar)) > *,
-  .bk-next, .bk-prev { animation: page-in var(--nav-motion); }
+  .route-stage.enter, .bk-next, .bk-prev { animation: page-in var(--nav-motion); }
+  /* keep fixed mail controls anchored to the viewport during the slide */
+  .route-stage.enter:has(> .komens) { position: relative; left: 0; animation-name: mail-in; }
   .bk-reveal { animation: bk-reveal .18s var(--ease); }
   .tab.on.travel::after { animation: bk-slide var(--nav-motion); }
   body :is(.tappable, .tile, .select, .chip, .seg-btn, .icon-btn, .btn) {
@@ -261,6 +261,10 @@ html:not([data-ui="modern"]) .bar-tabs > .select { margin: 4px var(--gutter) 8px
 
 @keyframes page-in {
   from { opacity: .35; transform: translateX(var(--offset)); }
+}
+
+@keyframes mail-in {
+  from { opacity: .35; left: var(--offset); }
 }
 
 @keyframes bk-reveal {

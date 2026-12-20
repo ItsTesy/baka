@@ -130,7 +130,7 @@
 
   BK.icon = icon;
 
-  var app, bar, fresh, view, layer;
+  var app, stage, bar, fresh, view, layer;
   var overlays = [];
   var titleEl, subEl, actionsEl, tabsSlot, leadBtn;
   var tabSizer, tabMenu, restoreSizer;
@@ -313,7 +313,7 @@
     var motion = direction ? ' enter ' + direction : '';
     var restoreScroll = cur.scrollY || window.scrollY;
     bar.textContent = '';
-    bar.className = 'appbar' + motion;
+    bar.className = 'appbar';
     view.textContent = '';
     view.className = 'view' + (def.cls ? ' ' + def.cls : '');
     var shell = def.shell || 'page';
@@ -358,8 +358,12 @@
     }
     tabsSlot = h('div', { class: 'bar-tabs' });
     bar.appendChild(tabsSlot);
-    var content = h('div', { class: 'page' + motion });
+    var content = h('div', { class: 'page' });
     view.appendChild(content);
+    // one animation clock for the header and content, never the dock
+    if (stage) stage.remove();
+    stage = h('div', { class: 'route-stage' + motion }, bar, fresh, view);
+    app.prepend(stage);
     if (restoreScroll) {
       // scroll after the new page has a layout, not while the view is empty
       restoreSizer = new ResizeObserver(function () {
@@ -947,7 +951,7 @@
       var from = user && changed && !reducedMotion() && btns[value];
       var panel = from && (o.swipe || o.panel);
       // clear before revealTab measures, so repeated steps in one direction replay
-      if (panel) panel.classList.remove('enter', 'forward', 'back', 'bk-next', 'bk-prev');
+      if (panel) panel.classList.remove('bk-next', 'bk-prev');
       items.forEach(function (it) {
         var on = it.id === id;
         btns[it.id].classList.toggle('on', on);
