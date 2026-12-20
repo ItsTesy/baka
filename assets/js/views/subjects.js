@@ -49,7 +49,7 @@
   };
 
   async function pickTeacherPhoto() {
-    if (window.Android || !window.createImageBitmap) return BK.native.pickImage();
+    if (window.Android || BK.ios || !window.createImageBitmap) return BK.native.pickImage();
     var file = await new Promise(function (resolve) {
       var input = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
       input.oncancel = function () { resolve(null); };

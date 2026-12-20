@@ -101,20 +101,21 @@
             for (var b of buttons.children) b.disabled = true;
             try {
               var url = canvas.toDataURL('image/png');
-              if (!window.Android) {
+              if (!window.Android && !BK.ios) {
                 h('a', { href: url, download: 'baka.png' }).click();
                 return;
               }
               var result = await BK.native.timetableImage(pid, action, url.slice(url.indexOf(',') + 1));
+              if (result && result.cancelled) return;
               if (!result || !result.ok) throw new Error(failure);
-              if (current() && action === 'save') ui.toast(t('Obrázek je ve Stažených souborech ve složce Baka.'));
+              if (current() && action === 'save') ui.toast(t(BK.ios ? 'Soubor byl uložen.' : 'Obrázek je ve Stažených souborech ve složce Baka.'));
             } catch (_) {
               if (current()) ui.toast(failure);
             } finally {
               for (var button of buttons.children) button.disabled = false;
             }
           }
-          if (window.Android) buttons.append(ui.button({ label: 'Sdílet', block: true, onClick: function () { send('share'); } }));
+          if (window.Android || BK.ios) buttons.append(ui.button({ label: 'Sdílet', block: true, onClick: function () { send('share'); } }));
           buttons.append(ui.button({ label: 'Uložit PNG', block: true, kind: 'secondary', onClick: function () { send('save'); } }));
           panel.replaceChildren(canvas, buttons);
         }, { el: panel });

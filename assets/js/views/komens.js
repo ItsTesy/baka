@@ -2927,7 +2927,7 @@
       return h('div', { class: 'k-two' }, od.el, dd.el);
     }
     function writerRole() {
-      if (!window.Android || !enabled('excuseWriter') || owner.temporary || !BK.user.data ||
+      if ((!window.Android && !BK.ios) || !enabled('excuseWriter') || owner.temporary || !BK.user.data ||
           (!BK.user.data.UserType && !BK.profile.userType)) return '';
       var role = BK.user.role();
       if (localOnly) return role === 'student' ? role : '';

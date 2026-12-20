@@ -14,6 +14,9 @@ pub mod widget;
 #[cfg(target_os = "android")]
 mod jni;
 
+#[cfg(target_os = "ios")]
+mod ios;
+
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, RwLock};

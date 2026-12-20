@@ -13,11 +13,12 @@
 
 <p align="center">
   <a href="https://github.com/ItsTesy/baka/releases/latest/download/baka.apk"><strong>Stáhnout APK</strong></a> ·
+  <a href="#iphone"><strong>iPhone</strong></a> ·
   <a href="themes/">Motivy</a> ·
   <a href="#mody">48 modů</a>
 </p>
 
-**baka** je neoficiální appka pro Bakaláře na Androidu. Přihlásíš se školním účtem a oficiální appku si klidně můžeš nechat.
+**baka** je neoficiální appka pro Bakaláře na Android a iPhone. Přihlásíš se školním účtem a oficiální appku si klidně můžeš nechat.
 
 K hodinám v rozvrhu si můžeš psát poznámky a u známek si zkusit, co ti s průměrem udělá příští písemka. Každý mod si zapínáš zvlášť.
 
@@ -43,6 +44,8 @@ Vpravo je [Výpočet známky](.github/readme/vypocet.webp). V téhle ukázce má
 
 ## Instalace
 
+### Android
+
 Potřebuješ **Android 13 nebo novější (arm64)**.
 
 1. Na mobilu si stáhni [baka.apk](https://github.com/ItsTesy/baka/releases/latest/download/baka.apk).
@@ -52,6 +55,30 @@ Potřebuješ **Android 13 nebo novější (arm64)**.
 Při aktualizaci stačí otevřít nové APK. Pokud Android hlásí jiný podpis, starou verzi nemaž. Přišel bys o místní data.
 
 [Novinky v 0.46](CHANGELOG.md) · [Nahlásit chybu](https://github.com/ItsTesy/baka/issues/new?template=bug.yml) · [Navrhnout funkci](https://github.com/ItsTesy/baka/issues/new?template=feature.yml)
+
+### iPhone
+
+Potřebuješ **iOS 17 nebo novější**. Verze pro iPhone je zatím zkušební. Funguje samostatně, nepotřebuješ APK ani oficiální appku.
+
+1. Přihlas se na GitHub. Ve [výsledcích pro větev ios](https://github.com/ItsTesy/baka/actions?query=branch%3Aios) otevři úspěšný běh **iPhone simulator and unsigned IPA**. Dole v **Artifacts** stáhni `baka-unsigned.ipa`. Soubor je dostupný 30 dní.
+2. Podepiš a nainstaluj IPA vlastním účtem Apple, třeba přes [AltStore Classic](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos). S bezplatným účtem je potřeba podpis každých sedm dní obnovit. Při aktualizaci zachovej stejný účet i identifikátor appky.
+3. Otevři Baku, vyber vzhled a před přihlášením zkontroluj adresu školy. Školní heslo patří do Baky, ne do nástroje na podepisování.
+
+O čase kontroly oznámení rozhoduje iOS. Zámek skryje náhled v přepínači aplikací, snímkům obrazovky ale nezabrání. Na výběr máš všech devět ikon. Widgety a přidání zástupce s vlastním obrázkem přímo z Baky fungují jen na Androidu.
+
+<details>
+<summary>Jak si Baku sestavit na Macu</summary>
+
+Přepni se na větev `ios`. Potřebuješ Xcode se simulátorem iOS, Rust přes rustup, XcodeGen, Node.js a Python 3 s knihovnou Pillow.
+
+```sh
+python3 ios/prepare.py
+open ios/Baka.xcodeproj
+```
+
+Vyber schéma Baka a simulátor iPhonu. Appku spustíš přes ⌘R, testy přes ⌘U. Pro vlastní iPhone nejdřív v **Signing & Capabilities** vyber tým a nastav jedinečný identifikátor appky. Po změně ikon, verze, ukázkových dat nebo struktury projektu spusť přípravu znovu.
+
+</details>
 
 ## Mody
 
@@ -133,7 +160,7 @@ V **Nastavení → Úpravy Baka** si zapni, co chceš. Klepnutím na název modu
 - **Vlastní upozornění**: změň texty a vyber, které předměty tě zajímají.
 - **Offline přílohy**: ukládej soubory jednotlivě nebo automaticky z vybraných složek Komens a úkolů.
 - **Režim pro snímky obrazovky**: schová údaje o účtu a náhledy v Komens. Otevřenou zprávu ani formulář neschová.
-- **Zámek aplikace**: při návratu vyžádá ověření přes Android a blokuje snímky obrazovky. Widgety a oznámení zůstávají vidět.
+- **Zámek aplikace**: při návratu vyžádá ověření přes telefon. Na Androidu blokuje i snímky obrazovky. Oznámení a widgety Androidu zůstávají vidět.
 
 </details>
 
@@ -163,7 +190,7 @@ V **Nastavení → Vzhled → Styl rozhraní** si můžeš vybrat i vzhled star�
 
 V **Nastavení → Vzhled → Styl rozhraní** můžeš motivy přidávat, skrývat a zase vracet. Vlastní motivy tam taky přejmenuješ, upravíš nebo smažeš.
 
-V **Nastavení → Vzhled → Ikona aplikace** si vybereš z [devíti ikon](.github/readme/ikony.webp). Natsuki i chibi mají modrou a růžovou variantu. Na plochu si můžeš přidat zástupce s vlastním obrázkem. V seznamu aplikací zůstane vybraná ikona.
+V **Nastavení → Vzhled → Ikona aplikace** si vybereš z [devíti ikon](.github/readme/ikony.webp). Natsuki i chibi mají modrou a růžovou variantu. Na Androidu si můžeš přidat na plochu zástupce s vlastním obrázkem. V seznamu aplikací zůstane vybraná ikona.
 
 ## Časté otázky
 
@@ -172,17 +199,17 @@ V **Nastavení → Vzhled → Ikona aplikace** si vybereš z [devíti ikon](.git
 
 | Co děláš | Co zůstává u tebe | Kam co jde |
 | --- | --- | --- |
-| Hledáš školu a přihlašuješ se | [Klíč chrání Android Keystore](src/sh/tesy/baka/Vault.java). Uložené heslo a obnovovací token jsou šifrované. | Adresář Bakalářů dostane dotaz na obec. Uživatelské jméno a heslo dostane vybraný školní server přes HTTPS. |
+| Hledáš školu a přihlašuješ se | Uložené heslo a obnovovací token jsou šifrované. Klíč chrání [Android Keystore](src/sh/tesy/baka/Vault.java) nebo [Klíčenka v iOS](ios/Baka/Core.swift). | Adresář Bakalářů dostane dotaz na obec. Uživatelské jméno a heslo dostane vybraný školní server přes HTTPS. |
 | Čteš rozvrh, známky a zprávy | Kopie načtených dat, poznámky k hodinám, místní historie. | Appka se školou synchronizuje data i na pozadí. Otevření zprávy může označit zprávu jako přečtenou. |
 | Zkoušíš známku | V modu **Výpočet známky** zůstává tvůj odhad v mobilu. | Školní **Předvídač** ve Známkách [posílá předmět, zkušební známky, váhy a bodová maxima](assets/js/views/marks.js) na `/marks/what-if`. Známku tím nezapíšeš. |
 | Píšeš do Komens | Šablony zůstávají v mobilu. Odpočet odloží jen samotné odeslání. | Přílohy se můžou nahrát a běžné koncepty uložit na školní server už při psaní. U omluvenky se tě appka před uložením na server zeptá. |
 | Sdílíš rozvrh | Obrázek vznikne v mobilu. Před sdílením vidíš přesně to, co na něm bude. | Obrázek dostane až appka, kterou vybereš při sdílení. |
 | Propojíš kalendář | Až při výběru kalendáře si Baka řekne o přístup ke čtení a zápisu. | Pokud se kalendář synchronizuje, události může dostat i jeho poskytovatel. Ve sdíleném kalendáři je můžou vidět další lidé. |
 | Připojíš vlastní AI | Datum, hodiny, důvod a text omluvenky Baka doplní u tebe. | Po potvrzení [dostane poskytovatel](core/tests/excuse_writer.rs) z formuláře jazyk a informaci, za koho píšeš. Dostane taky název modelu a ověření potřebné pro API. |
-| Otevřeš web v appce | Android spravuje cookies webu. | Stránka se načte přímo z daného webu. Pořád mu posíláš běžné webové požadavky. |
+| Otevřeš web v appce | Cookies spravuje Android nebo na iPhonu Safari. | Stránka se načte přímo z daného webu. Pořád mu posíláš běžné webové požadavky. |
 | Něco vyexportuješ | **JSON ze Školních záznamů není šifrovaný.** Obsahuje i texty zpráv, bez příloh. | Soubor předáváš ty. Přenos profilů chrání heslo pro přenos, obsahuje identitu a adresu školy, ne školní heslo ani koncepty. Kód motivu může obsahovat vlastní CSS. |
 
-Odebráním účtu smažeš i jeho místní poznámky a archiv. **Nouzový režim úprav** pozastaví i zámek aplikace. Android si předtím vyžádá ověření, pokud je zámek zapnutý.
+Odebráním účtu smažeš i jeho místní poznámky a archiv. **Nouzový režim úprav** pozastaví i zámek aplikace. Pokud je zámek zapnutý, telefon si předtím vyžádá ověření.
 
 </details>
 
@@ -193,9 +220,9 @@ Odebráním účtu smažeš i jeho místní poznámky a archiv. **Nouzový reži
 
 **Musím zadat školní heslo?** Pro přístup ke svému účtu ano. Bez přihlášení si můžeš vyzkoušet [demo](#demo) nebo se podívat na [kód přihlášení](core/src). Pokud škola nepovoluje jiné klienty, použij oficiální appku.
 
-**Půjde to u nás?** Potřebuješ Android 13 nebo novější, `arm64-v8a` a školní Bakaláře s dostupným API. Některé moduly závisejí na škole a typu účtu.
+**Půjde to u nás?** Potřebuješ školní Bakaláře s dostupným API. Některé moduly závisejí na škole a typu účtu.
 
-**iPhone?** APK na iOS nespustíš. Použij školní web nebo [oficiální Bakaláře pro iPhone](https://apps.apple.com/cz/app/bakal%C3%A1%C5%99i-online/id1459368580).
+**Nainstaluju APK na iPhone?** Ne, stáhni si [verzi pro iPhone](#iphone).
 
 </details>
 
@@ -204,10 +231,10 @@ Odebráním účtu smažeš i jeho místní poznámky a archiv. **Nouzový reži
 
 | | [Bakaláři OnLine](https://play.google.com/store/apps/details?id=cz.bakalari.mobile&hl=cs) | baka |
 | --- | --- | --- |
-| Instalace | Google Play nebo App Store | Samostatné APK pro Android |
+| Instalace | Google Play nebo App Store | APK pro Android nebo IPA pro iPhone s vlastním podpisem |
 | Běžný školní den | Rozvrh, suplování, známky, úkoly, absence, Komens | Stejný základ podle oprávnění školy |
 | Bez internetu | Dřív načtený rozvrh a suplování | Načtená data, místní hledání a zvolené přílohy |
-| Upozornění | Push zprávy od Bakalářů | Pravidelná kontrola přes Android. Upozornění může dorazit později. |
+| Upozornění | Push zprávy od Bakalářů | Kontroly plánuje telefon. Upozornění může dorazit později. |
 | Co si upravíš | Třeba obrázek u účtu | 48 modů, šest stylů, CSS, gesta a devět ikon |
 
 Srovnání vychází z popisu oficiální appky v obchodě. Widget na plochu a přepínání účtů umí obě.

@@ -32,6 +32,15 @@ local.properties
 *.apk
 *.idsig
 *.aab
+*.ipa
+*.mobileprovision
+*.p8
+*.cer
+*.xcuserstate
+xcuserdata/
+ios/Baka.xcodeproj/
+ios/Generated/
+.DS_Store
 *.iso
 *.img
 *.zip

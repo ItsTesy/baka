@@ -23,6 +23,11 @@
     'Připomenutí úkolů': ['Homework reminders', 'Нагадування про завдання', 'Nhắc nhở bài tập'],
     'Připomenutí akcí': ['Event reminders', 'Нагадування про події', 'Nhắc nhở sự kiện'],
     'Zvuk a vibrace': ['Sound and vibration', 'Звук і вібрація', 'Âm thanh và rung'],
+    'Zvuk': ['Sound', 'Звук', 'Âm thanh'],
+    'Bez zvuku': ['Silent', 'Без звуку', 'Im lặng'],
+    'Podle nastavení iOS': ['Use iOS settings', 'За налаштуваннями iOS', 'Theo cài đặt iOS'],
+    'Zatím nemáte žádná pravidla. Upozornění používají nastavení iOS.': [
+      'No rules yet. Notifications use your iOS settings.', 'Правил ще немає. Сповіщення використовують налаштування iOS.', 'Chưa có quy tắc. Thông báo dùng cài đặt iOS.'],
     'Podle typu upozornění': ['Use notification type settings', 'За типом сповіщення', 'Theo loại thông báo'],
     'Výchozí tón a krátká vibrace': ['Default tone and short vibration', 'Стандартний звук і коротка вібрація', 'Âm mặc định và rung ngắn'],
     'Jiný tón a dvě vibrace': ['Alternate tone and two vibrations', 'Інший звук і дві вібрації', 'Âm khác và rung hai lần'],
@@ -262,7 +267,10 @@
     loadSubjects();
   }
 
-  var presets = [
+  var presets = BK.ios ? [
+    { value: 'silent', label: 'Bez zvuku' },
+    { value: 'default', label: 'Podle nastavení iOS' }
+  ] : [
     { value: 'short', label: 'Výchozí tón a krátká vibrace' },
     { value: 'double', label: 'Jiný tón a dvě vibrace' },
     { value: 'vibrate', label: 'Pouze vibrace' },
@@ -278,6 +286,12 @@
   for (var n = 1; n <= 5; n += 0.5) grades.push({ value: n, label: String(n).replace('.5', '-'), literal: true });
 
   function option(list, value) { return list.find(function (item) { return item.value === value; }); }
+
+  function presetValue(rule) {
+    if (BK.ios && rule.preset === 'vibrate') return 'silent';
+    if (BK.ios && (rule.preset === 'short' || rule.preset === 'double')) return 'default';
+    return rule.preset;
+  }
 
   function choices(map, selected) {
     var items = Array.from(map, function (pair) { return { value: pair[0], label: pair[1], literal: true }; });
@@ -313,15 +327,16 @@
     var list = h('div', { class: 'notification-rules stack' });
     var add = ui.button({ label: 'Přidat pravidlo', disabled: true, onClick: function () { edit(rules.length); } });
     el.append(note('Pro celé upozornění platí první pravidlo, které splní alespoň jedna položka.'), list,
-      h('div', { class: 'st-actions' }, add),
-      note('Android může zvuk i vibrace změnit nebo vypnout. Pokud jiný tón není dostupný, použije se výchozí.'), notificationsLink());
+      h('div', { class: 'st-actions' }, add));
+    if (!BK.ios) el.appendChild(note('Android může zvuk i vibrace změnit nebo vypnout. Pokud jiný tón není dostupný, použije se výchozí.'));
+    el.appendChild(notificationsLink());
 
     function draw() {
       list.textContent = '';
       add.disabled = rules.length >= limit;
       var rows = [];
       rules.forEach(function (rule, i) {
-        var feed = rule && option(feeds, rule.feed), preset = rule && option(presets, rule.preset);
+        var feed = rule && option(feeds, rule.feed), preset = rule && option(presets, presetValue(rule));
         if (!feed || !preset) return;
         var conditions = feed.meta ? [feed.meta] : [];
         var grade = option(grades, rule.grade), comparison = option(comparisons, rule.comparison || 'eq');
@@ -332,7 +347,8 @@
         rows.push(ui.row({ title: (i + 1) + '. ' + t(feed.label) + ' · ' + t(preset.label),
           meta: conditions.join(' · '), onClick: function () { edit(i); } }));
       });
-      list.appendChild(rows.length ? ui.list(rows) : note('Zatím nemáte žádná pravidla. Upozornění používají nastavení Androidu.'));
+      list.appendChild(rows.length ? ui.list(rows) : note(BK.ios ? 'Zatím nemáte žádná pravidla. Upozornění používají nastavení iOS.' :
+        'Zatím nemáte žádná pravidla. Upozornění používají nastavení Androidu.'));
       if (rules.length >= limit) list.appendChild(note('Můžete mít nejvýše 32 pravidel.'));
       if (BK.mod('gradeSpoilers') && option(feeds, 'marks')) {
         list.appendChild(note('Při skrytých známkách se pravidla podle hodnoty známky nepoužijí.'));
@@ -390,7 +406,7 @@
           draft = { feed: feed, preset: draft.preset };
           drawFields();
         }), fields,
-        select('Zvuk a vibrace', presets, draft.preset, function (preset) { draft.preset = preset; })
+        select(BK.ios ? 'Zvuk' : 'Zvuk a vibrace', presets, presetValue(draft), function (preset) { draft.preset = preset; })
       ];
       var total = rules.length + (old ? 0 : 1);
       if (total > 1) content.push(select('Pořadí pravidla', Array.from({ length: total }, function (_, i) {
@@ -433,7 +449,12 @@
     'Sửa tiêu đề và nội dung thông báo. Chọn môn học để nhận thông báo về điểm, bài tập và thời khóa biểu.'
   ], render, [rulesKey, 'muteSenders', 'tomorrowBriefing']);
 
-  BK.mods.add(rulesKey, 'tools', 'Pravidla upozornění', [
+  BK.mods.add(rulesKey, 'tools', 'Pravidla upozornění', BK.ios ? [
+    'Ztište upozornění podle známky, vyučujícího nebo předmětu. Pravidla platí jen pro zapnutá upozornění tohoto účtu.',
+    'Silence alerts by mark, teacher or subject. Rules apply only to notifications enabled for this account.',
+    'Вимикайте звук за оцінкою, учителем або предметом. Правила діють лише для ввімкнених сповіщень цього акаунта.',
+    'Tắt âm thông báo theo điểm, giáo viên hoặc môn học. Quy tắc chỉ áp dụng cho thông báo đã bật của tài khoản này.'
+  ] : [
     'Vyberte zvuk a vibrace podle známky, vyučujícího nebo předmětu. Pravidla platí jen pro zapnutá upozornění tohoto účtu.',
     'Choose sounds and vibrations by mark, teacher or subject. Rules apply only to notifications enabled for this account.',
     'Виберіть звук і вібрацію за оцінкою, учителем або предметом. Правила діють лише для ввімкнених сповіщень цього акаунта.',

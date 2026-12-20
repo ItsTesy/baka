@@ -1,6 +1,9 @@
 (function () {
   'use strict';
   var BK = window.BK = window.BK || {};
+  var iosBridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.baka;
+  BK.ios = !!iosBridge;
+  if (BK.ios) document.documentElement.classList.add('ios');
 
   var events = {};
   BK.events = {
@@ -35,7 +38,7 @@
     setSetting: 2, setThemeColors: 1, insets: 0, launchRoute: 0, openExternal: 1, openWeb: 2,
     openUri: 2, share: 1, shareUri: 2, appInfo: 0, notificationsAllowed: 0,
     requestNotificationPermission: 0, batteryOptimized: 0, openBatterySettings: 0, haptic: 1, exit: 0,
-    addToCalendar: 6, timetableImage: 3, calendar: 3
+    addToCalendar: BK.ios ? 7 : 6, timetableImage: 3, calendar: 3
   };
 
   var pending = {};
@@ -137,6 +140,7 @@
         while (args.length < n) args.push('');
         if (args.length > n) args.length = n;
       }
+      if (iosBridge) return iosBridge.postMessage([name, args]);
       return window.Android ? callAndroid(name, args) : callDev(name, args);
     }
   };
