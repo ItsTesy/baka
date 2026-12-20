@@ -14,8 +14,7 @@ final class BakaTests: XCTestCase {
         XCTAssertTrue(app.ready, "Keychain or native initialization failed")
         let controller = try XCTUnwrap(app.controller)
         let web = try XCTUnwrap(controller.web)
-        let map = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "map", withExtension: "json", subdirectory: "fixtures"))
-        XCTAssertTrue(Core.simulate(using: map))
+        XCTAssertTrue(Core.testing)
         XCTAssertFalse(controller.trusted(URL(string: "https://example.org/index.html")))
         XCTAssertFalse(controller.trusted(Core.directory.appending(path: "accounts.json")))
 
@@ -55,22 +54,46 @@ final class BakaTests: XCTestCase {
             document.querySelector('.ob-foot button').click();
             return true;
             """)
-        try await visible("!document.querySelector('.ob') && document.querySelector('.lg-card input[type=password]')", "login")
+        try await visible("!document.querySelector('.ob') && document.querySelector('.lg-search input')", "login")
         try await check("""
-            const login = await BK.native.login('https://school.invalid', 'test', 'simulator-password', 'Demo', false);
-            if (!login.ok || login.profile.name !== 'Alex') return login.error || 'unexpected profile';
-            await BK.afterLogin(login.profile);
+            const town = document.querySelector('.lg-search input');
+            town.value = 'pra';
+            town.dispatchEvent(new Event('input', {bubbles:true}));
+            return typeof await BK.native.call('backgroundRefresh') === 'boolean';
+            """)
+        try await visible("document.querySelector('.lg-list button')?.textContent.includes('Praha')", "town")
+        try await check("document.querySelector('.lg-list button').click(); return true")
+        try await visible("document.querySelector('.lg-school-row')?.textContent.includes('school.invalid')", "school")
+        try await check("document.querySelector('.lg-school-row').click(); return true")
+        try await visible("!document.querySelector('.lg-sheet') && document.querySelector('.lg-picked-url')?.textContent.includes('school.invalid')", "selected-school")
+        try await check("""
+            const submit = document.querySelector('.lg-card > button.primary');
+            submit.click();
+            return document.querySelectorAll('.lg-fields [aria-invalid=true]').length === 2 &&
+                   !(await BK.native.activeProfile());
+            """)
+        try await check("""
+            const [user, password] = document.querySelectorAll('.lg-fields input');
+            user.value = 'test';
+            password.value = 'simulator-password';
+            for (const field of [user, password]) field.dispatchEvent(new Event('input', {bubbles:true}));
+            document.querySelector('.lg-card > button.primary').click();
+            return true;
+            """)
+        try await visible("BK.user.data && document.querySelector('#dock:not([hidden])')", "today")
+        try await check("""
             const session = await BK.native.activeProfile();
             const marks = await BK.api.get('/api/3/marks');
             const cache = await BK.api.peek('GET', '/api/3/marks');
             const wrong = await BK.native.peek('GET', '/api/3/marks', '', 'another-profile');
-            return session.id === login.profile.id && !session.oneTime && !wrong &&
+            return session.id === BK.profile.id && session.name === 'Alex' && !session.oneTime && !wrong &&
               marks.data.Subjects[0].AverageText === '1,75' && cache.data.Subjects[0].Marks[0].Caption === 'Lineární rovnice';
             """)
         let accounts = try String(contentsOf: Core.directory.appending(path: "accounts.json"), encoding: .utf8)
         XCTAssertFalse(accounts.contains("simulator-password"))
         XCTAssertFalse(accounts.contains("fixture-refresh-"))
-        try await visible("BK.user.data && document.querySelector('#dock:not([hidden])')", "today")
+        let timetable = try XCTUnwrap(UIApplication.shared.shortcutItems?.first { $0.type == "#/rozvrh" })
+        XCTAssertFalse(app.openShortcut(UIApplicationShortcutItem(type: "#/login", localizedTitle: "Login")))
         try await check("document.querySelector('#dock a[href=\"#/rozvrh\"]').click(); return true")
         try await visible("BK.router.current()?.path === 'rozvrh' && document.querySelector('#view .tt-grid')", "week")
         try await check("document.querySelector('#dock a[href=\"#/znamky\"]').click(); return true")
@@ -79,8 +102,37 @@ final class BakaTests: XCTestCase {
         try await visible("BK.router.current()?.path === 'komens' && document.querySelector('#view').textContent.includes('Inbox')", "komens")
         try await check("BK.go('#/vzhled'); return true")
         try await visible("document.querySelectorAll('.vz-icons img').length === 9 && !document.querySelector('.vz-custom-icon')", "appearance")
+        try await check("return Array.from(document.querySelectorAll('.vz-icons img')).every(i => i.naturalWidth > 0)")
+        controller.overrideUserInterfaceStyle = .dark
+        controller.traitOverrides.preferredContentSizeCategory = .extraExtraLarge
+        try await visible("document.documentElement.dataset.theme === 'baka-dark' && parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) > 1", "large-dark")
+        XCTAssertTrue(controller.accessibilityPerformEscape())
+        try await visible("BK.router.current()?.path === 'komens'", "back")
+        try await check("BK.go('#/mods'); return true")
+        try await visible("document.querySelector('.mods-tools input[type=search]')", "mods")
+        let harness = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "navigation", withExtension: "js"))
+        let navigation = try String(contentsOf: harness, encoding: .utf8)
+        try await check("const result = await \(navigation); return result.ok;")
+        try await check("BK.go('#/nastaveni/notifikace'); return true")
+        try await visible("BK.router.current()?.path === 'nastaveni/notifikace' && document.querySelector('#view .row')", "notifications")
         try await check("""
-            if (!Array.from(document.querySelectorAll('.vz-icons img')).every(i => i.naturalWidth > 0)) return false;
+            const key = 'pluginData.lessonNotes.' + BK.profile.id;
+            return (await BK.native.setSetting(key, JSON.stringify({lesson:'saved-on-device'}))).ok;
+            """)
+        controller.cover()
+        controller.background()
+        XCTAssertTrue(web.accessibilityElementsHidden)
+        XCTAssertFalse(controller.accessibilityPerformEscape())
+        controller.webViewWebContentProcessDidTerminate(web)
+        XCTAssertTrue(app.openShortcut(timetable))
+        XCTAssertEqual(app.pendingRoute, "#/rozvrh")
+        XCTAssertTrue(Core.start())
+        controller.activate()
+        try await visible("document.querySelector('.ready .tt-grid') && BK.user.data && BK.profile?.name === 'Alex'", "restored-week")
+        XCTAssertTrue(app.pendingRoute.isEmpty)
+        XCTAssertFalse(web.accessibilityElementsHidden)
+        try await check("""
+            if (BK.setting('pluginData.lessonNotes')?.lesson !== 'saved-on-device') return false;
             const original = BK.profile.id;
             const guest = await BK.native.login('https://school.invalid', 'guest', 'temporary', '', true);
             if (!guest.ok || !guest.profile.oneTime || (await BK.native.setSetting('language', '"cs"')).ok) return false;
@@ -88,6 +140,9 @@ final class BakaTests: XCTestCase {
             if ((await BK.native.profiles()).some(p => p.oneTime)) return false;
             return await BK.native.removeProfile(original) && !(await BK.native.activeProfile());
             """)
+        XCTAssertTrue(UIApplication.shared.shortcutItems?.isEmpty ?? true)
+        XCTAssertTrue(Core.start())
+        XCTAssertTrue(Core.run(["cmd": "activeProfile"]) is NSNull)
     }
 }
 #endif

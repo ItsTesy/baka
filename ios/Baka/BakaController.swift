@@ -11,6 +11,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
     private var authenticated = false
     private var challenge: LAContext?
     private var loaded = false
+    private var needsReload = false
     private var sentInsets: NSDictionary?
     private var active = false
     private var resumed = false
@@ -41,8 +42,10 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         registerForTraitChanges([UITraitUserInterfaceStyle.self, UITraitPreferredContentSizeCategory.self]) {
             (controller: BakaController, _: UITraitCollection) in controller.updateInsets()
         }
-        NotificationCenter.default.addObserver(self, selector: #selector(updateInsets),
-            name: UIAccessibility.reduceMotionStatusDidChangeNotification, object: nil)
+        for change in [UIAccessibility.reduceMotionStatusDidChangeNotification,
+                       UIAccessibility.reduceTransparencyStatusDidChangeNotification] {
+            NotificationCenter.default.addObserver(self, selector: #selector(updateInsets), name: change, object: nil)
+        }
     }
 
     private func showShield() {
@@ -50,6 +53,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         shield.frame = window.bounds
         shield.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         window.addSubview(shield)
+        web?.accessibilityElementsHidden = true
     }
 
     @objc func activate() {
@@ -79,8 +83,12 @@ final class BakaController: UIViewController, WKNavigationDelegate {
 
     private func reveal() {
         shield.removeFromSuperview()
+        web?.accessibilityElementsHidden = false
         if web == nil {
             let config = WKWebViewConfiguration()
+            #if targetEnvironment(simulator)
+            if Core.testing { config.websiteDataStore = .nonPersistent() }
+            #endif
             config.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "baka")
             let browser = WKWebView(frame: .zero, configuration: config)
             web = browser
@@ -99,7 +107,8 @@ final class BakaController: UIViewController, WKNavigationDelegate {
                 browser.trailingAnchor.constraint(equalTo: view.trailingAnchor)
             ])
             browser.loadFileURL(entry, allowingReadAccessTo: entry.deletingLastPathComponent())
-        } else if !loaded && web?.isLoading == false {
+        } else if needsReload {
+            needsReload = false
             web?.loadFileURL(entry, allowingReadAccessTo: entry.deletingLastPathComponent())
         } else if loaded {
             deliverRoute()
@@ -121,8 +130,13 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         challenge?.invalidate()
         challenge = nil
         if requiresUnlock {
+            retry.configuration?.title = "Unlock Baka"
             files.invalidate()
             presentedViewController?.dismiss(animated: false)
+            if !loaded {
+                needsReload = true
+                web?.stopLoading()
+            }
         }
     }
 
@@ -133,6 +147,9 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         web?.removeFromSuperview()
         web = nil
         loaded = false
+        needsReload = false
+        sentInsets = nil
+        authenticated = false
         shield.removeFromSuperview()
         _ = Core.run(["cmd": "endOneTime"])
     }
@@ -163,6 +180,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
               let pid = account["id"] as? String, account["oneTime"] as? Bool == false else { return failure("unavailable") }
         let enabled = settings["mod.appLock"] as? Bool == true
         if !safe || enabled {
+            guard LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) else { return failure("no_passcode") }
             let approved = await authenticate("Change Baka’s app lock")
             if active && accessible { reveal() }
             guard approved else { return cancelled }
@@ -173,6 +191,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         if (result as? [String: Any])?["ok"] as? Bool == true {
             requiresUnlock = safe ? (enabled && !on) : on
             authenticated = requiresUnlock
+            if requiresUnlock { BakaApp.shared.alerts.hidePreviews() }
             BakaApp.shared.alerts.schedule()
         }
         return result
@@ -190,28 +209,59 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         decisionHandler(action.targetFrame?.isMainFrame == true && trusted(action.request.url) ? .allow : .cancel)
     }
 
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+    // navigation finishes before JS restores the active account and its router
+    func pageReady() {
+        needsReload = false
         loaded = true
         updateInsets()
         deliverRoute()
     }
 
+    func pageFailed() {
+        needsReload = true
+        loaded = false
+        sentInsets = nil
+        guard active && accessible else { return }
+        retry.configuration?.title = "Can’t load Baka. Retry"
+        showShield()
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        if (error as NSError).code != NSURLErrorCancelled { pageFailed() }
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        if (error as NSError).code != NSURLErrorCancelled { pageFailed() }
+    }
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         files.invalidate()
         loaded = false
-        if active && accessible { webView.loadFileURL(entry, allowingReadAccessTo: entry.deletingLastPathComponent()) }
+        sentInsets = nil
+        needsReload = true
+        if active && accessible { reveal() }
     }
 
     func deliverRoute() {
-        guard active && accessible && loaded, !BakaApp.shared.pendingRoute.isEmpty else { return }
-        let route = BakaApp.shared.pendingRoute
-        BakaApp.shared.pendingRoute = ""
-        web?.callAsyncJavaScript("BK.onRoute(route)", arguments: ["route": route], in: nil, in: .page, completionHandler: nil)
+        let app = BakaApp.shared
+        guard active && accessible && loaded, let web, !app.pendingRoute.isEmpty else { return }
+        let route = app.pendingRoute
+        app.pendingRoute = ""
+        web.callAsyncJavaScript("BK.onRoute(route)", arguments: ["route": route], in: nil, in: .page) { result in
+            if case .failure = result, app.pendingRoute.isEmpty { app.pendingRoute = route }
+        }
     }
 
     @objc private func swipeBack(_ gesture: UIScreenEdgePanGestureRecognizer) {
-        guard gesture.state == .ended, accessible, gesture.translation(in: view).x > 64 else { return }
-        web?.evaluateJavaScript("window.BK?.onBack?.()", completionHandler: nil)
+        let movement = gesture.translation(in: view)
+        guard gesture.state == .ended, movement.x > 64, movement.x > abs(movement.y) * 1.6 else { return }
+        _ = accessibilityPerformEscape()
+    }
+
+    override func accessibilityPerformEscape() -> Bool {
+        guard active, accessible, loaded, shield.superview == nil, presentedViewController == nil, let web else { return false }
+        web.evaluateJavaScript("BK.onBack()", completionHandler: nil)
+        return true
     }
 
     var insets: [String: Any] {
@@ -219,6 +269,7 @@ final class BakaController: UIViewController, WKNavigationDelegate {
         let keyboard = view.keyboardLayoutGuide.layoutFrame.height > safe.bottom
         return ["top": safe.top, "left": safe.left, "right": safe.right, "bottom": keyboard ? 0 : safe.bottom,
                 "keyboard": keyboard, "reduceMotion": UIAccessibility.isReduceMotionEnabled,
+                "reduceTransparency": UIAccessibility.isReduceTransparencyEnabled,
                 "fontScale": UIFont.preferredFont(forTextStyle: .body, compatibleWith: traitCollection).pointSize / 17,
                 "nightMode": traitCollection.userInterfaceStyle == .dark]
     }

@@ -2,7 +2,7 @@ name: iPhone simulator and unsigned IPA
 
 on:
   push:
-    paths: ['ios/**', 'assets/**', 'core/**', 'VERSION', 'dev/demo.mjs', '.github/workflows/ios.yml']
+    paths: ['ios/**', 'assets/**', 'core/**', 'dev/demo.mjs', 'checks/navigation.js', '.github/workflows/ios.yml']
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO build
           app="$RUNNER_TEMP/device/Build/Products/Release-iphoneos/Baka.app"
           plutil -lint "$app/Info.plist" "$app/PrivacyInfo.xcprivacy"
-          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "$(cat VERSION)"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" -gt 0
           test "$(plutil -extract CFBundleIcons.CFBundleAlternateIcons json -o - "$app/Info.plist" | jq length)" = 8
           test "$(xcrun lipo -archs "$app/Baka")" = arm64
           test -f "$app/assets/index.html" && test -f "$app/assets/js/core.js"
@@ -47,9 +47,9 @@ jobs:
           mkdir "$RUNNER_TEMP/Payload"
           mv "$app" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
-          zip -qr -y baka-unsigned.ipa Payload
-          unzip -tq baka-unsigned.ipa
-          shasum -a 256 baka-unsigned.ipa
+          zip -qr -y baka.ipa Payload
+          unzip -tq baka.ipa
+          shasum -a 256 baka.ipa
       - name: Exercise offline student login and navigation on iPhone
         run: |
           xcodebuild -quiet -project ios/Baka.xcodeproj -scheme Baka -configuration Debug \
@@ -69,9 +69,14 @@ jobs:
           path: ${{ runner.temp }}/screenshots/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Validate release files and AltStore metadata
+        run: |
+          python3 ios/release.py "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          shasum -a 256 -c baka.ipa.sha256
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          path: ${{ runner.temp }}/baka-unsigned.ipa
+          path: ${{ runner.temp }}/baka.ipa
           archive: false
           if-no-files-found: error
           retention-days: 30

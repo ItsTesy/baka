@@ -269,7 +269,7 @@ html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-
 html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-family="baka"]) #dock { border-radius: 0; box-shadow: inset 0 1px var(--border-soft); background: var(--nav-bg); backdrop-filter: none; }
 html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-family="baka"]) #dock a { border-radius: 0; letter-spacing: normal; }
 html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-family="baka"]) #dock a:active { background: var(--surface-2); }
-@media (max-width: 899.99px) {
+@media (width < 900px), (height < 500px) {
   html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-family="baka"]):not(.typing):has(.docked) { --dock-height: var(--dock-box, 0px); }
   html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-family="baka"]) #dock {
   inset: auto var(--inset-right) 0 var(--inset-left); max-width: none;
@@ -280,7 +280,7 @@ html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-
 @media (max-width: 899.99px) and (min-height: 500px) {
   html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-family="baka"]) #dock a { min-height: 60px; }
 }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 500px) {
   html[data-ui="modern"]:is([data-family="daybook"], [data-family="steel"], [data-family="baka"]) #dock {
   inset: var(--inset-top) auto var(--inset-bottom) var(--inset-left); width: var(--day-rail); max-height: none;
   padding: 12px; box-shadow: inset -1px 0 var(--border-soft);
@@ -415,7 +415,7 @@ html[data-ui="modern"][data-family="daybook"] .row-icon { color: var(--text-2); 
 html[data-ui="modern"][data-family="daybook"] .seg { background: var(--surface); }
 html[data-ui="modern"][data-family="daybook"] .seg-btn.on { box-shadow: inset 0 0 0 1px var(--border); }
 html[data-ui="modern"][data-family="daybook"] .zn-mlist { background: var(--surface); }
-@media (max-width: 899.99px) {
+@media (width < 900px), (height < 500px) {
   html[data-ui="modern"][data-family="daybook"] #dock { padding-top: 0; box-shadow: inset 0 1px var(--border); }
   html[data-ui="modern"][data-family="daybook"] #dock a::before { content: ""; position: absolute; top: 0; height: 3px; width: min(32px, 50%); background: var(--nav-active); border-radius: 0 0 3px 3px; }
 }

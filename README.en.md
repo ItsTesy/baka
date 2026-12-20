@@ -58,13 +58,20 @@ To update, open the new APK. If Android reports a signature mismatch, don’t un
 
 ### iPhone
 
-You need **iOS 17 or later**. The iPhone build is experimental. It runs on its own, without the Android APK or the official app.
+**iOS 17 or later** · [Download baka.ipa](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa) · [SHA-256](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa.sha256)
 
-1. Sign in to GitHub and open a successful **iPhone simulator and unsigned IPA** [run on the ios branch](https://github.com/ItsTesy/baka/actions?query=branch%3Aios). Download `baka-unsigned.ipa` under **Artifacts**. Builds expire after 30 days.
-2. Sign and install the IPA with your own Apple account, for example using [AltStore Classic](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos). A free account needs a refresh every seven days. Keep the same signing account and app ID for updates.
-3. Open Baka, choose your layout, then check the school address before signing in. Your school password goes in Baka, not in the signing tool.
+Baka runs on its own. The IPA is unsigned, so tapping it in Safari won’t install it. To get updates, use AltStore **Classic**, not PAL.
 
-On iPhone, iOS decides when to check for alerts. AppLock hides the app switcher preview but cannot block screenshots. All nine built-in icons are available. Widgets and creating a custom shortcut from an image inside Baka are Android-only.
+1. Set up AltStore Classic from a [Mac](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos) or [Windows PC](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) with your Apple account. Follow the prompts to trust your developer profile and enable Developer Mode on the iPhone.
+2. In AltStore, open **Browse → Sources → +** and paste this address:
+
+   `https://raw.githubusercontent.com/ItsTesy/baka/ios/altstore.json`
+
+3. Add the source and install Baka. Check the school address before entering your school password. Only enter it in Baka, never in the signing tool.
+
+With a free Apple account, refresh the signature in **My Apps** at least every seven days while AltServer is running on the same network. Update in place with the same account and app ID. Deleting Baka removes local notes and drafts.
+
+Long-press the icon for shortcuts to modules your account can access. iOS schedules background checks, so alerts can be late. AppLock hides notification details but can’t block screenshots. You can switch between nine icons. Widgets and custom image shortcuts inside Baka are Android-only.
 
 <details>
 <summary>Build from source on a Mac</summary>

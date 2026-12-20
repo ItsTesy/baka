@@ -111,6 +111,22 @@
     return modules;
   };
 
+  if (BK.ios) {
+    function updateShortcuts() {
+      var labels = {};
+      if (BK.profile && !BK.profile.oneTime && BK.user.data) {
+        BK.modules.forEach(function (m) {
+          if (['timetable', 'marks', 'komens', 'homework'].includes(m.id) && BK.moduleAllowed(m)) {
+            labels[m.route] = BK.t(m.label);
+          }
+        });
+      }
+      BK.native.call('homeActions', JSON.stringify(labels));
+    }
+    BK.events.on('user', updateShortcuts);
+    BK.events.on('language', updateShortcuts);
+  }
+
   function setWebModules(data) {
     var list = data && Array.isArray(data.WebModules) ? data.WebModules : [];
     var occurrences = new Map();
@@ -326,6 +342,7 @@
 
   var lastResume = 0;
   BK.onResume = function () {
+    BK.events.emit('resume');
     var now = Date.now();
     if (now - lastResume < 30000 || !BK.profile) return;
     lastResume = now;
@@ -393,8 +410,10 @@
       BK.router.start();
       document.documentElement.classList.add('ready');
       if (BK.profile) startSession();
+      if (BK.ios) return BK.native.call('pageReady');
     }).catch(function (e) {
       console.error(e);
+      if (BK.ios) return BK.native.call('pageFailed');
       BK.router.start();
     });
   }

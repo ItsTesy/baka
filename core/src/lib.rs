@@ -82,6 +82,20 @@ pub(crate) enum Sent {
     ProfileChanged,
 }
 
+// only a missing file is a first launch, not a locked or damaged store
+fn load_store<T: serde::de::DeserializeOwned + Default>(path: &Path) -> Result<T, String> {
+    match std::fs::read(path) {
+        Ok(raw) => {
+            if raw.iter().find(|c| !c.is_ascii_whitespace()) != Some(&b'{') {
+                return Err(format!("invalid store: {}", path.display()));
+            }
+            serde_json::from_slice(&raw).map_err(|_| format!("cannot decode {}", path.display()))
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(T::default()),
+        Err(e) => Err(format!("cannot read {}: {e}", path.display())),
+    }
+}
+
 impl Core {
     pub fn new(data_dir: impl Into<PathBuf>, key: &[u8], transport: Box<dyn Transport>) -> Result<Core, String> {
         let data_dir = data_dir.into();
@@ -90,10 +104,10 @@ impl Core {
             std::fs::create_dir_all(data_dir.join(sub))
                 .map_err(|e| format!("cannot create {}: {e}", data_dir.join(sub).display()))?;
         }
-        let accounts = Accounts::load(&data_dir.join("accounts.json"));
-        clean_tmp(&data_dir.join("tmp"), &accounts);
+        let accounts = Accounts::load(&data_dir.join("accounts.json"))?;
         let settings_path = data_dir.join("settings.json");
-        let mut settings = settings::load(&settings_path);
+        let mut settings: Map<String, Value> = load_store(&settings_path)?;
+        clean_tmp(&data_dir.join("tmp"), &accounts);
         let mut migrated = false;
         for (key, value) in &mut settings {
             if let Some(pid) = private_owner(key) {

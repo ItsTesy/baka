@@ -20,14 +20,13 @@ targets:
       - Generated/Icons.xcassets
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: sh.tesy.baka
+      MARKETING_VERSION: '0.46.1'
+      CURRENT_PROJECT_VERSION: '47'
       TARGETED_DEVICE_FAMILY: '1'
       SWIFT_OBJC_BRIDGING_HEADER: Baka/Core.h
       ASSETCATALOG_COMPILER_APPICON_NAME: anime
       ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: chibi classic mono rose rose-anime night paper mint
       OTHER_LDFLAGS: '$(inherited) -L"$(TARGET_TEMP_DIR)" -lbaka_core -framework Security -framework SystemConfiguration -lresolv'
-    configFiles:
-      Debug: Generated/Version.xcconfig
-      Release: Generated/Version.xcconfig
     preBuildScripts:
       - name: Compile Baka core
         path: build-core.sh
@@ -53,14 +52,14 @@ targets:
         BGTaskSchedulerPermittedIdentifiers: ['$(PRODUCT_BUNDLE_IDENTIFIER).refresh']
         NSFaceIDUsageDescription: Unlock Baka and approve changes to AppLock.
         NSCameraUsageDescription: Take a photo to attach to your Komens message.
-        NSPhotoLibraryAddUsageDescription: Save the image you chose to Photos.
         NSCalendarsFullAccessUsageDescription: Keep exported lessons and homework up to date in the calendar you choose. Baka only changes events it created.
-        NSCalendarsWriteOnlyAccessUsageDescription: Add a school event to your calendar.
   BakaTests:
     type: bundle.unit-test
     platform: iOS
     sources:
       - Tests
+      - path: ../checks/navigation.js
+        buildPhase: resources
       - path: Generated/fixtures
         type: folder
         buildPhase: resources

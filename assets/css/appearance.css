@@ -81,7 +81,7 @@ html[data-navigation="text"] #app #dock a span {
 }
 html[data-navigation="text"] #app #dock a[aria-current] { color: var(--accent); background: var(--accent-soft); }
 html[data-navigation="text"] #dock a[aria-current]::before { display: none; }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 500px) {
   html[data-navigation="icons"][data-ui="modern"]:not([data-family="material"]) .docked { --day-rail: 96px; }
 }
 

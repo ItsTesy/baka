@@ -43,15 +43,19 @@ pub unsafe extern "C" fn baka_free(s: *mut c_char) {
 
 #[cfg(target_abi = "sim")]
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn baka_simulate(dir: *const c_char, map: *const c_char) -> bool {
+pub unsafe extern "C" fn baka_simulate(dir: *const c_char, map: *const c_char, key: *const u8, len: usize) -> bool {
     use crate::http::FixtureTransport;
     use std::path::Path;
 
+    if dir.is_null() || map.is_null() || key.is_null() || len != 32 {
+        return false;
+    }
     catch_unwind(|| {
         let dir = unsafe { CStr::from_ptr(dir) }.to_str().ok()?;
         let map = unsafe { CStr::from_ptr(map) }.to_str().ok()?;
+        let key = unsafe { std::slice::from_raw_parts(key, len) };
         let transport = FixtureTransport::from_map_file(Path::new(map), None).ok()?;
-        let core = crate::Core::new(dir, &crate::random_bytes::<32>(), Box::new(transport)).ok()?;
+        let core = crate::Core::new(dir, key, Box::new(transport)).ok()?;
         *crate::GLOBAL.write().ok()? = Some(std::sync::Arc::new(core));
         Some(())
     })

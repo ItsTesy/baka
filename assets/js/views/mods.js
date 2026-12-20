@@ -26,7 +26,8 @@
     'Změnu se nepodařilo uložit.': ['Could not save this change.', 'Не вдалося зберегти зміни.', 'Không lưu được thay đổi.'],
     'Zamknout nyní': ['Lock now', 'Заблокувати зараз', 'Khóa ngay'],
     'Zámek lze nastavit jen v mobilní aplikaci s uloženým účtem.': ['Set up AppLock in the mobile app with a saved account.', 'Налаштуйте блокування в мобільному застосунку зі збереженим обліковим записом.', 'Thiết lập khóa trong ứng dụng di động với tài khoản đã lưu.'],
-    'Oznámení zůstávají viditelná. iOS neblokuje snímky obrazovky.': ['Notifications stay visible. iOS doesn’t block screenshots.', 'Сповіщення залишаються видимими. iOS не блокує знімки екрана.', 'Thông báo vẫn hiển thị. iOS không chặn ảnh chụp màn hình.'],
+    'Zámek skryje obsah oznámení a náhled aplikace. Snímkům obrazovky nezabrání.': ['AppLock hides notification details and the app switcher preview. It can’t block screenshots.', 'Блокування приховує вміст сповіщень і попередній перегляд застосунку. Воно не блокує знімки екрана.', 'Khóa ứng dụng ẩn nội dung thông báo và bản xem trước ứng dụng. Tính năng này không chặn ảnh chụp màn hình.'],
+    'Nejdřív v nastavení iPhonu zapněte kód zámku.': ['Set a passcode in iPhone Settings first.', 'Спочатку налаштуйте код допуску в параметрах iPhone.', 'Trước tiên hãy đặt mật mã trong Cài đặt iPhone.'],
     'Widgety a oznámení zůstávají mimo zámek aplikace.': ['AppLock does not hide widgets or notifications.', 'Блокування не приховує віджети й сповіщення.', 'Khóa ứng dụng không ẩn tiện ích và thông báo.'],
     'Hledat úpravy': ['Search mods', 'Шукати моди', 'Tìm bản mod'],
     'Jen zapnuté': ['Enabled only', 'Лише ввімкнені', 'Chỉ mục đang bật'],
@@ -143,7 +144,7 @@
       if (session !== BK.session) return;
       control.input.disabled = false;
       if (!r || !r.ok) {
-        if (!r || !r.cancelled) ui.toast(t('Změnu se nepodařilo uložit.'));
+        if (!r || !r.cancelled) ui.toast(t(r && r.error === 'no_passcode' ? 'Nejdřív v nastavení iPhonu zapněte kód zámku.' : 'Změnu se nepodařilo uložit.'));
         return;
       }
       control.input.checked = on;
@@ -387,7 +388,7 @@
     'Під час відкриття та повернення потрібні біометрія чи код пристрою. Знімки екрана заблоковано.',
     'Yêu cầu sinh trắc học hoặc mã khóa thiết bị khi mở hay quay lại Baka. Chặn ảnh chụp màn hình.'
   ], function (el) {
-    el.append(h('p', { class: 'st-note' }, t(BK.ios ? 'Oznámení zůstávají viditelná. iOS neblokuje snímky obrazovky.' : 'Widgety a oznámení zůstávají mimo zámek aplikace.')),
+    el.append(h('p', { class: 'st-note' }, t(BK.ios ? 'Zámek skryje obsah oznámení a náhled aplikace. Snímkům obrazovky nezabrání.' : 'Widgety a oznámení zůstávají mimo zámek aplikace.')),
       ui.list([ui.row({ title: t('Zamknout nyní'), onClick: function () {
         BK.native.appLock('lock').catch(function () { ui.toast(t('Změnu se nepodařilo uložit.')); });
       } })]));

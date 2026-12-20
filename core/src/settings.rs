@@ -33,17 +33,6 @@ pub fn defaults() -> Value {
     })
 }
 
-pub fn load(path: &Path) -> Map<String, Value> {
-    std::fs::read(path)
-        .ok()
-        .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
-        .and_then(|v| match v {
-            Value::Object(m) => Some(m),
-            _ => None,
-        })
-        .unwrap_or_default()
-}
-
 pub fn save(path: &Path, stored: &Map<String, Value>) -> Result<(), String> {
     let bytes = serde_json::to_vec_pretty(stored).map_err(|e| e.to_string())?;
     write_atomic(path, &bytes).map_err(|e| format!("cannot save settings: {e}"))

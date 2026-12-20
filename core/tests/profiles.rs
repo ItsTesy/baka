@@ -4,6 +4,31 @@ use common::*;
 use serde_json::json;
 
 #[test]
+fn unreadable_store_does_not_reset_lock_or_discard_saved_profiles() {
+    let (server, core, dir) = setup("store-recovery");
+    let id = login(&core)["profile"]["id"].clone();
+    assert_eq!(cmd(&core, json!({"cmd":"setSetting", "key":"mod.appLock", "value":true}))["ok"], true);
+    drop(core);
+    for name in ["settings.json", "accounts.json"] {
+        let path = dir.join(name);
+        let backup = std::fs::read(&path).unwrap();
+        for broken in ["{", "[]", "null"] {
+            std::fs::write(&path, broken).unwrap();
+            assert!(baka_core::Core::with_http(&dir, &KEY).is_err());
+            assert_eq!(std::fs::read_to_string(&path).unwrap(), broken);
+        }
+        std::fs::remove_file(&path).unwrap();
+        std::fs::create_dir(&path).unwrap();
+        assert!(baka_core::Core::with_http(&dir, &KEY).is_err());
+        std::fs::remove_dir(&path).unwrap();
+        std::fs::write(&path, backup).unwrap();
+    }
+    let restored = core_at(&dir, &server);
+    assert_eq!(restored.setting("mod.appLock"), true);
+    assert_eq!(cmd(&restored, json!({"cmd":"activeProfile"}))["id"], id);
+}
+
+#[test]
 fn remove_profile() {
     let (_server, core, dir) = setup("remove");
     let pid = login(&core)["profile"]["id"].as_str().unwrap().to_string();

@@ -12,6 +12,13 @@ final class Alerts {
     private var scheduling: Task<Void, Never>?
     private var syncing = false
     private var removed = Set<String>()
+    private var privacyRevision = 0
+
+    func hidePreviews() {
+        privacyRevision &+= 1
+        center.removeAllPendingNotificationRequests()
+        center.removeAllDeliveredNotifications()
+    }
 
     func handle(_ name: String) async -> Any {
         switch name {
@@ -23,8 +30,11 @@ final class Alerts {
                 await UIApplication.shared.open(URL(string: UIApplication.openNotificationSettingsURLString)!)
                 return false
             }
-            do { return try await center.requestAuthorization(options: [.alert, .sound]) }
-            catch { return failure(error.localizedDescription) }
+            do {
+                let allowed = try await center.requestAuthorization(options: [.alert, .sound])
+                if allowed { schedule() }
+                return allowed
+            } catch { return false }
         case "syncNow":
             guard let pid = await activeID() else { return failure("unavailable") }
             let result = await sync(manual: true)
@@ -111,24 +121,25 @@ final class Alerts {
         guard !syncing else { return ["ok": false] }
         syncing = true
         defer { syncing = false; removed.removeAll() }
+        let revision = privacyRevision
         let permitted = await allowed()
         guard !Task.isCancelled, let result = await Core.request([
             "cmd": "sync", "manual": manual, "briefingAllowed": permitted
         ]) as? JSON else { return ["ok": false] }
         var posted = 0
         if permitted, !Task.isCancelled, let items = result["notifications"] as? [JSON], !items.isEmpty,
-           let policy = await Policy(), await allowed() {
-            posted = await post(items, policy)
+           let policy = await Policy(), await allowed(), revision == privacyRevision {
+            posted = await post(items, policy, revision)
         }
         return ["ok": result["ok"] as? Bool == true, "notified": posted, "error": result["error"] as? String ?? ""]
     }
 
-    private func post(_ items: [JSON], _ policy: Policy) async -> Int {
+    private func post(_ items: [JSON], _ policy: Policy, _ revision: Int) async -> Int {
         let now = Date(), calendar = Calendar.current
         let time = String(format: "%02d:%02d", calendar.component(.hour, from: now), calendar.component(.minute, from: now))
         var count = 0
         for item in items {
-            if Task.isCancelled { break }
+            if Task.isCancelled || revision != privacyRevision { break }
             guard let pid = item["profile"] as? String, !removed.contains(pid),
                   let channel = item["channel"] as? String, let id = item["id"] as? String,
                   let route = item["route"] as? String, route.hasPrefix("#/"),
@@ -157,7 +168,7 @@ final class Alerts {
             let request = UNNotificationRequest(identifier: pid + ":" + id, content: content, trigger: nil)
             do { try await center.add(request) }
             catch { Logger().error("Local notification failed: \(error.localizedDescription)"); continue }
-            if removed.contains(pid) {
+            if removed.contains(pid) || revision != privacyRevision {
                 center.removePendingNotificationRequests(withIdentifiers: [request.identifier])
                 center.removeDeliveredNotifications(withIdentifiers: [request.identifier])
             } else { count += 1 }

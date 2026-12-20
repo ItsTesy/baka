@@ -91,7 +91,7 @@ html:not([data-ui="modern"]) .payments .pay-seg .seg-btn { min-height: 48px; pad
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: calc(15px * var(--fs));
+  font-size: max(var(--input-min), 15px * var(--fs));
 }
 
 .pay-search-input::placeholder { color: var(--text-3); opacity: 1; }
@@ -322,7 +322,7 @@ html[data-ui="modern"] .pay-chips .chip.on:not(.removable) { color: var(--accent
 html[data-ui="modern"] .pay-chips .chip:not(.removable):active { background: var(--fill-2); }
 html[data-ui="modern"] .pay-chips + .pay-tools { margin-top: -6px; }
 html[data-ui="modern"] .pay-search { background: var(--fill-2); border: 0; min-height: 44px; border-radius: var(--radius-l); }
-html[data-ui="modern"] .pay-search-input { font-size: calc(17px * var(--fs)); min-height: 44px; }
+html[data-ui="modern"] .pay-search-input { font-size: max(var(--input-min), 17px * var(--fs)); min-height: 44px; }
 html[data-ui="modern"] .pay-tool.icon { border: 0; border-radius: 50%; min-height: 44px; width: 44px; color: var(--accent); background: transparent; }
 html[data-ui="modern"] .pay-tool.icon:is(.on,:active) { background: var(--accent-soft); }
 html[data-ui="modern"] .pay-month { margin-bottom: -6px; }

@@ -186,7 +186,7 @@
   border: 0;
   background: transparent;
   color: var(--text);
-  font-size: calc(17px * var(--fs));
+  font-size: max(var(--input-min), 17px * var(--fs));
 }
 .k-search::placeholder { color: var(--text-2); }
 .k-search::-webkit-search-cancel-button { display: none; }
@@ -739,8 +739,8 @@ html[data-ui="modern"] :is(.k-fab, .k-searchbar > .icon-btn, .k-searchbar .k-sea
   box-shadow: 0 1px 9px rgb(0 0 0 / 12%), inset 0 0 0 1px var(--separator);
 }
 @supports (backdrop-filter: blur(1px)) {
-  @media (prefers-reduced-transparency: no-preference) {
-    html[data-ui="modern"] :is(.k-fab, .k-searchbar > .icon-btn, .k-searchbar .k-search-wrap) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+    html[data-ui="modern"]:where(:not(.reduce-transparency)) :is(.k-fab, .k-searchbar > .icon-btn, .k-searchbar .k-search-wrap) {
       background: color-mix(in srgb, var(--surface) 86%, transparent);
       backdrop-filter: blur(20px) saturate(150%);
     }
@@ -863,7 +863,7 @@ html[data-ui="modern"] .k-envelope .stack > .field-wrap .field {
 }
 html[data-ui="modern"] .k-envelope .stack > .field-wrap .field-label { grid-area: 1 / 1; padding: 0; font-size: calc(17px * var(--fs)); font-weight: 400; }
 html[data-ui="modern"] .k-envelope .stack > .field-wrap .field-label::after { content: ":"; }
-html[data-ui="modern"] .k-envelope .stack > .field-wrap .field-input { grid-area: 1 / 2; padding: 0; min-height: 44px; font-size: calc(17px * var(--fs)); }
+html[data-ui="modern"] .k-envelope .stack > .field-wrap .field-input { grid-area: 1 / 2; padding: 0; min-height: 44px; font-size: max(var(--input-min), 17px * var(--fs)); }
 html[data-ui="modern"] .k-envelope .stack > .field-wrap:not(:focus-within) .field-help:has(.field-msg:empty) { display: none; }
 html[data-ui="modern"] .k-envelope :is(.k-ferr:not(:empty), .field-help) { padding-block: 4px; }
 html[data-ui="modern"] .k-form > .card.k-textcard { gap: 0; }
@@ -933,6 +933,8 @@ html[data-ui="modern"] :is(.k-address button, .k-fab, .k-submit, .k-searchbar > 
   html[data-ui="modern"] .k-searchbar { bottom: calc(4px + max(var(--dock-height), var(--inset-bottom))); }
   .k-toolbar, .k-rsheet .sheet-body > .field-wrap { position: static; }
   .k-rsheet .sheet-foot { position: sticky; bottom: 0; background: var(--surface); }
+  html.ios.typing .k-rsheet .sheet-foot { position: static; }
+  html.ios.typing .k-rsheet { scroll-padding-bottom: 12px; }
   .k-editor { min-height: 6em; scroll-margin-block: 68px 24px; }
   .k-rpick .row { scroll-margin-block-start: 8px; }
   .bar-row:has(.k-searching) .bar-sub { display: none; }

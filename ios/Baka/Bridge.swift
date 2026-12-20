@@ -19,6 +19,20 @@ extension BakaController: WKScriptMessageHandlerWithReply {
     private func dispatch(_ name: String, _ a: [String]) async -> Any {
         let app = BakaApp.shared
         switch (name, a.count) {
+        case ("pageReady", 0):
+            pageReady()
+            return true
+        case ("pageFailed", 0):
+            pageFailed()
+            return true
+        case ("homeActions", 1):
+            guard let labels = object(a[0]) else { return false }
+            app.setShortcuts(labels)
+            return true
+        case ("backgroundRefresh", 0):
+            return UIApplication.shared.backgroundRefreshStatus == .available
+        case ("openAppSettings", 0):
+            return await UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
         case ("call", 4):
             return await Core.request(["cmd": name, "method": a[0].uppercased(), "path": a[1], "body": a[2], "opts": a[3]])
         case ("peek", 4):
@@ -45,6 +59,7 @@ extension BakaController: WKScriptMessageHandlerWithReply {
             files.invalidate()
             if name == "removeProfile" {
                 app.alerts.clear(a[0])
+                if Core.run(["cmd": "activeProfile"]) is NSNull { app.setShortcuts([:]) }
                 app.alerts.schedule()
             }
             return true
@@ -57,7 +72,10 @@ extension BakaController: WKScriptMessageHandlerWithReply {
             if key == "mod.appLock" || key == "mod.safeMode" { return failure("authentication required") }
             if key == "appIcon" { return await changeIcon(a[1]) }
             let result = await Core.request(["cmd": name, "key": key, "valueJson": a[1]])
-            if key == "syncMinutes" || key.hasPrefix("notify") || key == "mod.tomorrowBriefing" { app.alerts.schedule() }
+            if (result as? [String: Any])?["ok"] as? Bool == true {
+                if (key == "mod.privacy" || key == "mod.gradeSpoilers") && a[1] == "true" { app.alerts.hidePreviews() }
+                if key == "syncMinutes" || key.hasPrefix("notify") || key == "mod.tomorrowBriefing" { app.alerts.schedule() }
+            }
             return result
         case ("setThemeColors", 1):
             guard let colors = object(a[0]) else { return failure("invalid_input") }

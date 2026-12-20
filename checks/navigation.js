@@ -22,12 +22,18 @@
   window.scrollTo(0, 0);
   await frame();
   var target = document.querySelector('.mods-tools');
-  function touch(name, y) {
-    var points = y == null ? [] : [new Touch({ identifier: 0, target: target, clientX: 120, clientY: y })];
-    target.dispatchEvent(new TouchEvent(name, { bubbles: true, touches: points, changedTouches: points }));
+  function touch(name, y, x, node) {
+    var points = [{ identifier: 0, clientX: x == null ? 120 : x, clientY: y }];
+    var event = new Event(name, { bubbles: true, cancelable: true });
+    event.touches = name === 'touchend' || name === 'touchcancel' ? [] : points;
+    event.changedTouches = points;
+    (node || target).dispatchEvent(event);
   }
   var refreshes = 0;
   function count() { refreshes++; }
+  var surface = target.appendChild(document.createElement('div'));
+  var directions = [];
+  BK.ui.swipe(surface, function (dir) { directions.push(dir); });
   BK.events.on('refresh', count);
   try {
     for (var cancel of [true, false]) {
@@ -35,10 +41,40 @@
       touch('touchmove', 260);
       assert(document.querySelector('.ptr.armed'), 'A full pull did not arm refresh');
       if (!cancel) touch('touchmove', 90);
-      touch(cancel ? 'touchcancel' : 'touchend');
+      touch(cancel ? 'touchcancel' : 'touchend', cancel ? 260 : 90);
       assert(!document.querySelector('.ptr.pull, .ptr.armed') && !refreshes, 'A cancelled pull refreshed the list');
     }
-  } finally { BK.events.off('refresh', count); }
+    touch('touchstart', 100, 120, surface);
+    touch('touchmove', 260, 120, surface);
+    touch('touchend', 105, 240, surface);
+    assert(!refreshes && !directions.length && !document.querySelector('.ptr.pull'), 'A reversed scroll refreshed or changed tabs');
+    if (BK.ios) {
+      var button = surface.appendChild(document.createElement('button'));
+      touch('touchstart', 100, 8, surface);
+      touch('touchend', 105, 150, surface);
+      touch('touchstart', 100, 120, button);
+      touch('touchend', 105, 250, button);
+      assert(!directions.length, 'A UIKit back swipe or button drag changed tabs');
+    }
+    touch('touchstart', 100, 240, surface);
+    touch('touchmove', 105, 150, surface);
+    touch('touchend', 110, 120, surface);
+    assert(directions.length === 1 && directions[0] === 1 && !refreshes, 'A horizontal swipe must move exactly one tab');
+  } finally {
+    surface.remove();
+    BK.events.off('refresh', count);
+  }
+  var picker = BK.ui.select({ title: 'Menu', options: [{ label: 'Menu', value: 1 }] });
+  var outer = BK.ui.sheet({ title: 'Menu', content: picker.el });
+  try {
+    if (!BK.ios) picker.el.focus();
+    picker.el.click();
+    function escape(repeat) {
+      return document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, key: 'Escape', repeat: repeat }));
+    }
+    assert(!escape(false) && document.activeElement === picker.el, 'Escape did not restore the sheet opener');
+    assert(!escape(true) && !outer.closed && location.hash === list, 'Holding Escape dismissed a second layer');
+  } finally { BK.ui.closeAll(); }
   var links = Array.from(document.querySelectorAll('.mod-item:not([hidden]) .mod-edit'));
   var link = links[Math.floor(links.length / 2)];
   assert(link, 'The filter must match at least one mod');
@@ -59,5 +95,5 @@
   await frame();
   await frame();
   assert(Math.abs(y - scrollY) < 2 && !moving(), 'Redrawing the same list caused a jump or replayed the transition');
-  return { ok: true, reduced: reduced, restored: scrollY, cancelledPulls: 2 };
+  return { ok: true, reduced: reduced, restored: scrollY, cancelledPulls: 3 };
 })()

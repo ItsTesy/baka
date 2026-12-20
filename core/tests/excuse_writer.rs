@@ -49,7 +49,7 @@ fn credentials_are_profile_bound_and_never_reused_at_a_different_base() {
     let saved = json!({"ok":true, "baseUrl":URL, "model":"notes-small", "hasKey":true, "auth":"key"});
     assert_eq!(writer(&core, "save", config(URL, TOKEN)), saved);
     let file = dir.join("accounts.json");
-    let mut legacy = Accounts::load(&file);
+    let mut legacy = Accounts::load(&file).unwrap();
     let old = Vault::new(&KEY).unwrap().seal(&pid, "excuseWriter", &config(URL, TOKEN).to_string());
     legacy.secrets.get_mut(&pid).unwrap().excuse_writer = Some(old);
     legacy.save(&file).unwrap();
@@ -63,7 +63,7 @@ fn credentials_are_profile_bound_and_never_reused_at_a_different_base() {
     let other = "https://notes.example:8443/other/v1";
     assert_eq!(writer(&core, "save", config(other, ""))["error"], "key_required");
     assert_eq!(writer(&core, "save", config(URL, "")), saved);
-    let accounts = Accounts::load(&file);
+    let accounts = Accounts::load(&file).unwrap();
     let sealed = accounts.secrets[&pid].excuse_writer.as_deref().unwrap();
     assert!(Vault::new(&KEY).unwrap().open("0000000000000000", "excuseWriter", sealed).is_none());
     for text in [fs::read_to_string(&file).unwrap(), core.settings().to_string(), cmd(&core, json!({"cmd":"profiles"})).to_string()] {
@@ -83,7 +83,7 @@ fn credentials_are_profile_bound_and_never_reused_at_a_different_base() {
     assert_eq!(cmd(&core, json!({"cmd":"excuseWriter", "pid":pid, "action":"status", "data":{}}))["error"], "profile_changed");
     cmd(&core, json!({"cmd":"endOneTime"}));
     assert_eq!(cmd(&core, json!({"cmd":"removeProfile", "pid":pid})), true);
-    assert!(!Accounts::load(&file).secrets.contains_key(&pid));
+    assert!(!Accounts::load(&file).unwrap().secrets.contains_key(&pid));
 }
 
 struct Provider<F>(F);
@@ -194,7 +194,7 @@ fn invalid_inputs_or_stale_provider_cannot_start_a_request() {
         assert_eq!(writer(&core, "generate", data)["error"], "not_configured");
     }
     let file = core.data_dir().join("accounts.json");
-    let mut accounts = Accounts::load(&file);
+    let mut accounts = Accounts::load(&file).unwrap();
     accounts.profiles[0].auth_required = true;
     accounts.save(&file).unwrap();
     let locked = Core::new(core.data_dir(), &KEY, Box::new(Provider(|_: &Request| -> Response {

@@ -244,12 +244,13 @@ html[data-ui="modern"] #dock a:active { background: var(--fill-2); }
   #dock a { flex-basis: auto; min-width: 44px; }
   #dock a span { font-size: min(1em, max(12px, 3.75vw)); }
 }
-@media (max-width: 899.99px) {
+@media (width < 900px), (height < 500px) {
   html[data-ui="modern"]:not(.typing):has(.docked) { --dock-height: calc(var(--dock-box, 0px) + var(--inset-bottom) + 7px); }
 }
 html[data-ui="modern"]:not(.typing) .docked::after {
   content: ''; position: fixed; pointer-events: none; z-index: 18; inset: auto 0 0;
-  height: calc(var(--dock-height) + 20px); background: linear-gradient(transparent, var(--bg) 90%);
+  height: calc(var(--dock-height) + 20px);
+  background: linear-gradient(transparent, var(--bg) calc(100% - var(--inset-bottom) - 7px));
 }
 
 html[data-ui="modern"] .section { gap: 8px; margin-block: 2px -8px; padding-top: 6px; }
@@ -312,7 +313,7 @@ html[data-ui="modern"] .chip.on { font-weight: 620; }
   .ob-opt:active .ob-frame { scale: .97; }
 }
 html[data-ui="modern"] :is(.field, .select) { border-radius: 14px; min-height: 56px; border-color: var(--border-soft); }
-html[data-ui="modern"] .field-input:not(.mono *) { font-size: calc(17px * var(--fs)); line-height: 1.295; }
+html[data-ui="modern"] .field-input:not(.mono *) { font-size: max(var(--input-min), 17px * var(--fs)); line-height: 1.295; }
 html[data-ui="modern"] .field:has(input[type=search]) { background: var(--fill-2); border: 0; min-height: 46px; border-radius: 16px; }
 html[data-ui="modern"] .field-input[type=search]:placeholder-shown:not(:focus) { min-height: 46px; }
 html[data-ui="modern"] .field:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
@@ -378,6 +379,13 @@ html[data-ui="modern"] :is(.drawer, .profile-sheet) .drow-label { font-size: cal
 .ob-lesson { display: flex; gap: 16px; padding-top: 8px; }
 .ob-foot { position: sticky; bottom: 0; background: var(--bg-grouped); padding-block: 12px calc(18px + var(--inset-bottom)); }
 .ob-foot .btn { width: 100%; min-height: 52px; }
+html.ios .ob { container: onboarding / inline-size; }
+html.ios .ob-body { overflow-wrap: anywhere; }
+html.ios .ob-opt-text { max-width: 100%; }
+@container onboarding (width < 17em) {
+  .ob-opt-text { flex-direction: column; }
+  .ob-foot { position: static; }
+}
 
 @media (max-width: 379px) {
   html[data-ui="modern"] .bar-row { gap: 6px; }
@@ -402,13 +410,15 @@ html[data-ui="modern"] :is(.drawer, .profile-sheet) .drow-label { font-size: cal
   .ob-foot { position: static; }
   #dock a { flex-direction: row; gap: 7px; min-height: 48px; }
   html[data-ui="modern"] #dock a { min-height: 44px; }
+  html.ios[data-family="apple"] #dock { max-width: 680px; }
+  html.ios[data-ui="modern"] { scroll-padding-top: calc(var(--inset-top) + 12px); }
   html[data-ui="modern"] .appbar { position: relative; }
   html[data-ui="modern"] #app::before { content: ''; }
 }
 @media (min-width: 720px) {
   html[data-ui="modern"] .view:not(:has(.tt-week, .tt-grid, .mk-grid, .cb-grid)), html[data-ui="modern"] :is(.bar-row, .bar-tabs) { width: min(100%, 800px); margin-inline: auto; }
 }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (min-height: 500px) {
   html[data-ui="modern"] { --dock-height: 0px; }
   html[data-ui="modern"] .docked { --day-rail: clamp(180px, 22vw, 260px); }
   html[data-ui="modern"] .docked #app { padding-left: calc(var(--inset-left) + var(--day-rail)); }
@@ -416,12 +426,19 @@ html[data-ui="modern"] :is(.drawer, .profile-sheet) .drow-label { font-size: cal
   html[data-ui="modern"] #dock a { flex-direction: row; flex: none; min-height: 48px; justify-content: flex-start; text-align: start; font-size: calc(16px * var(--fs)); gap: 10px; padding-inline: 14px; }
   html[data-ui="modern"] .docked::after { display: none; }
 }
+html.ios.reduce-transparency[data-family="apple"] { --glass-bg: var(--surface); }
+html.ios.reduce-transparency[data-family="apple"] :is(#dock, .appbar.scrolled) { background: var(--surface); backdrop-filter: none; }
+html.ios.reduce-transparency .appbar.scrolled::after { display: none; }
+html.ios.reduce-transparency .docked::after { height: var(--dock-height); background: var(--bg); pointer-events: auto; }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   html[data-ui="modern"] :is(#dock, .appbar.scrolled, .bar-row > .actions:not(:empty), .day-tools), html[data-ui="modern"] .appbar:not(.home) .bar-row > .icon-btn { background: var(--surface); backdrop-filter: none; }
   html[data-ui="modern"] .appbar.scrolled::after { display: none; }
+  html[data-ui="modern"]:not(.typing) .docked::after { height: var(--dock-height); background: var(--bg); pointer-events: auto; }
 }
 @media (prefers-contrast: more) {
   html[data-ui="modern"] { --text-3: var(--text); --text-2: var(--text); --border-soft: var(--border-strong); --switch-off: var(--border-strong); }
+  html.ios[data-family="apple"] { --border: var(--border-strong); }
+  html.ios[data-family="apple"] :is(#dock a[aria-current], .tab.on, .seg-btn.on) { box-shadow: inset 0 0 0 2px currentColor; }
 }
 @media (hover: hover) {
   html[data-ui="modern"] :is(.tappable, .tab, .icon-btn, #dock a, .chip, .btn, .seg-btn):not(:disabled):hover { filter: brightness(.9); }

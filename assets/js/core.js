@@ -161,6 +161,7 @@
     });
     document.documentElement.classList.toggle('typing', !!v.keyboard);
     document.documentElement.classList.toggle('reduce-motion', !!v.reduceMotion);
+    if (BK.ios) document.documentElement.classList.toggle('reduce-transparency', !!v.reduceTransparency);
     BK.events.emit('insets', v);
   };
 

@@ -6,9 +6,13 @@ func failure(_ message: String) -> [String: Any] {
 }
 
 enum Core {
+    #if targetEnvironment(simulator)
+    static let testing = ProcessInfo.processInfo.environment["BAKA_TEST"] == "1"
+    #endif
+
     static let directory: URL = {
         #if targetEnvironment(simulator)
-        if ProcessInfo.processInfo.environment["BAKA_TEST"] == "1" {
+        if testing {
             return URL.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
         }
         #endif
@@ -16,8 +20,11 @@ enum Core {
     }()
 
     private static func dataKey() -> Data? {
-        let item: [CFString: Any] = [kSecClass: kSecClassGenericPassword,
+        var item: [CFString: Any] = [kSecClass: kSecClassGenericPassword,
                                      kSecAttrService: Bundle.main.bundleIdentifier!, kSecAttrAccount: "vault"]
+        #if targetEnvironment(simulator)
+        if testing { item[kSecAttrAccount] = "test-vault" }
+        #endif
         var query = item
         query[kSecReturnData] = true
         var result: CFTypeRef?
@@ -46,10 +53,17 @@ enum Core {
         } catch { return false }
         guard var key = dataKey(), key.count == 32 else { return false }
         defer { key.resetBytes(in: 0..<32) }
-        let result = key.withUnsafeBytes { bytes in
-            decode(baka_init(root.path, bytes.bindMemory(to: UInt8.self).baseAddress!, bytes.count))
+        return key.withUnsafeBytes { bytes in
+            let raw = bytes.bindMemory(to: UInt8.self).baseAddress!
+            #if targetEnvironment(simulator)
+            if testing {
+                guard let map = Bundle.main.builtInPlugInsURL?.appending(path: "BakaTests.xctest/fixtures/map.json") else { return false }
+                return baka_simulate(root.path, map.path, raw, bytes.count)
+            }
+            #endif
+            let result = decode(baka_init(root.path, raw, bytes.count))
+            return (result as? [String: Any])?["ok"] as? Bool == true
         }
-        return (result as? [String: Any])?["ok"] as? Bool == true
     }
 
     private static func decode(_ pointer: UnsafeMutablePointer<CChar>?) -> Any {
@@ -89,10 +103,4 @@ enum Core {
             }
         }
     }
-
-    #if targetEnvironment(simulator)
-    static func simulate(using map: URL) -> Bool {
-        ProcessInfo.processInfo.environment["BAKA_TEST"] == "1" && baka_simulate(directory.path, map.path)
-    }
-    #endif
 }

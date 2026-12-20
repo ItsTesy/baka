@@ -194,7 +194,7 @@ html[data-ui="modern"][data-family="material"] .k-searchbar :is(.k-search-wrap, 
 html[data-ui="modern"][data-family="material"] .k-searchbar > .icon-btn { width: 48px; height: 48px; background: none; }
 html[data-ui="modern"][data-family="material"] .k-searchbar > .icon-btn[aria-pressed=true] { background: var(--secondary-soft); color: var(--on-secondary-soft); }
 html[data-ui="modern"][data-family="material"] .k-searchbar .k-search-wrap { min-height: 56px; gap: 8px; }
-html[data-ui="modern"][data-family="material"] .k-searchbar .k-search { font-size: calc(16px * var(--fs)); }
+html[data-ui="modern"][data-family="material"] .k-searchbar .k-search { font-size: max(var(--input-min), 16px * var(--fs)); }
 html[data-ui="modern"][data-family="material"] .k-searchbar .k-search-x { width: 48px; min-height: 48px; }
 html[data-ui="modern"][data-family="material"] .k-searchbar .k-search-x .ic { background: none; color: var(--text-2); padding: 0; }
 html[data-ui="modern"][data-family="material"] .k-searchbar .k-search:placeholder-shown + .k-search-x { display: none; }
@@ -221,7 +221,7 @@ html[data-ui="modern"][data-family="material"] .k-address .chip-x { width: 48px;
 html[data-ui="modern"][data-family="material"] .k-address button.chip > .ic { border: 0; width: 20px; height: 20px; }
 html[data-ui="modern"][data-family="material"] .k-envelope .stack > .field-wrap .field { min-height: 56px; grid-template-columns: fit-content(40%) minmax(0, 1fr); }
 html[data-ui="modern"][data-family="material"] .k-envelope .stack > .field-wrap .field-input { min-height: 48px; }
-html[data-ui="modern"][data-family="material"] .k-envelope .stack > .field-wrap :is(.field-label, .field-input) { font-size: calc(16px * var(--fs)); line-height: 1.5; }
+html[data-ui="modern"][data-family="material"] .k-envelope .stack > .field-wrap :is(.field-label, .field-input) { font-size: max(var(--input-min), 16px * var(--fs)); line-height: 1.5; }
 html[data-ui="modern"][data-family="material"] .k-textcard .k-toolbar { background: var(--surface-2); border: 0; border-radius: 16px; padding: 4px; gap: 0; }
 html[data-ui="modern"][data-family="material"] .k-tb { flex-basis: 48px; min-height: 48px; border-radius: 24px; }
 html[data-ui="modern"][data-family="material"] .k-prevmsg { padding: 12px 16px; border: 0; background: var(--surface); border-radius: 12px; }

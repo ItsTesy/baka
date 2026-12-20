@@ -58,13 +58,20 @@ Při aktualizaci stačí otevřít nové APK. Pokud Android hlásí jiný podpis
 
 ### iPhone
 
-Potřebuješ **iOS 17 nebo novější**. Verze pro iPhone je zatím zkušební. Funguje samostatně, nepotřebuješ APK ani oficiální appku.
+**iOS 17 nebo novější** · [Stáhnout baka.ipa](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa) · [SHA-256](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa.sha256)
 
-1. Přihlas se na GitHub. Ve [výsledcích pro větev ios](https://github.com/ItsTesy/baka/actions?query=branch%3Aios) otevři úspěšný běh **iPhone simulator and unsigned IPA**. Dole v **Artifacts** stáhni `baka-unsigned.ipa`. Soubor je dostupný 30 dní.
-2. Podepiš a nainstaluj IPA vlastním účtem Apple, třeba přes [AltStore Classic](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos). S bezplatným účtem je potřeba podpis každých sedm dní obnovit. Při aktualizaci zachovej stejný účet i identifikátor appky.
-3. Otevři Baku, vyber vzhled a před přihlášením zkontroluj adresu školy. Školní heslo patří do Baky, ne do nástroje na podepisování.
+Baka funguje samostatně. Soubor IPA není podepsaný, takže ho klepnutím v Safari nenainstaluješ. Pokud chceš dostávat aktualizace, použij AltStore **Classic**, ne PAL.
 
-O čase kontroly oznámení rozhoduje iOS. Zámek skryje náhled v přepínači aplikací, snímkům obrazovky ale nezabrání. Na výběr máš všech devět ikon. Widgety a přidání zástupce s vlastním obrázkem přímo z Baky fungují jen na Androidu.
+1. Na [Macu](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos) nebo [PC s Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) nastav AltStore Classic se svým účtem Apple. Podle návodu na iPhonu potvrď důvěru ve svůj vývojářský profil a zapni vývojářský režim.
+2. V AltStore otevři **Browse → Sources → +** a vlož adresu:
+
+   `https://raw.githubusercontent.com/ItsTesy/baka/ios/altstore.json`
+
+3. Přidej zdroj a nainstaluj Baku. Než se přihlásíš, zkontroluj adresu školy. Školní heslo zadávej jen v Bace, ne v nástroji na podepisování.
+
+S bezplatným účtem Apple obnov podpis v **My Apps** nejpozději každých sedm dní. Na počítači ve stejné síti přitom musí běžet AltServer. Při aktualizaci zachovej stejný účet i identifikátor appky. Když Baku smažeš, přijdeš o místní poznámky a koncepty.
+
+Podržením ikony otevřeš zkratky k modulům, ke kterým máš přístup. Kontroly na pozadí plánuje iOS, takže oznámení můžou přijít později. Zámek skryje obsah oznámení, snímkům obrazovky ale nezabrání. Na výběr máš devět ikon. Widgety a přidání zástupce s vlastním obrázkem přímo z Baky fungují jen na Androidu.
 
 <details>
 <summary>Jak si Baku sestavit na Macu</summary>

@@ -37,13 +37,16 @@ for svg in sorted((root / 'assets/icons').glob('app-*.svg')):
     spec = {'filename': 'icon.png', 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}
     (icon / 'Contents.json').write_text(json.dumps({'info': info, 'images': [spec]}))
 
-version = int((root / 'VERSION').read_text())
-(out / 'Version.xcconfig').write_text(f'CURRENT_PROJECT_VERSION = {version}\nMARKETING_VERSION = 0.{version}\n')
 fixtures = out / 'fixtures'
 fixtures.mkdir(exist_ok=True)
 subprocess.run(['node', root / 'dev/demo.mjs', 'student', fixtures], check=True)
 entries = json.loads((fixtures / '_manifest.json').read_text())['entries']
 responses = {f"{v['method']} {v['url']}": {'file': f'{k}.json'} for k, v in entries.items()}
+directory = 'GET /api/v1/municipality'
+responses[directory] = {'body': json.dumps([{'name': 'Praha', 'schoolCount': 1}])}
+responses[directory + '/Praha'] = {'body': json.dumps({'schools': [
+    {'id': 'demo', 'name': 'Ukázková škola', 'schoolUrl': 'https://school.invalid'}
+]})}
 (fixtures / 'map.json').write_text(json.dumps(responses))
 if platform.system() == 'Darwin':
     simulator = 'aarch64-apple-ios-sim' if platform.machine() == 'arm64' else 'x86_64-apple-ios'

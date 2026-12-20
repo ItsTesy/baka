@@ -89,18 +89,8 @@ pub struct Accounts {
 }
 
 impl Accounts {
-    pub fn load(path: &Path) -> Accounts {
-        let raw = match std::fs::read(path) {
-            Ok(r) => r,
-            Err(_) => return Accounts::default(),
-        };
-        match serde_json::from_slice(&raw) {
-            Ok(a) => a,
-            Err(_) => {
-                let _ = std::fs::rename(path, path.with_extension("json.corrupt"));
-                Accounts::default()
-            }
-        }
+    pub fn load(path: &Path) -> Result<Accounts, String> {
+        crate::load_store(path)
     }
 
     pub fn save(&self, path: &Path) -> Result<(), String> {

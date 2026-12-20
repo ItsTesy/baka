@@ -937,6 +937,17 @@ html[data-ui="modern"] .view.timetable .page { gap: 0; background: var(--paper);
 }
 [data-ui="modern"] .tt-scroll .tt-headtrack { position: sticky; top: 0; z-index: 4; }
 [data-ui="modern"] .tt-scroll .tt-corner { top: 0; z-index: 5; }
+html.ios[data-ui="modern"] .tt-frame { container: week / inline-size; }
+@container week (width < 10em) {
+  html.ios .tt-scroll { scroll-padding-left: 0; }
+  html.ios .tt-grid :is(.tt-corner, .tt-dh) { left: auto; }
+}
+@media (height < 500px) {
+  /* The header scrolls away in landscape; the grid can use that space. */
+  html.ios[data-ui="modern"] .tt-scroll {
+    max-height: max(132px * var(--fs), 100dvh - var(--inset-top) - max(var(--dock-height), var(--inset-bottom)) - 24px);
+  }
+}
 [data-ui="modern"] .tt-scroll::-webkit-scrollbar { display: block; width: 4px; height: 4px; }
 [data-ui="modern"] .tt-scroll::-webkit-scrollbar-thumb { background: var(--separator); }
 [data-ui="modern"] .tt-grid {
