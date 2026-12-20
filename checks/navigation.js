@@ -89,9 +89,10 @@
   await frame();
   var y = scrollY;
   assert(y > 0, 'Use a list longer than the viewport');
-  var href = link.getAttribute('href');
+  var href = link.hash;
   await navigate(function () { link.click(); });
-  assert(location.hash === href && scrollY < 2, 'The detail inherited the list scroll position');
+  assert(location.hash === href && BK.router.current().hash === href, 'Expected ' + href + ', opened ' + location.hash);
+  assert(BK.router.current().scrollY === 0 && scrollY < 2, 'Detail scroll at ' + scrollY + ', requested ' + BK.router.current().scrollY + ', list ' + y);
   assert(moving() !== reduced, 'Forward motion ignored system settings');
   assert(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'Page slide widened the viewport');
   await navigate(function () { BK.onBack(); });

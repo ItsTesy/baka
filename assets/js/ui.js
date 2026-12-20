@@ -311,11 +311,11 @@
     tabMenu = null;
     var direction = routeMotion(cur);
     var motion = direction ? ' enter ' + direction : '';
+    var restoreScroll = cur.scrollY || window.scrollY;
     bar.textContent = '';
     bar.className = 'appbar' + motion;
     view.textContent = '';
     view.className = 'view' + (def.cls ? ' ' + def.cls : '');
-    if (!cur.scrollY) window.scrollTo(0, 0);
     var shell = def.shell || 'page';
     document.body.setAttribute('data-shell', shell);
     var modern = BK.uiStyle.current() === 'modern';
@@ -360,12 +360,12 @@
     bar.appendChild(tabsSlot);
     var content = h('div', { class: 'page' + motion });
     view.appendChild(content);
-    if (cur.scrollY) {
-      // a loading skeleton may be shorter than the returning list
+    if (restoreScroll) {
+      // scroll after the new page has a layout, not while the view is empty
       restoreSizer = new ResizeObserver(function () {
-        window.scrollTo(0, cur.scrollY);
+        window.scrollTo({ left: 0, top: cur.scrollY, behavior: 'instant' });
         bar.classList.toggle('scrolled', window.scrollY > 2);
-        if (window.scrollY >= cur.scrollY - 1) stopRestoring();
+        if (Math.abs(window.scrollY - cur.scrollY) <= 1) stopRestoring();
       });
       restoreSizer.observe(view);
     }

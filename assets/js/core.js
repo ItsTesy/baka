@@ -597,11 +597,11 @@
     start: function () {
       history.scrollRestoration = 'manual';
       window.addEventListener('hashchange', function () {
-        if (!current || current.hash !== location.hash) BK.router.render();
+        if (!current || current.hash !== location.hash) BK.router.render(true);
       });
       BK.router.render();
     },
-    render: function () {
+    render: function (navigated) {
       var hash = location.hash || BK.home;
       if (hash === '#' || hash === '#/') hash = BK.home;
       if (BK.router.guard) {
@@ -618,7 +618,8 @@
       var slot = history.state && history.state.bk;
       var back = Number.isInteger(slot) && slot >= 0 && slot < stack.length - 1;
       if (back) stack.length = slot + 1;
-      else if (!top || (slot !== stack.length - 1 && top.hash !== hash)) {
+      // webkit can carry the previous slot into a new fragment navigation
+      else if (!top || (top.hash !== hash && (navigated || slot !== stack.length - 1))) {
         history.replaceState({ bk: stack.length }, '');
         stack.push({ scrollY: 0, state: {} });
       }
