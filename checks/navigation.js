@@ -2,12 +2,21 @@
   'use strict';
   function assert(ok, message) { if (!ok) throw new Error(message); }
   function frame() { return new Promise(function (done) { requestAnimationFrame(done); }); }
-  async function navigate(action) {
+  async function positioned(y) {
+    // the native scroll view can report the prior offset until the next layout commit
+    var until = performance.now() + 220;
+    var stable = 0;
+    do {
+      await frame();
+      stable = Math.abs(scrollY - y) < 2 ? stable + 1 : 0;
+    } while (stable < 2 && performance.now() < until);
+    assert(stable === 2, 'Expected scroll ' + y + ', got ' + scrollY + ' on ' + location.hash);
+  }
+  async function navigate(action, y) {
     var changed = new Promise(function (done) { window.addEventListener('hashchange', done, { once: true }); });
     action();
     await changed;
-    await frame();
-    await frame();
+    await positioned(y);
   }
   var list = '#/mods';
   assert(location.hash === list, 'Open the mods list before checking navigation');
@@ -87,26 +96,28 @@
     assert(!escape(false) && document.activeElement === picker.el, 'Escape did not restore the sheet opener');
     assert(!escape(true) && !outer.closed && location.hash === list, 'Holding Escape dismissed a second layer');
   } finally { BK.ui.closeAll(); }
-  var links = Array.from(document.querySelectorAll('.mod-item:not([hidden]) .mod-edit'));
-  var link = links[Math.floor(links.length / 2)];
-  assert(link, 'The filter must match at least one mod');
-  link.scrollIntoView({ block: 'center', behavior: 'instant' });
-  await frame();
-  var y = scrollY;
-  assert(y > 0, 'Use a list longer than the viewport');
-  var href = link.hash;
-  await navigate(function () { link.click(); });
-  assert(location.hash === href && BK.router.current().hash === href, 'Expected ' + href + ', opened ' + location.hash);
-  assert(BK.router.current().scrollY === 0 && scrollY < 2, 'Detail scroll at ' + scrollY + ', requested ' + BK.router.current().scrollY + ', list ' + y);
-  assert(moving() !== reduced, 'Forward motion ignored system settings');
-  assert(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'Page slide widened the viewport');
-  await navigate(function () { BK.onBack(); });
-  assert(location.hash === list && Math.abs(y - scrollY) < 2, 'Back lost the list position: ' + y + ' to ' + scrollY);
-  assert(document.querySelector('.mods-tools input[type=search]').value === query, 'Back lost the filter');
-  assert(moving() !== reduced, 'Back motion ignored system settings');
-  BK.router.refresh();
-  await frame();
-  await frame();
-  assert(Math.abs(y - scrollY) < 2 && !moving(), 'Redrawing the same list caused a jump or replayed the transition');
+  for (var depth of [.5, .8]) {
+    var links = Array.from(document.querySelectorAll('.mod-item:not([hidden]) .mod-edit'));
+    var link = links[Math.floor(links.length * depth)];
+    assert(link, 'The filter must match at least one mod');
+    link.scrollIntoView({ block: 'center', behavior: 'instant' });
+    await frame();
+    var y = scrollY;
+    assert(y > 0, 'Use a list longer than the viewport');
+    await positioned(y);
+    var href = link.hash;
+    await navigate(function () { link.click(); }, 0);
+    assert(location.hash === href && BK.router.current().hash === href, 'Expected ' + href + ', opened ' + location.hash);
+    assert(BK.router.current().scrollY === 0 && scrollY < 2, 'Detail inherited the list scroll position');
+    assert(moving() !== reduced, 'Forward motion ignored system settings');
+    assert(document.documentElement.scrollWidth <= document.documentElement.clientWidth, 'Page slide widened the viewport');
+    await navigate(function () { BK.onBack(); }, y);
+    assert(location.hash === list && Math.abs(y - scrollY) < 2, 'Back lost the list position: ' + y + ' to ' + scrollY);
+    assert(document.querySelector('.mods-tools input[type=search]').value === query, 'Back lost the filter');
+    assert(moving() !== reduced, 'Back motion ignored system settings');
+    BK.router.refresh();
+    await positioned(y);
+    assert(Math.abs(y - scrollY) < 2 && !moving(), 'Redrawing the same list caused a jump or replayed the transition');
+  }
   return { ok: true, reduced: reduced, restored: scrollY, cancelledPulls: 3 };
 })()

@@ -311,7 +311,8 @@
     tabMenu = null;
     var direction = routeMotion(cur);
     var motion = direction ? ' enter ' + direction : '';
-    var restoreScroll = cur.scrollY || window.scrollY;
+    // reset while webkit still has the outgoing list's scroll range
+    if (!cur.scrollY && window.scrollY) window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
     bar.textContent = '';
     bar.className = 'appbar';
     view.textContent = '';
@@ -364,8 +365,8 @@
     if (stage) stage.remove();
     stage = h('div', { class: 'route-stage' + motion }, bar, fresh, view);
     app.prepend(stage);
-    if (restoreScroll) {
-      // scroll after the new page has a layout, not while the view is empty
+    if (cur.scrollY) {
+      // a loading skeleton may be shorter than the returning list
       restoreSizer = new ResizeObserver(function () {
         window.scrollTo({ left: 0, top: cur.scrollY, behavior: 'instant' });
         bar.classList.toggle('scrolled', window.scrollY > 2);
