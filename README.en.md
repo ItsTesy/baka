@@ -7,7 +7,7 @@
 <p align="center">
   <a href="#android"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
   <a href="#iphone"><img src=".github/readme/ios.png" width="69" alt="iOS 17+"></a>
-  <a href="LICENSE"><img src=".github/readme/mit.png" width="48" alt="Code: MIT"></a>
+  <a href="LICENSE"><img src=".github/readme/mit.png" width="51" alt="Code: MIT"></a>
 </p>
 
 <p align="center">
