@@ -5,11 +5,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><strong>Android · Stáhnout APK</strong></a>
-  &nbsp; / &nbsp;
-  <a href="#iphone"><strong>iPhone · Instalace přes AltStore</strong></a><br>
-  <a href="#android">Android 13+</a> ·
-  <a href="#iphone">iOS 17+</a> ·
+  <a href="#android"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/release.png" width="54" alt="Android v0.46"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="Stáhnout APK, 4,4 MB"></a><br>
+  <a href="#iphone"><img src=".github/readme/ios.png" width="84" alt="iOS 17+"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1"><img src=".github/readme/ios-release.png" width="66" alt="iOS v0.46.1"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa"><img src=".github/readme/ipa.png" width="66" alt="Stáhnout IPA, 6,5 MB"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><strong>Stáhnout APK</strong></a> ·
+  <a href="#iphone"><strong>Instalace na iPhone</strong></a> ·
   <a href="themes/">Motivy</a> ·
   <a href="#mody">48 modů</a>
 </p>
@@ -53,12 +59,6 @@ Vpravo je [Výpočet známky](.github/readme/vypocet.webp). V téhle ukázce má
 ## Instalace
 
 ### Android
-
-<p>
-  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
-  <a href="CHANGELOG.md"><img src=".github/readme/release.png" width="54" alt="v0.46"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="APK 4,4 MB"></a>
-</p>
 
 1. Na telefonu s **Androidem 13 nebo novějším (arm64)** si stáhni [baka.apk](https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk).
 2. Otevři soubor a potvrď instalaci. Jestli kvůli tomu povolíš instalace z prohlížeče, pak je zase vypni.

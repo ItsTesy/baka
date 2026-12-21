@@ -5,11 +5,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><strong>Android · Download APK</strong></a>
-  &nbsp; / &nbsp;
-  <a href="#iphone"><strong>iPhone · Install with AltStore</strong></a><br>
-  <a href="#android">Android 13+</a> ·
-  <a href="#iphone">iOS 17+</a> ·
+  <a href="#android"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/release.png" width="54" alt="Android v0.46"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="Download APK, 4.4 MB"></a><br>
+  <a href="#iphone"><img src=".github/readme/ios.png" width="84" alt="iOS 17+"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1"><img src=".github/readme/ios-release.png" width="66" alt="iOS v0.46.1"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa"><img src=".github/readme/ipa.png" width="66" alt="Download IPA, 6.5 MB"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><strong>Download APK</strong></a> ·
+  <a href="#iphone"><strong>Install on iPhone</strong></a> ·
   <a href="themes/">Themes</a> ·
   <a href="#mods">48 mods</a>
 </p>
@@ -53,12 +59,6 @@ The [grade calculator](.github/readme/vypocet.webp) on the right starts with a m
 ## Install
 
 ### Android
-
-<p>
-  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
-  <a href="CHANGELOG.md"><img src=".github/readme/release.png" width="54" alt="v0.46"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="4.4 MB APK"></a>
-</p>
 
 1. Download [baka.apk](https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk) on a phone running **Android 13 or later (arm64)**.
 2. Open the file and confirm the installation. If you allow your browser to install apps, turn that permission back off afterwards.
