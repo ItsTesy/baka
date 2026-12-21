@@ -6,11 +6,8 @@
 
 <p align="center">
   <a href="#android"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/release.png" width="54" alt="Android v0.46"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="Stáhnout APK, 4,4 MB"></a><br>
-  <a href="#iphone"><img src=".github/readme/ios.png" width="84" alt="iOS 17+"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1"><img src=".github/readme/ios-release.png" width="66" alt="iOS v0.46.1"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa"><img src=".github/readme/ipa.png" width="66" alt="Stáhnout IPA, 6,5 MB"></a>
+  <a href="#iphone"><img src=".github/readme/ios.png" width="69" alt="iOS 17+"></a>
+  <a href="LICENSE"><img src=".github/readme/mit.png" width="48" alt="Kód: MIT"></a>
 </p>
 
 <p align="center">
@@ -60,6 +57,11 @@ Vpravo je [Výpočet známky](.github/readme/vypocet.webp). V téhle ukázce má
 
 ### Android
 
+<p>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/release.png" width="54" alt="Android v0.46"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="Stáhnout APK, 4,4 MB"></a>
+</p>
+
 1. Na telefonu s **Androidem 13 nebo novějším (arm64)** si stáhni [baka.apk](https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk).
 2. Otevři soubor a potvrď instalaci. Jestli kvůli tomu povolíš instalace z prohlížeče, pak je zase vypni.
 3. V appce najdi školu nebo zadej adresu jejích Bakalářů. **Než zadáš školní heslo, zkontroluj adresu.**
@@ -70,7 +72,12 @@ Při aktualizaci stačí otevřít nové APK. Pokud Android hlásí jiný podpis
 
 ### iPhone
 
-**iOS 17 nebo novější** · [Baka 0.46.1](https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1) · [Stáhnout IPA](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa) · [SHA-256](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa.sha256)
+<p>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1"><img src=".github/readme/ios-release.png" width="66" alt="iOS v0.46.1"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa"><img src=".github/readme/ipa.png" width="66" alt="Stáhnout IPA, 6,5 MB"></a>
+</p>
+
+**iOS 17 nebo novější** · [Stáhnout IPA](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa) · [SHA-256](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa.sha256)
 
 Baku v App Storu nenajdeš. Přes **AltStore Classic** (ne PAL) ji nainstaluješ i s bezplatným účtem Apple. Soubor IPA si AltStore stáhne a podepíše sám, takže ho nemusíš stahovat ručně.
 
@@ -307,8 +314,6 @@ Je to začátek slova **Baka**láři a zároveň japonské ばか („blbec“).
 
 <details>
 <summary>Licence a obrázky</summary>
-
-<a href="LICENSE"><img src=".github/readme/mit.png" width="51" alt="Kód: MIT"></a>
 
 Baka je studentský projekt bez spojení s BAKALÁŘI software s.r.o. nebo Team Salvato. Kód: [MIT](LICENSE). Source Sans 3 a Daybook Sans: [SIL OFL 1.1](assets/licenses/OFL.txt). [Tabler Icons](assets/licenses/tabler-icons-MIT.txt): MIT.
 

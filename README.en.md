@@ -6,11 +6,8 @@
 
 <p align="center">
   <a href="#android"><img src=".github/readme/android.png" width="96" alt="Android 13+"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/release.png" width="54" alt="Android v0.46"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="Download APK, 4.4 MB"></a><br>
-  <a href="#iphone"><img src=".github/readme/ios.png" width="84" alt="iOS 17+"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1"><img src=".github/readme/ios-release.png" width="66" alt="iOS v0.46.1"></a>
-  <a href="https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa"><img src=".github/readme/ipa.png" width="66" alt="Download IPA, 6.5 MB"></a>
+  <a href="#iphone"><img src=".github/readme/ios.png" width="69" alt="iOS 17+"></a>
+  <a href="LICENSE"><img src=".github/readme/mit.png" width="48" alt="Code: MIT"></a>
 </p>
 
 <p align="center">
@@ -60,6 +57,11 @@ The [grade calculator](.github/readme/vypocet.webp) on the right starts with a m
 
 ### Android
 
+<p>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/v0.46"><img src=".github/readme/release.png" width="54" alt="Android v0.46"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk"><img src=".github/readme/apk.png" width="66" alt="Download APK, 4.4 MB"></a>
+</p>
+
 1. Download [baka.apk](https://github.com/ItsTesy/baka/releases/download/v0.46/baka.apk) on a phone running **Android 13 or later (arm64)**.
 2. Open the file and confirm the installation. If you allow your browser to install apps, turn that permission back off afterwards.
 3. Find your school in Baka or enter its Bakaláři address. **Check the address before entering your school password.**
@@ -70,7 +72,12 @@ To update, open the new APK. If Android reports a signature mismatch, don’t un
 
 ### iPhone
 
-**iOS 17 or later** · [Baka 0.46.1](https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1) · [Download IPA](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa) · [SHA-256](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa.sha256)
+<p>
+  <a href="https://github.com/ItsTesy/baka/releases/tag/ios-0.46.1"><img src=".github/readme/ios-release.png" width="66" alt="iOS v0.46.1"></a>
+  <a href="https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa"><img src=".github/readme/ipa.png" width="66" alt="Download IPA, 6.5 MB"></a>
+</p>
+
+**iOS 17 or later** · [Download IPA](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa) · [SHA-256](https://github.com/ItsTesy/baka/releases/download/ios-0.46.1/baka.ipa.sha256)
 
 Baka isn’t on the App Store. **AltStore Classic** (not PAL) downloads the unsigned IPA and signs it with your Apple account. A free account works. You don’t need to download the IPA yourself.
 
@@ -307,8 +314,6 @@ It’s the first four letters of **Baka**láři and the Japanese word ばか (�
 
 <details>
 <summary>Credits and licences</summary>
-
-<a href="LICENSE"><img src=".github/readme/mit.png" width="51" alt="Code: MIT"></a>
 
 Baka is a student project with no affiliation to BAKALÁŘI software s.r.o. or Team Salvato. Code: [MIT](LICENSE). Source Sans 3 and Daybook Sans: [SIL OFL 1.1](assets/licenses/OFL.txt). [Tabler Icons](assets/licenses/tabler-icons-MIT.txt): MIT.
 
